@@ -34,18 +34,28 @@
     });
   }
 
+  function requestAnalyticsScript(canRetry) {
+    if (consent !== 'accepted') return;
+    var script = document.createElement('script');
+    script.async = true;
+    script.onerror = function () {
+      script.remove();
+      if (canRetry) {
+        window.setTimeout(function () { requestAnalyticsScript(false); }, 1000);
+      }
+    };
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ANALYTICS_ID;
+    document.head.appendChild(script);
+  }
+
   function loadAnalytics() {
-    if (window.__bonixAnalyticsLoaded) return;
-    window.__bonixAnalyticsLoaded = true;
+    if (window.__bonixAnalyticsStarted) return;
+    window.__bonixAnalyticsStarted = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', GOOGLE_ANALYTICS_ID);
-
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ANALYTICS_ID;
-    document.head.appendChild(script);
+    requestAnalyticsScript(true);
   }
 
   if (consent === 'accepted') loadAnalytics();
@@ -59,6 +69,7 @@
   }
 
   function dismiss(value) {
+    consent = value;
     try {
       window.localStorage.setItem(CONSENT_KEY, value);
     } catch (error) {
