@@ -58,6 +58,51 @@
     requestAnalyticsScript(true);
   }
 
+  function getLanguage() {
+    return document.documentElement.lang.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+
+  window.bonixTrackEvent = function (eventName, parameters) {
+    if (consent !== 'accepted' || typeof window.gtag !== 'function') return false;
+    window.gtag('event', eventName, parameters || {});
+    return true;
+  };
+
+  function getWhatsAppCtaLocation(link) {
+    if (link.closest('.products-mobile-actions')) return 'products_mobile_actions';
+    if (link.classList.contains('quote-btn') || link.classList.contains('nav-cta')) return 'header_quote';
+    if (link.classList.contains('btn-wa')) return 'hero_whatsapp';
+    if (link.classList.contains('cmethod')) return 'contact_method';
+    if (link.id === 'mc1') return 'mobile_cta';
+    if (link.closest('footer')) return 'footer';
+    return 'other';
+  }
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+
+    var entryPoint = link.getAttribute('data-bonix-entry-point');
+    if (entryPoint) {
+      window.bonixTrackEvent('products_inquiry_entry_click', {
+        entry_point: entryPoint,
+        language: getLanguage()
+      });
+    }
+
+    try {
+      if (new URL(link.href, window.location.href).hostname !== 'wa.me') return;
+    } catch (error) {
+      return;
+    }
+
+    window.bonixTrackEvent('whatsapp_click', {
+      cta_location: getWhatsAppCtaLocation(link),
+      language: getLanguage()
+    });
+  });
+
   if (consent === 'accepted') loadAnalytics();
   if (consent === 'declined') clearAnalyticsCookies();
 

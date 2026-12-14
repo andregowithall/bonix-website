@@ -1045,6 +1045,13 @@ async function handleFormSubmit(ev) {
       headers: { 'Accept': 'application/json' }
     });
     if (res.ok) {
+      if (typeof window.bonixTrackEvent === 'function') {
+        window.bonixTrackEvent('form_submit_success', {
+          form_id: 'main_inquiry',
+          form_provider: 'formspree',
+          language: document.documentElement.lang.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'
+        });
+      }
       msg.textContent = isCn ? '感谢您的来信！我们将在 24 小时内回复。' : "Thank you! We'll get back to you within 24 hours.";
       msg.className = 'ok';
       ev.target.reset();
