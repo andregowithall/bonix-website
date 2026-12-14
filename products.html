@@ -14,48 +14,91 @@
   .page-title { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 600; color: var(--brand-green); margin-bottom: 14px; }
   .page-desc { font-size: 15.5px; line-height: 1.7; color: #4a5550; }
 
-  .prod-grid {
-    column-count: 4;
-    column-gap: 24px;
-    max-width: 1360px;
-    margin: 0 auto 30px;
-    padding: 0 5%;
+  .catalog { width: min(90%, 1220px); margin: 0 auto 38px; }
+  .catalog-nav {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
+    padding: 8px; border: 1px solid #e7decc; border-radius: 10px; background: #fff;
   }
+  .catalog-nav a {
+    flex: 1 1 auto; display: grid; place-items: center; min-height: 44px;
+    padding: 6px 12px; border-radius: 5px; text-align: center; text-decoration: none;
+    color: var(--brand-green); font-size: 14px; font-weight: 600;
+  }
+  .catalog-nav a:hover, .catalog-nav a:focus-visible { background: #edf3ef; }
+  .catalog-section { padding: 26px 0 34px; border-top: 1px solid #e7decc; scroll-margin-top: 82px; }
+  .catalog-section h2 {
+    margin-bottom: 18px; color: var(--brand-green); font: 600 clamp(28px, 4vw, 42px)/1.1 'Cormorant Garamond', serif;
+  }
+  .prod-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
   .prod-card {
     background: #fff;
     border: 1px solid #eee2c8;
-    border-radius: 6px;
+    border-radius: 9px;
     overflow: hidden;
-    break-inside: avoid;
-    margin-bottom: 24px;
-    display: inline-block;
-    width: 100%;
   }
   .prod-img {
+    aspect-ratio: 1;
+    position: relative;
     overflow: hidden;
-    line-height: 0;
+    background: var(--photo-background, #e7e7e7);
   }
   .prod-img img {
-    width: 100%;
-    height: auto;
-    display: block;
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: var(--photo-position, center);
+    transform: scale(var(--photo-scale, 1));
   }
+  .prod-img--portrait img,
+  .prod-img--wide img {
+    inset: 50% auto auto 50%;
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+  .prod-img--portrait img {
+    width: auto; height: var(--photo-height, 100%);
+    mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent);
+  }
+  .prod-img--wide img {
+    width: var(--photo-width, 112%); height: auto;
+    mask-image: linear-gradient(transparent, #000 7% 94%, transparent);
+  }
+  /* Extend the photo's outer background strips without scaling the packaging. */
+  .prod-img--extend-scene::before,
+  .prod-img--extend-scene::after {
+    content: '';
+    position: absolute; inset: 0 0 auto; height: 20%;
+    background: url(images/hydrating.jpg) center top / var(--photo-width) 1600% no-repeat;
+    transform: scaleY(-1);
+  }
+  .prod-img--extend-scene::after { inset: auto 0 0; background-position: center bottom; }
+  .prod-img--extend-scene img { z-index: 1; }
   .prod-caption {
-    padding: 16px 18px;
+    padding: 14px 16px;
     border-top: 1px solid #f0ebe0;
   }
-  .prod-caption h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 17px;
-    font-weight: 600;
+  .prod-caption h3 {
+    font: 600 clamp(17px, 2.1vw, 22px)/1.2 'Cormorant Garamond', serif;
     color: var(--brand-green);
-    margin-bottom: 6px;
   }
   .prod-caption p {
+    margin-top: 6px;
     font-size: 12.5px;
     line-height: 1.5;
-    color: #6b7570;
+    color: #545f59;
   }
+  .catalog-more {
+    margin-top: 14px; padding: 0 14px; border: 1px solid #e7decc; border-radius: 8px; background: #fff;
+  }
+  .catalog-more summary {
+    padding: 13px 0; color: var(--brand-green); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .catalog-more summary::marker { color: var(--brand-green); }
+  .catalog-more .prod-grid { padding: 2px 0 14px; }
+  .catalog-feature { display: grid; grid-template-columns: 1fr 1fr; max-width: 730px; }
+  .catalog-feature .prod-img { aspect-ratio: 3 / 2; --photo-position: center bottom; }
+  .catalog-feature .prod-caption { align-content: center; border-top: 0; border-left: 1px solid #f0ebe0; }
+  .kit-details .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kit-details .prod-img { aspect-ratio: 8 / 5; --photo-position: right center; }
+  .kit-details figcaption { color: var(--brand-green); font-size: 14px; font-weight: 600; }
 
   .pending-note {
     max-width: 1360px;
@@ -70,11 +113,20 @@
   .cta-section h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--brand-green); margin-bottom: 16px; }
   .cta-btn { display: inline-block; background: var(--brand-green); color: #fff; padding: 14px 32px; border-radius: 4px; font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 10px; }
 
-  @media (max-width: 1000px) {
-    .prod-grid { column-count: 2; }
+  @media (max-width: 1050px) {
+    .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .prod-grid, .kit-details .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
-    .prod-grid { column-count: 1; }
+    .catalog-nav { gap: 4px; margin-bottom: 22px; padding: 5px; }
+    .catalog-nav a { flex: 1 1 29%; padding-inline: 5px; font-size: 13px; }
+    .catalog-section { padding: 21px 0 25px; }
+    .prod-grid { gap: 9px; }
+    .prod-caption { padding: 10px; }
+    .catalog-more { padding-inline: 10px; }
+    .kit-details .prod-grid { grid-template-columns: 1fr; }
   }
 
   #cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:500;background:#16201b;border-top:1px solid rgba(255,255,255,.1);padding:1.1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;transform:translateY(100%);transition:transform .4s ease;}
@@ -181,6 +233,7 @@
   </div>
 </nav>
 
+<main>
 <div class="page-header">
   <div class="eyebrow" data-en="Product Range" data-zh="产品品类">Product Range</div>
   <h1 class="page-title" data-en="Formulations We've Brought to Life" data-zh="我们已实现量产的配方品类">Formulations We've Brought to Life</h1>
@@ -191,91 +244,289 @@
   </div>
 </div>
 
-<div class="prod-grid">
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/soothing-repair.jpg" alt="Soothing &amp; Repair"></div>
-      <div class="prod-caption">
-        <h4 data-en="Soothing &amp; Repair" data-zh="舒缓修护">Soothing &amp; Repair</h4>
-        <p data-en="Essence &amp; Cream duo for sensitive, compromised skin" data-zh="精华+面霜双拼，适用于敏感受损肌">Essence &amp; Cream duo for sensitive, compromised skin</p>
-      </div>
+<div class="catalog">
+  <nav class="catalog-nav" id="product-category-nav" aria-label="Product categories">
+    <a href="#face-care" data-en="Face Care" data-zh="面部护理">Face Care</a>
+    <a href="#body-care" data-en="Body Care" data-zh="身体护理">Body Care</a>
+    <a href="#mens-care" data-en="Men’s Care" data-zh="男士护理">Men’s Care</a>
+    <a href="#hair-care" data-en="Hair Care" data-zh="护发">Hair Care</a>
+    <a href="#baby-care" data-en="Baby Care" data-zh="婴幼儿护理">Baby Care</a>
+  </nav>
+
+  <section class="catalog-section" id="face-care" aria-labelledby="face-care-title">
+    <h2 id="face-care-title" data-en="Face Care" data-zh="面部护理">Face Care</h2>
+    <div class="prod-grid">
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/facial-cleansing-set.jpg" alt="Facial Cleansing Set" data-alt-en="Facial Cleansing Set" data-alt-zh="洁面套装" fetchpriority="high" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Facial Cleansing Set" data-zh="洁面套装">Facial Cleansing Set</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/exfoliating-facial-scrub.jpg" alt="Exfoliating Facial Scrub" data-alt-en="Exfoliating Facial Scrub" data-alt-zh="去角质面部磨砂膏" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Exfoliating Facial Scrub" data-zh="去角质面部磨砂膏">Exfoliating Facial Scrub</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img prod-img--portrait">
+          <img src="images/products/pre-makeup-moisturizing-spray.jpg" alt="Pre-Makeup Moisturizing Spray" data-alt-en="Pre-Makeup Moisturizing Spray" data-alt-zh="面部保湿喷雾" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Pre-Makeup Moisturizing Spray" data-zh="面部保湿喷雾">Pre-Makeup Moisturizing Spray</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img" style="--photo-scale: 1.07; --photo-position: center 60%">
+          <img src="images/products/retinol-anti-aging-stick.jpg" alt="Retinol Anti-Aging Stick" data-alt-en="Retinol Anti-Aging Stick" data-alt-zh="视黄醇抗衰老棒" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Retinol Anti-Aging Stick" data-zh="视黄醇抗衰老棒">Retinol Anti-Aging Stick</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/colloidal-sulfur-serum.jpg" alt="Concentrated Colloidal Sulfur Serum" data-alt-en="Concentrated Colloidal Sulfur Serum" data-alt-zh="胶态硫浓缩精华液" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Concentrated Colloidal Sulfur Serum" data-zh="胶态硫浓缩精华液">Concentrated Colloidal Sulfur Serum</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img prod-img--wide" style="--photo-width: 117%">
+          <img src="images/products/duo-cleansing-clay-mask.jpg" alt="Duo Cleansing Clay Mask" data-alt-en="Duo Cleansing Clay Mask" data-alt-zh="双效清洁泥膜" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Duo Cleansing Clay Mask" data-zh="双效清洁泥膜">Duo Cleansing Clay Mask</h3>
+        </div>
+      </article>
     </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/soothing-repair-2.jpg" alt="Clarifying"></div>
-      <div class="prod-caption">
-        <h4 data-en="Clarifying" data-zh="控油清痘">Clarifying</h4>
-        <p data-en="Oil-control essence, toner &amp; cream for acne-prone skin" data-zh="控油精华、爽肤水与面霜，适合痘痘肌">Oil-control essence, toner &amp; cream for acne-prone skin</p>
+    <details class="catalog-more">
+      <summary data-en="More face and sun care examples" data-zh="更多面部护理与防晒案例">More face and sun care examples</summary>
+      <div class="prod-grid">
+        <article class="prod-card">
+          <div class="prod-img"><img loading="lazy" decoding="async" src="images/soothing-repair.jpg" alt="Soothing &amp; Repair"></div>
+          <div class="prod-caption">
+            <h3 data-en="Soothing &amp; Repair" data-zh="舒缓修护">Soothing &amp; Repair</h3>
+            <p data-en="Essence &amp; Cream duo for sensitive, compromised skin" data-zh="精华+面霜双拼，适用于敏感受损肌">Essence &amp; Cream duo for sensitive, compromised skin</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/soothing-repair-2.jpg" alt="Clarifying"></div>
+          <div class="prod-caption">
+            <h3 data-en="Clarifying" data-zh="控油清痘">Clarifying</h3>
+            <p data-en="Oil-control essence, toner &amp; cream for acne-prone skin" data-zh="控油精华、爽肤水与面霜，适合痘痘肌">Oil-control essence, toner &amp; cream for acne-prone skin</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/clarifying.jpg" alt="Vitamin C Whitening"></div>
+          <div class="prod-caption">
+            <h3 data-en="Vitamin C Whitening" data-zh="维C美白">Vitamin C Whitening</h3>
+            <p data-en="Essence, toner &amp; cream for brightening &amp; even tone" data-zh="精华、爽肤水与面霜，均匀肤色亮肤">Essence, toner &amp; cream for brightening &amp; even tone</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/vitamin-c-whitening.jpg" alt="Hydrating"></div>
+          <div class="prod-caption">
+            <h3 data-en="Hydrating" data-zh="深层补水">Hydrating</h3>
+            <p data-en="Essence, toner &amp; cream for deep moisture" data-zh="精华、爽肤水与面霜，深层保湿锁水">Essence, toner &amp; cream for deep moisture</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img"><img loading="lazy" decoding="async" src="images/colloidal-sulfur.jpg" alt="Colloidal Sulfur"></div>
+          <div class="prod-caption">
+            <h3 data-en="Colloidal Sulfur" data-zh="胶体硫磺">Colloidal Sulfur</h3>
+            <p data-en="Anti-acne clay mask, cream &amp; spot powder" data-zh="去痘泥膜、面霜与点状祛痘粉">Anti-acne clay mask, cream &amp; spot powder</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img" style="--photo-position: center 72%"><img loading="lazy" decoding="async" src="images/for-teenagers.jpg" alt="For Teenagers"></div>
+          <div class="prod-caption">
+            <h3 data-en="For Teenagers" data-zh="青少年护肤">For Teenagers</h3>
+            <p data-en="Toner, cleanser, gel &amp; lotion for young skin" data-zh="爽肤水、洁面、啫喱与乳液，专为年轻肌设计">Toner, cleanser, gel &amp; lotion for young skin</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img" style="--photo-position: center 65%"><img loading="lazy" decoding="async" src="images/revitalizing-firming.jpg" alt="Revitalizing Firming"></div>
+          <div class="prod-caption">
+            <h3 data-en="Revitalizing Firming" data-zh="紧致抗衰">Revitalizing Firming</h3>
+            <p data-en="Cream, eye cream &amp; serum for anti-aging care" data-zh="面霜、眼霜与精华，抗衰紧致套组">Cream, eye cream &amp; serum for anti-aging care</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img"><img loading="lazy" decoding="async" src="images/caffeine-revitalizing.jpg" alt="Caffeine Revitalizing"></div>
+          <div class="prod-caption">
+            <h3 data-en="Caffeine Revitalizing" data-zh="咖啡因焕活">Caffeine Revitalizing</h3>
+            <p data-en="Toner, essence &amp; cream for de-puffing &amp; radiance" data-zh="爽肤水、精华与面霜，消肿提亮">Toner, essence &amp; cream for de-puffing &amp; radiance</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img" style="--photo-position: center 65%"><img loading="lazy" decoding="async" src="images/sun-care.jpg" alt="Sun Care"></div>
+          <div class="prod-caption">
+            <h3 data-en="Sun Care" data-zh="防晒护理">Sun Care</h3>
+            <p data-en="Sunscreen, stick, lip gloss &amp; tinted SPF formats" data-zh="防晒霜、防晒棒、护唇彩与有色SPF系列">Sunscreen, stick, lip gloss &amp; tinted SPF formats</p>
+          </div>
+        </article>
       </div>
+    </details>
+  </section>
+
+  <section class="catalog-section" id="body-care" aria-labelledby="body-care-title">
+    <h2 id="body-care-title" data-en="Body Care" data-zh="身体护理">Body Care</h2>
+    <div class="prod-grid">
+      <article class="prod-card">
+        <div class="prod-img prod-img--portrait" style="--photo-height: 90%; --photo-background: #e2e2e2">
+          <img src="images/products/deep-moisturizing-body-lotion.jpg" alt="Deep Moisturizing Body Lotion" data-alt-en="Deep Moisturizing Body Lotion" data-alt-zh="深层保湿身体乳" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Deep Moisturizing Body Lotion" data-zh="深层保湿身体乳">Deep Moisturizing Body Lotion</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img prod-img--portrait" style="--photo-height: 92%; --photo-background: #e2e2e2">
+          <img src="images/products/microbead-shower-gel.jpg" alt="Microbead Shower Gel" data-alt-en="Microbead Shower Gel" data-alt-zh="含微珠沐浴露" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Microbead Shower Gel" data-zh="含微珠沐浴露">Microbead Shower Gel</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img prod-img--portrait" style="--photo-height: 91%; --photo-background: #e2e2e2">
+          <img src="images/products/nourishing-bath-oil.jpg" alt="Nourishing Bath Oil" data-alt-en="Nourishing Bath Oil" data-alt-zh="滋养沐浴油" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Nourishing Bath Oil" data-zh="滋养沐浴油">Nourishing Bath Oil</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/creamy-body-scrub.jpg" alt="Creamy Body Scrub" data-alt-en="Creamy Body Scrub" data-alt-zh="身体磨砂膏" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Creamy Body Scrub" data-zh="身体磨砂膏">Creamy Body Scrub</h3>
+        </div>
+      </article>
     </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/clarifying.jpg" alt="Vitamin C Whitening"></div>
-      <div class="prod-caption">
-        <h4 data-en="Vitamin C Whitening" data-zh="维C美白">Vitamin C Whitening</h4>
-        <p data-en="Essence, toner &amp; cream for brightening &amp; even tone" data-zh="精华、爽肤水与面霜，均匀肤色亮肤">Essence, toner &amp; cream for brightening &amp; even tone</p>
+    <details class="catalog-more">
+      <summary data-en="More body and intimate care examples" data-zh="更多身体护理与私密护理案例">More body and intimate care examples</summary>
+      <div class="prod-grid">
+        <article class="prod-card">
+          <div class="prod-img prod-img--wide prod-img--extend-scene" style="--photo-width: 114%"><img loading="lazy" decoding="async" src="images/hydrating.jpg" alt="Body Scrub"></div>
+          <div class="prod-caption">
+            <h3 data-en="Body Scrub" data-zh="身体磨砂">Body Scrub</h3>
+            <p data-en="Multi-variant exfoliating body scrub packaging" data-zh="多款身体磨砂膏包装组合">Multi-variant exfoliating body scrub packaging</p>
+          </div>
+        </article>
+        <article class="prod-card">
+          <div class="prod-img" style="--photo-position: center 82%"><img loading="lazy" decoding="async" src="images/body-scrub.jpg" alt="Balancing Intimate Care"></div>
+          <div class="prod-caption">
+            <h3 data-en="Balancing Intimate Care" data-zh="私密护理">Balancing Intimate Care</h3>
+            <p data-en="Cleanser, body mist &amp; nourishing oil" data-zh="洁净液、身体喷雾与滋养油">Cleanser, body mist &amp; nourishing oil</p>
+          </div>
+        </article>
       </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/vitamin-c-whitening.jpg" alt="Hydrating"></div>
-      <div class="prod-caption">
-        <h4 data-en="Hydrating" data-zh="深层补水">Hydrating</h4>
-        <p data-en="Essence, toner &amp; cream for deep moisture" data-zh="精华、爽肤水与面霜，深层保湿锁水">Essence, toner &amp; cream for deep moisture</p>
+    </details>
+  </section>
+
+  <section class="catalog-section" id="mens-care" aria-labelledby="mens-care-title">
+    <h2 id="mens-care-title" data-en="Men’s Care" data-zh="男士护理">Men’s Care</h2>
+    <article>
+      <div class="prod-card catalog-feature">
+        <div class="prod-img"><img loading="lazy" decoding="async" src="images/mens-care.jpg" alt="Men’s skincare set" data-alt-en="Men’s skincare set" data-alt-zh="男士护肤套组"></div>
+        <div class="prod-caption">
+          <h3 data-en="Men’s Skincare Set" data-zh="男士护肤套组">Men’s Skincare Set</h3>
+          <p data-en="Oil-control cleanser, lotion &amp; cream" data-zh="控油洁面、乳液与面霜">Oil-control cleanser, lotion &amp; cream</p>
+        </div>
       </div>
+      <details class="catalog-more kit-details">
+        <summary data-en="View what’s in the set" data-zh="查看套组细节">View what’s in the set</summary>
+        <div class="prod-grid">
+          <figure class="prod-card">
+            <div class="prod-img">
+              <img src="images/products/mens-oil-control-facial-cleanser.jpg" alt="Men’s oil-control facial cleanser tube and texture" data-alt-en="Men’s oil-control facial cleanser tube and texture" data-alt-zh="男士控油洁面的软管包装与质地" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="prod-caption" data-en="Oil-Control Facial Cleanser" data-zh="男士控油洁面">Oil-Control Facial Cleanser</figcaption>
+          </figure>
+          <figure class="prod-card">
+            <div class="prod-img">
+              <img src="images/products/mens-oil-control-moisturizing-lotion.jpg" alt="Men’s oil-control moisturizing lotion bottle and pump detail" data-alt-en="Men’s oil-control moisturizing lotion bottle and pump detail" data-alt-zh="男士控油保湿乳液的瓶身与泵头细节" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="prod-caption" data-en="Oil-Control Moisturizing Lotion" data-zh="男士控油保湿乳液">Oil-Control Moisturizing Lotion</figcaption>
+          </figure>
+          <figure class="prod-card">
+            <div class="prod-img">
+              <img src="images/products/mens-refreshing-hydrating-cream.jpg" alt="Men’s refreshing hydrating cream jar and texture" data-alt-en="Men’s refreshing hydrating cream jar and texture" data-alt-zh="男士清爽保湿面霜的罐装包装与质地" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="prod-caption" data-en="Refreshing Hydrating Cream" data-zh="男士清爽保湿面霜">Refreshing Hydrating Cream</figcaption>
+          </figure>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <section class="catalog-section" id="hair-care" aria-labelledby="hair-care-title">
+    <h2 id="hair-care-title" data-en="Hair Care" data-zh="护发">Hair Care</h2>
+    <div class="prod-grid">
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/moroccan-argan-oil-shampoo.jpg" alt="Moroccan Argan Oil Shampoo" data-alt-en="Moroccan Argan Oil Shampoo" data-alt-zh="摩洛哥坚果油洗发水" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Moroccan Argan Oil Shampoo" data-zh="摩洛哥坚果油洗发水">Moroccan Argan Oil Shampoo</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/biotin-conditioner.jpg" alt="Biotin Conditioner" data-alt-en="Biotin Conditioner" data-alt-zh="生物素护发素" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Biotin Conditioner" data-zh="生物素护发素">Biotin Conditioner</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img">
+          <img src="images/products/repair-hair-oil.jpg" alt="Repair Hair Oil" data-alt-en="Repair Hair Oil" data-alt-zh="修护发油" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Repair Hair Oil" data-zh="修护发油">Repair Hair Oil</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img" style="--photo-scale: 1.1; --photo-position: center 68%">
+          <img src="images/products/repair-hair-mask.jpg" alt="Repair Hair Mask" data-alt-en="Repair Hair Mask" data-alt-zh="修护发膜" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Repair Hair Mask" data-zh="修护发膜">Repair Hair Mask</h3>
+        </div>
+      </article>
     </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/hydrating.jpg" alt="Body Scrub"></div>
-      <div class="prod-caption">
-        <h4 data-en="Body Scrub" data-zh="身体磨砂">Body Scrub</h4>
-        <p data-en="Multi-variant exfoliating body scrub packaging" data-zh="多款身体磨砂膏包装组合">Multi-variant exfoliating body scrub packaging</p>
-      </div>
+  </section>
+
+  <section class="catalog-section" id="baby-care" aria-labelledby="baby-care-title">
+    <h2 id="baby-care-title" data-en="Baby Care" data-zh="婴幼儿护理">Baby Care</h2>
+    <div class="prod-grid">
+      <article class="prod-card">
+        <div class="prod-img prod-img--portrait" style="--photo-background: #e2e2e2">
+          <img src="images/products/baby-shower-gel.jpg" alt="Baby Shower Gel" data-alt-en="Baby Shower Gel" data-alt-zh="婴儿沐浴露" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Baby Shower Gel" data-zh="婴儿沐浴露">Baby Shower Gel</h3>
+        </div>
+      </article>
+      <article class="prod-card">
+        <div class="prod-img prod-img--portrait" style="--photo-background: linear-gradient(#e7e7e7 65%, #e2e2e2)">
+          <img src="images/products/baby-lotion.jpg" alt="Baby Lotion" data-alt-en="Baby Lotion" data-alt-zh="婴儿润肤乳" loading="lazy" decoding="async">
+        </div>
+        <div class="prod-caption">
+          <h3 data-en="Baby Lotion" data-zh="婴儿润肤乳">Baby Lotion</h3>
+        </div>
+      </article>
     </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/body-scrub.jpg" alt="Balancing Intimate Care"></div>
-      <div class="prod-caption">
-        <h4 data-en="Balancing Intimate Care" data-zh="私密护理">Balancing Intimate Care</h4>
-        <p data-en="Cleanser, body mist &amp; nourishing oil" data-zh="洁净液、身体喷雾与滋养油">Cleanser, body mist &amp; nourishing oil</p>
-      </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/sun-care.jpg" alt="Sun Care"></div>
-      <div class="prod-caption">
-        <h4 data-en="Sun Care" data-zh="防晒护理">Sun Care</h4>
-        <p data-en="Sunscreen, stick, lip gloss &amp; tinted SPF formats" data-zh="防晒霜、防晒棒、护唇彩与有色SPF系列">Sunscreen, stick, lip gloss &amp; tinted SPF formats</p>
-      </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/colloidal-sulfur.jpg" alt="Colloidal Sulfur"></div>
-      <div class="prod-caption">
-        <h4 data-en="Colloidal Sulfur" data-zh="胶体硫磺">Colloidal Sulfur</h4>
-        <p data-en="Anti-acne clay mask, cream &amp; spot powder" data-zh="去痘泥膜、面霜与点状祛痘粉">Anti-acne clay mask, cream &amp; spot powder</p>
-      </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/for-teenagers.jpg" alt="For Teenagers"></div>
-      <div class="prod-caption">
-        <h4 data-en="For Teenagers" data-zh="青少年护肤">For Teenagers</h4>
-        <p data-en="Toner, cleanser, gel &amp; lotion for young skin" data-zh="爽肤水、洁面、啫喱与乳液，专为年轻肌设计">Toner, cleanser, gel &amp; lotion for young skin</p>
-      </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/revitalizing-firming.jpg" alt="Revitalizing Firming"></div>
-      <div class="prod-caption">
-        <h4 data-en="Revitalizing Firming" data-zh="紧致抗衰">Revitalizing Firming</h4>
-        <p data-en="Cream, eye cream &amp; serum for anti-aging care" data-zh="面霜、眼霜与精华，抗衰紧致套组">Cream, eye cream &amp; serum for anti-aging care</p>
-      </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/mens-care.jpg" alt="Men's Care"></div>
-      <div class="prod-caption">
-        <h4 data-en="Men's Care" data-zh="男士护理">Men's Care</h4>
-        <p data-en="Oil-control cleanser, lotion &amp; cream" data-zh="控油洁面、乳液与面霜">Oil-control cleanser, lotion &amp; cream</p>
-      </div>
-    </div>
-    <div class="prod-card">
-      <div class="prod-img"><img src="images/caffeine-revitalizing.jpg" alt="Caffeine Revitalizing"></div>
-      <div class="prod-caption">
-        <h4 data-en="Caffeine Revitalizing" data-zh="咖啡因焕活">Caffeine Revitalizing</h4>
-        <p data-en="Toner, essence &amp; cream for de-puffing &amp; radiance" data-zh="爽肤水、精华与面霜，消肿提亮">Toner, essence &amp; cream for de-puffing &amp; radiance</p>
-      </div>
-    </div>
+  </section>
 </div>
 
 <p class="pending-note" data-en="More product lines and packaging formats available on request." data-zh="更多产品线及包装规格，可按需提供。">More product lines and packaging formats available on request.</p>
@@ -284,6 +535,7 @@
   <h3 data-en="Have a Product Idea in Mind?" data-zh="有了产品想法？">Have a Product Idea in Mind?</h3>
   <a class="cta-btn" href="/#contact" data-en="Start a Conversation →" data-zh="立即开启对话 →">Start a Conversation →</a>
 </section>
+</main>
 
 <footer class="site-footer">
   <div class="footer-grid">
@@ -330,6 +582,7 @@
 const productsMenu = document.getElementById('products-nav-links');
 const productsMenuToggle = document.getElementById('products-menu-toggle');
 const productsNav = productsMenuToggle.closest('nav');
+const productCategoryNav = document.getElementById('product-category-nav');
 const productsMobileViewport = window.matchMedia('(max-width: 900px)');
 
 function isProductsMenuOpen() {
@@ -380,6 +633,10 @@ function renderLanguage(lang) {
   document.querySelectorAll('[data-en]').forEach(function(el) {
     el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
   });
+  document.querySelectorAll('[data-alt-zh]').forEach(function(img) {
+    img.alt = lang === 'zh' ? img.dataset.altZh : img.dataset.altEn;
+  });
+  productCategoryNav.setAttribute('aria-label', lang === 'zh' ? '产品品类' : 'Product categories');
   updateProductsMenuLabel();
 }
 
