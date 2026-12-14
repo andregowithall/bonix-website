@@ -125,6 +125,7 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.6vw,46px);font-
 .cmarrow{margin-left:auto;color:var(--accent);font-size:16px;opacity:0;transition:opacity .2s;}
 .cmethod:hover .cmarrow{opacity:1;}
 .cform{background:#fff;border:1px solid var(--border);border-radius:16px;padding:2.2rem;}
+#inquiry-form{scroll-margin-top:80px;}
 .form-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
 .form-sub{font-size:13px;color:var(--muted);margin-bottom:1.8rem;}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
@@ -186,7 +187,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);}
 .why-dept-stat{font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.03em;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.07);}
 .prod-layout{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem;align-items:center;}
 .prod-visual{position:relative;border-radius:16px;overflow:hidden;}
-.prod-visual img{width:100%;display:block;border-radius:16px;}
+.prod-visual img{width:100%;height:auto;display:block;border-radius:16px;}
 .prod-visual-cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(13,33,55,.9),transparent);color:#fff;font-size:12px;padding:1.5rem 1.2rem .9rem;}
 .stage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem;}
 .stage-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;transition:all .3s;}
@@ -649,7 +650,7 @@ body{overflow-x:hidden;}
         <a class="btn btn-accent reveal reveal-d3" href="certifications.html" id="cert-btn" style="margin-top:1.8rem;display:inline-flex;">Explore Our Certifications →</a>
       </div>
       <div>
-        <img src="cert-badges.jpeg" alt="certifications" loading="lazy" style="width:100%;border-radius:16px;display:block;">
+        <img src="cert-badges.jpeg" alt="certifications" width="1200" height="372" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block;">
       </div>
     </div>
   </div>
@@ -664,7 +665,7 @@ body{overflow-x:hidden;}
     </div>
     <div class="prod-layout fade-in">
       <div class="prod-visual">
-        <img src="prod-visual.jpeg" alt="customisable product packaging" loading="lazy">
+        <img src="prod-visual.jpeg" alt="customisable product packaging" width="962" height="666" loading="lazy">
         <div class="prod-visual-cap" id="pvcap">Neutral samples shown — fully customisable to your brand</div>
       </div>
       <div>
@@ -720,7 +721,7 @@ body{overflow-x:hidden;}
             <p class="sec-sub reveal reveal-d2" data-en="We source actives and bases from globally recognized ingredient suppliers — ensuring consistent quality and performance in every formula." data-zh="我们与全球知名原料供应商合作，确保每批配方的品质稳定性与功效一致性。">We source actives and bases from globally recognized ingredient suppliers — ensuring consistent quality and performance in every formula.</p>
         </div>
         <div class="fade-in" style="margin-top:2rem;">
-            <img src="ingredients.png" alt="Ingredient Partners" style="width:100%;border-radius:8px;display:block;">
+            <img src="ingredients.png" alt="Ingredient Partners" width="2234" height="804" style="width:100%;height:auto;border-radius:8px;display:block;">
         </div>
         <p class="sec-sub" style="margin-top:1.5rem;font-size:0.85rem;color:#888;" data-en="Including partners from France (Sederma), Japan (Mitsubishi), Korea (Daemyung), USA (Lubrizol), Germany (Schulke), Switzerland (ABAC) and beyond." data-zh="合作单位包括法国仙婷、日本三菱、韩国多美、美国莱宝、德国舒美、瑞士ABAC等知名原料供应商。">Including partners from France (Sederma), Japan (Mitsubishi), Korea (Daemyung), USA (Lubrizol), Germany (Schulke), Switzerland (ABAC) and beyond.</p>
     </div>
@@ -752,10 +753,10 @@ body{overflow-x:hidden;}
           </div>
         </div>
       </div>
-      <div class="cform">
+      <div class="cform" id="inquiry-form">
         <div class="form-title" id="ft">Send an Inquiry</div>
         <div class="form-sub" id="fs">We'll reply within 24 hours.</div>
-        <form id="inquiry-form" action="https://formspree.io/f/xojzvpzy" method="POST" onsubmit="return handleFormSubmit(event)">
+        <form aria-labelledby="ft" action="https://formspree.io/f/xojzvpzy" method="POST" onsubmit="return handleFormSubmit(event)">
         <div class="frow">
           <div class="fg"><label id="fl1" for="f-name">Name<span class="req">*</span></label><input id="f-name" type="text" name="name" placeholder="Your name" required><div class="ferr"></div></div>
           <div class="fg"><label id="fl2" for="f-company">Company</label><input id="f-company" type="text" name="company" placeholder="Brand / Company"><div class="ferr"></div></div>
@@ -904,9 +905,8 @@ function positionTip(item,tip){
   tip.style.left=left+'px';
   tip.style.top=top+'px';
 }
-function setLang(l){
+function renderLanguage(l){
   cl=l;
-  document.documentElement.lang=l;
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',(l==='en'&&b.textContent==='EN')||(l==='zh'&&b.textContent==='中文')));
   const d=TXT[l];
   Object.keys(d).forEach(k=>{const e=document.getElementById(k);if(e)e.innerHTML=d[k];});
@@ -918,25 +918,6 @@ function setLang(l){
   const plh={'f-name':{en:'Your name',zh:'您的姓名'},'f-company':{en:'Brand / Company',zh:'品牌 / 公司名称'},'f-email':{en:'you@brand.com',zh:'you@brand.com'},'f-phone':{en:'+86 / International',zh:'+86 / 国际号码'},'f-brief':{en:'Product type, target market, quantity, timeline...',zh:'产品类型、目标市场、数量、时间线…'}};
   Object.entries(plh).forEach(([id,t])=>{const el=document.getElementById(id);if(el)el.placeholder=l==='zh'?t.zh:t.en;});
   renderProducts();
-
-// Number count-up
-function animateCount(el){
-  const target=parseInt(el.getAttribute('data-count'));
-  if(isNaN(target))return;
-  const span=el.querySelector('span');
-  const spanHTML=span?span.outerHTML:'';
-  const dur=1400;const t0=performance.now();
-  function step(t){
-    const p=Math.min((t-t0)/dur,1);
-    const e=1-Math.pow(1-p,3);
-    const cur=Math.round(target*e);
-    el.innerHTML=cur+spanHTML;
-    if(p<1)requestAnimationFrame(step);else el.innerHTML=target+spanHTML;
-  }
-  requestAnimationFrame(step);
-}
-const countObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);countObs.unobserve(e.target);}});},{threshold:.4});
-document.querySelectorAll('.tnum[data-count]').forEach(el=>countObs.observe(el));
 }
 const SVGI={'brand':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,'private':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>`,'sample':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6l-4.5 9A2 2 0 0 0 6.3 20h11.4a2 2 0 0 0 1.8-3L15 8V2"/><path d="M7 2h10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`};
 
@@ -1087,8 +1068,6 @@ async function handleFormSubmit(ev) {
 }
 const obs=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('visible');});},{threshold:0.08});
 document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
-renderProducts();
-
 // Number count-up
 function animateCount(el){
   const target=parseInt(el.getAttribute('data-count'));
@@ -1158,6 +1137,11 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
     <button id="cookie-accept" data-en="Accept" data-zh="接受">Accept</button>
   </div>
 </div>
+<script src="site-language.js"></script>
+<script>
+const setLang = bindBonixLanguage(renderLanguage, 'en');
+if (cl === 'en') renderProducts();
+</script>
 <script src="cookie-consent.js"></script>
 </body>
 </html>

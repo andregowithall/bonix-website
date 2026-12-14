@@ -151,17 +151,17 @@
   </div>
 </div>
 
+<script src="site-language.js"></script>
 <script>
-function setLang(lang) {
+function renderLanguage(lang) {
   document.querySelectorAll('.lang-toggle button').forEach(function(b) {
     b.classList.toggle('on', b.textContent.trim() === (lang === 'en' ? 'EN' : '中文'));
   });
   document.querySelectorAll('[data-en]').forEach(function(el) {
     el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
   });
-  localStorage.setItem('bonix-lang', lang);
 }
-(function() { setLang(localStorage.getItem('bonix-lang') || 'en'); })();
+const setLang = bindBonixLanguage(renderLanguage);
 
 </script>
 <script src="cookie-consent.js"></script>
