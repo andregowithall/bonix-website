@@ -344,9 +344,10 @@ footer .logo-mark path:first-child{fill:#fff;}
 .fg input.f-invalid,.fg select.f-invalid,.fg textarea.f-invalid{border-color:#d93025!important;background:rgba(217,48,37,.03);}
 .fg input.f-valid,.fg select.f-valid,.fg textarea.f-valid{border-color:var(--accent)!important;}
 .fsub:disabled{opacity:.65;cursor:not-allowed;animation:none;}
-#form-msg{border-radius:8px;font-size:13.5px;font-weight:500;line-height:1.6;padding:12px 16px;margin-bottom:1rem;display:none;}
-#form-msg.ok{background:#e9f0ec;color:var(--accent-dark);display:block;}
-#form-msg.err{background:#fde8e8;color:#c62828;display:block;}
+#form-msg{border-radius:8px;font-size:13.5px;font-weight:500;line-height:1.6;}
+#form-msg:not(:empty){padding:12px 16px;margin-bottom:1rem;}
+#form-msg.ok{background:#e9f0ec;color:var(--accent-dark);}
+#form-msg.err{background:#fde8e8;color:#c62828;}
 .req{color:#d93025;margin-left:2px;font-weight:700;}
 /* ── Overflow prevention ─────────────────────────────── */
 body{overflow-x:hidden;}
@@ -772,7 +773,7 @@ body{overflow-x:hidden;}
           </select>
         </div>
         <div class="fg"><label id="fl5" for="f-brief">Your Brief<span class="req">*</span></label><textarea id="f-brief" name="brief" rows="4" placeholder="Product type, target market, quantity, timeline..." required></textarea><div class="ferr"></div></div>
-        <div id="form-msg"></div>
+        <div id="form-msg" role="status"></div>
         <button type="submit" class="fsub fsub-pulse" id="fsb">Send Inquiry &rarr;</button>
         </form>
       </div>
@@ -995,7 +996,8 @@ async function handleFormSubmit(ev) {
     if (el) { clearFieldErr(el); el.classList.remove('f-valid'); }
   });
   const msg = document.getElementById('form-msg');
-  msg.className = ''; msg.textContent = ''; msg.style.display = 'none';
+  msg.className = '';
+  msg.textContent = '';
 
   const isCn = cl === 'zh';
   let ok = true;
@@ -1044,32 +1046,36 @@ async function handleFormSubmit(ev) {
       body: new FormData(ev.target),
       headers: { 'Accept': 'application/json' }
     });
-    if (res.ok) {
-      if (typeof window.bonixTrackEvent === 'function') {
-        window.bonixTrackEvent('form_submit_success', {
-          form_id: 'main_inquiry',
-          form_provider: 'formspree',
-          language: document.documentElement.lang.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'
-        });
-      }
-      msg.textContent = isCn ? '感谢您的来信！我们将在 24 小时内回复。' : "Thank you! We'll get back to you within 24 hours.";
-      msg.className = 'ok';
-      ev.target.reset();
-      ['f-name','f-email','f-phone','f-brief'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('f-valid','f-invalid');
-      });
-      btn.innerHTML = isCn ? '✓&nbsp;已发送' : '✓&nbsp;Sent';
-      btn.style.background = 'var(--green)';
-    } else {
-      throw new Error('server error');
-    }
+    if (!res.ok) throw new Error('server error');
   } catch (_) {
-    msg.textContent = isCn ? '发送失败，请重试。' : 'Something went wrong. Please try again.';
     msg.className = 'err';
+    msg.textContent = isCn ? '发送失败，请重试。' : 'Something went wrong. Please try again.';
     btn.disabled = false;
     btn.classList.add('fsub-pulse');
     btn.innerHTML = origText;
+    return false;
+  }
+
+  msg.className = 'ok';
+  msg.textContent = isCn ? '感谢您的来信！我们将在 24 小时内回复。' : "Thank you! We'll get back to you within 24 hours.";
+  ev.target.reset();
+  ['f-name','f-email','f-phone','f-brief'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('f-valid','f-invalid');
+  });
+  btn.innerHTML = isCn ? '✓&nbsp;已发送' : '✓&nbsp;Sent';
+  btn.style.background = 'var(--green)';
+
+  try {
+    if (typeof window.bonixTrackEvent === 'function') {
+      window.bonixTrackEvent('form_submit_success', {
+        form_id: 'main_inquiry',
+        form_provider: 'formspree',
+        language: document.documentElement.lang.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'
+      });
+    }
+  } catch (_) {
+    // An analytics error must not affect the inquiry confirmation.
   }
   return false;
 }

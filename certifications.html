@@ -55,17 +55,20 @@
   #cookie-accept{padding:9px 24px;background:#2f5d4f;color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
   #cookie-decline{padding:9px 20px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;}
 </style>
+<link rel="stylesheet" href="mobile-menu.css">
 </head>
 <body>
 
-<nav class="nav">
+<nav class="nav mobile-nav">
   <a href="/" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C16 3 6 11.5 6 19.5C6 25 10.5 29 16 29C21.5 29 26 25 26 19.5C26 11.5 16 3 16 3Z" fill="var(--accent)"/><path d="M16 9.5C16 9.5 11.5 14 11.5 18.8C11.5 22 13.5 24.2 16 24.2" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/></svg><span>BO<b>NIX</b></span></a>
-  <div class="nav-links">
+  <div class="nav-links" id="site-nav-links">
     <a href="facility.html" data-en="Manufacturing Capabilities" data-zh="制造能力">Manufacturing Capabilities</a>
-    <a href="certifications.html" class="active" data-en="Certifications" data-zh="资质认证">Certifications</a>
+    <a href="certifications.html" class="active" aria-current="page" data-en="Certifications" data-zh="资质认证">Certifications</a>
     <a href="products.html" data-en="Products" data-zh="产品品类">Products</a>
     <a href="process.html" data-en="Process" data-zh="合作流程">Process</a>
     <a href="/#contact" data-en="Contact" data-zh="联系我们">Contact</a>
+    <a href="/#inquiry-form" class="mobile-menu-action mobile-menu-form" data-en="Request a Quote" data-zh="填写询价表单">Request a Quote</a>
+    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn mobile-menu-action" data-en="WhatsApp Us" data-zh="WhatsApp 联系">WhatsApp Us</a>
   </div>
   <div class="nav-right">
     <div class="lang-toggle">
@@ -73,6 +76,10 @@
       <button onclick="setLang('zh')">中文</button>
     </div>
     <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn" data-en="Get a Quote" data-zh="立即询价">Get a Quote</a>
+    <button type="button" class="mobile-menu-toggle" aria-controls="site-nav-links" aria-expanded="false" aria-label="Open menu">
+      <span class="menu-open-icon" aria-hidden="true">☰</span>
+      <span class="menu-close-icon" aria-hidden="true">×</span>
+    </button>
   </div>
 </nav>
 
@@ -164,6 +171,7 @@ function renderLanguage(lang) {
 const setLang = bindBonixLanguage(renderLanguage);
 
 </script>
+<script src="mobile-menu.js"></script>
 <script src="cookie-consent.js"></script>
 </body>
 </html>
