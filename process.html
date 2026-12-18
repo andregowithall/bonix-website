@@ -467,22 +467,30 @@
 
 <script src="site-language.js"></script>
 <script>
-let procActiveKey = 'oem';
-function renderActiveFlow(){
-  document.querySelectorAll('[data-proc-panel]').forEach(function(panel){
-    panel.hidden = panel.getAttribute('data-proc-panel') !== procActiveKey;
+const processTabs = [...document.querySelectorAll('.proc-tab')];
+const processPanels = document.querySelectorAll('[data-proc-panel]');
+
+function renderActiveFlow() {
+  const linkedKey = window.location.hash.slice(1);
+  const activeKey = processTabs.some(tab => tab.dataset.key === linkedKey) ? linkedKey : 'oem';
+
+  processPanels.forEach(panel => {
+    panel.hidden = panel.dataset.procPanel !== activeKey;
   });
-  document.querySelectorAll('.proc-tab').forEach(function(btn){
-    const active = btn.getAttribute('data-key') === procActiveKey;
-    btn.setAttribute('aria-pressed', String(active));
+  processTabs.forEach(tab => {
+    tab.setAttribute('aria-pressed', String(tab.dataset.key === activeKey));
   });
 }
-document.querySelectorAll('.proc-tab').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    procActiveKey = btn.getAttribute('data-key');
+
+processTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    window.history.replaceState(window.history.state, '', '#' + tab.dataset.key);
     renderActiveFlow();
   });
 });
+window.addEventListener('hashchange', renderActiveFlow);
+renderActiveFlow();
+
 function renderLanguage(lang) {
   document.querySelectorAll('.lang-toggle button').forEach(function(b) {
     b.classList.toggle('on', b.textContent.trim() === (lang === 'en' ? 'EN' : '中文'));
@@ -490,7 +498,6 @@ function renderLanguage(lang) {
   document.querySelectorAll('[data-en]').forEach(function(el) {
     el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
   });
-  if (typeof renderActiveFlow === 'function') renderActiveFlow();
 }
 const setLang = bindBonixLanguage(renderLanguage);
 

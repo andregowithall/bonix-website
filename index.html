@@ -70,13 +70,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;background:rgba(
 .btn-navy:hover{opacity:.85;}
 .hero-badges{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
 .hbadge{color:var(--text);font-size:13px;font-weight:500;}
-.trust-strip{background:var(--navy);}
-.tsi{max-width:1360px;margin:0 auto;padding:0 2.5rem;display:flex;align-items:stretch;flex-wrap:wrap;}
-.ti{flex:1;min-width:160px;display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.8rem;border-right:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65);font-size:12px;}
+.trust-strip{background:var(--navy);scroll-margin-top:64px;}
+.tsi{max-width:1360px;margin:0 auto;padding:0 2.5rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.ti{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.25rem;padding:1.4rem 1.8rem;border-right:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65);font-size:12px;line-height:1.4;}
 .ti:last-child{border-right:none;}
-.ti strong{color:#fff;font-size:15px;display:block;margin-bottom:1px;}
-.ti .tnum{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#fff;line-height:1;}
-.ti .tnum span{font-size:18px;color:var(--gold);}
+.ti strong{color:#fff;font-size:16px;line-height:1.35;}
+@media(max-width:768px){
+  .tsi{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ti{padding:1rem 1.2rem;}
+  .ti:nth-child(2n){border-right:0;}
+  .ti:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1);}
+}
 .sec{padding:7rem 0;}
 .sec-inner{max-width:1360px;margin:0 auto;padding:0 2.5rem;}
 .sec-alt{background:var(--bg);}
@@ -88,14 +92,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;background:rgba(
 h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.6vw,46px);font-weight:700;letter-spacing:-.5px;line-height:1.12;color:var(--charcoal);margin-bottom:.8rem;}
 .sec-sub{color:var(--muted);font-size:16px;max-width:560px;line-height:1.8;}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:1rem;}
-.svc-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .3s;cursor:pointer;}
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .3s;cursor:pointer;text-decoration:none;}
 .svc-card:hover{box-shadow:0 16px 50px rgba(138,109,66,.14);transform:translateY(-5px);border-color:var(--accent);}
+.svc-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
 .svc-num{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:var(--accent);}
-.svc-body{padding:2rem;}
+.svc-body{padding:2rem;display:flex;flex-direction:column;height:100%;}
 
 .svc-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:.6rem;}
 .svc-desc{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:1rem;}
-.svc-link{font-size:13px;font-weight:600;color:var(--accent);}
+.svc-link{font-size:13px;font-weight:600;color:var(--accent);margin-top:auto;}
 .prod-list{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:10px;overflow:hidden;}
 .prod-item{background:#fff;padding:1.2rem 1rem;text-align:center;font-size:13px;font-weight:500;color:var(--navy);transition:all .2s;cursor:default;}
 .prod-item:hover{background:var(--accent-light);color:var(--accent);}
@@ -368,7 +373,7 @@ body{overflow-x:hidden;}
 /* ── Mobile 768px — additional fixes ────────────────── */
 @media(max-width:900px){
   #scroll-progress{top:56px;}
-  .ti{min-width:0;font-size:14px;}
+  .ti{font-size:14px;}
   .fg label{font-size:14px;}
   .cinfo,.cform{padding:1.5rem;}
   .hw-sub{font-size:14px;}
@@ -397,9 +402,8 @@ body{overflow-x:hidden;}
 
 /* ── Mobile 480px — tight screens ───────────────────── */
 @media(max-width:480px){
-  .tsi{flex-direction:column;padding:0;}
-  .ti{flex:none;width:100%;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);padding:.9rem 1.2rem;}
-  .ti:last-child{border-bottom:none;}
+  .tsi{padding:0;}
+  .ti{padding:.9rem 1rem;}
   .nav-cta{padding:7px 14px;font-size:12px;letter-spacing:0;}
   .cinfo,.cform{padding:1.2rem;}
   .modal{padding:1.5rem 1.2rem;}
@@ -462,7 +466,7 @@ body{overflow-x:hidden;}
 .equip-title{padding:1.1rem 1.2rem;font-size:13px;font-weight:600;color:#fff;line-height:1.5;}
 @media(max-width:1024px){.fac-layout{grid-template-columns:1fr;}.cap-imgs{grid-template-columns:1fr;}.cap-stats{grid-template-columns:repeat(3,1fr);}.equip-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:768px){.cap-stats{grid-template-columns:1fr 1fr;}.equip-grid{grid-template-columns:1fr;}.fac-stats{gap:1.2rem;}}
-.capacity-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:2.5rem;}
+.capacity-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:2.5rem;}
 .capacity-stat{padding:1.6rem .8rem;text-align:center;border-right:1px solid var(--border);cursor:default;transition:background .25s ease;}
 .capacity-stat:last-child{border-right:none;}
 .capacity-stat:hover{background:var(--bg);}
@@ -472,7 +476,7 @@ body{overflow-x:hidden;}
 .capacity-detail{font-size:11.5px;line-height:1.55;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin-top .35s ease;margin-top:0;}
 .capacity-stat:hover .capacity-detail{max-height:120px;opacity:1;margin-top:10px;}
 .capacity-hint{text-align:center;font-size:11px;color:var(--muted2);margin-top:12px;letter-spacing:.03em;}
-@media(max-width:800px){.capacity-grid{grid-template-columns:repeat(2,1fr);}.capacity-stat{border-bottom:1px solid var(--border);}.capacity-stat:nth-child(2n){border-right:none;}}
+@media(max-width:800px){.capacity-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.capacity-stat:nth-child(-n+2){border-bottom:1px solid var(--border);}.capacity-stat:nth-child(2n){border-right:none;}}
 .fac-cap-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
 .fac-cap-img{border-radius:12px;overflow:hidden;aspect-ratio:16/10;}
 .fac-cap-img img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -557,9 +561,7 @@ body{overflow-x:hidden;}
 
 <section class="hero">
   <img class="hero-img" src="hero-fallback.jpeg" alt="cosmetic products" fetchpriority="high">
-    <video class="hero-video" autoplay muted loop playsinline poster="hero-fallback.jpeg">
-        <source src="hero.mp4" type="video/mp4">
-    </video>
+  <video class="hero-video" autoplay muted loop playsinline poster="hero-fallback.jpeg" data-video-src="hero.mp4"></video>
   <div class="hero-mask"></div>
   <div class="hero-content">
     <div class="hero-eyebrow reveal" id="h-eye">GMPC · ISO 22716 · FDA-aligned Manufacturing</div>
@@ -582,13 +584,18 @@ body{overflow-x:hidden;}
   </div>
 </section>
 
-<div class="trust-strip">
+<div class="trust-strip" id="production-summary">
   <div class="tsi">
-    <div class="ti"><div class="tnum">400<span>+</span></div><span id="ts1">Employees</span></div>
-    <div class="ti"><div class="tnum">20</div><span id="ts2">Production Lines</span></div>
-    <div class="ti"><div class="tnum">500<span>K</span></div><span id="ts3">Daily Output</span></div>
-    <div class="ti"><strong id="ts4">Guangzhou &middot; Chengdu</strong><span id="ts4b">China Offices</span></div>
-    <div class="ti"><strong id="ts5">24h</strong><span id="ts5b">Response Guarantee</span></div>
+    <div class="ti">
+      <span data-en="Bottled products" data-zh="瓶装产品">Bottled products</span>
+      <strong data-en="Up to 150,000 bottles per day" data-zh="日产最高 15 万瓶">Up to 150,000 bottles per day</strong>
+    </div>
+    <div class="ti">
+      <span data-en="Sheet masks" data-zh="面膜">Sheet masks</span>
+      <strong data-en="Up to 500,000 sheets per day" data-zh="日产最高 50 万片">Up to 500,000 sheets per day</strong>
+    </div>
+    <div class="ti"><span id="ts4b">China Offices</span><strong id="ts4">Guangzhou &middot; Chengdu</strong></div>
+    <div class="ti"><span id="ts5b">Response Guarantee</span><strong id="ts5">24h</strong></div>
   </div>
 </div>
 
@@ -600,7 +607,7 @@ body{overflow-x:hidden;}
         <div class="sh">
           <div class="eyebrow reveal" id="fac-eye">Scale &amp; Capability</div>
           <h2 class="reveal reveal-d1" id="fac-h">Manufacturing Capabilities</h2>
-          <p class="sec-sub reveal reveal-d2" id="fac-sub">Our Guangzhou facility operates 20 automated production lines — 17 lotion &amp; cream lines and 3 mask lines — within a Class 100K cleanroom environment. Supported by a 400+ specialist team across R&amp;D, QC and logistics, we deliver up to 500,000 units daily, built to scale with your brand.</p>
+          <p class="sec-sub reveal reveal-d2" id="fac-sub">Our Guangzhou facility operates 20 automated production lines — 17 lotion &amp; cream lines and 3 mask lines — within a Class 100K cleanroom environment. A team of 400+ specialists supports R&amp;D, quality control and logistics as your brand scales.</p>
         </div>
         <a class="btn btn-accent reveal reveal-d3" href="facility.html" id="fac-btn" style="margin-top:1.8rem;display:inline-flex;">Explore Our Manufacturing Capabilities →</a>
       </div>
@@ -628,11 +635,6 @@ body{overflow-x:hidden;}
         <div class="capacity-num">20</div>
         <div class="capacity-label" data-en="Production Lines" data-zh="智能化产线">Production Lines</div>
         <div class="capacity-detail" data-en="17 lotion &amp; cream lines and 3 mask lines, running in parallel." data-zh="17条水乳膏霜线和3条面膜线并行运转。">17 lotion &amp; cream lines and 3 mask lines, running in parallel.</div>
-      </div>
-      <div class="capacity-stat">
-        <div class="capacity-num">500K</div>
-        <div class="capacity-label" data-en="Daily Output*" data-zh="日产能*">Daily Output*</div>
-        <div class="capacity-detail" data-en="Up to 150,000 bottles or 500,000 mask sheets produced per day." data-zh="每日最高生产15万瓶产品或50万片面膜。">Up to 150,000 bottles or 500,000 mask sheets produced per day.</div>
       </div>
     </div>
     <div class="capacity-hint" data-en="Hover over a number to see more" data-zh="悬停数字查看详情">Hover over a number to see more</div>
@@ -695,30 +697,30 @@ body{overflow-x:hidden;}
       <p class="sec-sub reveal reveal-d2" id="svc-sub" data-en="Whether you're managing a single SKU or a multi-line portfolio, we structure the engagement around your product and your production goals." data-zh="无论您是管理单一SKU还是多产品线组合，我们都会围绕您的产品和生产目标来安排合作方式。">Whether you have a brand, a sample, or just an idea — we have a tailored path to production for you.</p>
     </div>
     <div class="svc-grid reveal">
-      <div class="svc-card reveal">
+      <a class="svc-card reveal" href="process.html#oem" aria-labelledby="svc1t svc1l">
         <div class="svc-body">
-          <div class="svc-num">01</div>
+          <div class="svc-num" aria-hidden="true">01</div>
           <div class="svc-title" id="svc1t">OEM — Contract Manufacturing</div>
           <div class="svc-desc" id="svc1d">You provide the formula or a reference sample; we manufacture to your specification with full packaging service.</div>
+          <span class="svc-link"><span id="svc1l">Learn more</span> <span aria-hidden="true">→</span></span>
         </div>
-      </div>
-      <div class="svc-card reveal">
+      </a>
+      <a class="svc-card reveal" href="process.html#odm" aria-labelledby="svc2t svc2l">
         <div class="svc-body">
-          <div class="svc-num">02</div>
-          <div class="svc-title" id="svc2t">ODM — Design & Development</div>
+          <div class="svc-num" aria-hidden="true">02</div>
+          <div class="svc-title" id="svc2t">ODM — Design &amp; Development</div>
           <div class="svc-desc" id="svc2d">Choose from our formula library or co-develop a new product, then launch it under your own brand.</div>
+          <span class="svc-link"><span id="svc2l">Learn more</span> <span aria-hidden="true">→</span></span>
         </div>
-      </div>
-      <div class="svc-card reveal">
+      </a>
+      <a class="svc-card reveal" href="process.html#semi" aria-labelledby="svc3t svc3l">
         <div class="svc-body">
-          <div class="svc-num">03</div>
+          <div class="svc-num" aria-hidden="true">03</div>
           <div class="svc-title" id="svc3t">Semi-Finished Supply</div>
           <div class="svc-desc" id="svc3d">We supply proven bulk formulations for you to fill or further process at your own facility.</div>
+          <span class="svc-link"><span id="svc3l">Learn more</span> <span aria-hidden="true">→</span></span>
         </div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:2.5rem;">
-      <a class="btn btn-accent reveal" href="process.html">View Full Process →</a>
+      </a>
     </div>
   </div>
 </section>
@@ -818,6 +820,23 @@ body{overflow-x:hidden;}
 </div>
 <script>
 
+(function () {
+  const video = document.querySelector('.hero-video');
+  const mobileLayout = window.matchMedia('(max-width: 768px)');
+
+  function updateHeroVideo({ matches: isMobile }) {
+    if (!isMobile) {
+      video.src = video.dataset.videoSrc;
+    } else if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+
+  updateHeroVideo(mobileLayout);
+  mobileLayout.addEventListener('change', updateHeroVideo);
+})();
+
 const SUBCATS={
 en:[
 ['Shampoo','Conditioner','Hair Mask','Scalp Serum','etc.'],
@@ -872,8 +891,8 @@ private:{i:'💎',t:'私人定制',b:'满足个人或品牌的特殊要求——
 sample:{i:'🔬',t:'来样定制',b:'已有心仪的产品？只需提供样版给我们。我们的研发团队逆向研究产品和配方，交付您想要的品牌产品。',p:['提供目标产品的实物样版','实验室分析并开发匹配配方','根据需求调整质地、气味和效果','以低成本推出成熟概念产品','全套生产和包装服务','适合复刻或改良现有产品']}
 }};
 const TXT={
-en:{'fac-eye':'Scale & Capability','fac-h':'Manufacturing Capabilities','fac-btn':'Explore Our Manufacturing Capabilities →','fac-sub':'Our Guangzhou facility operates 20 automated production lines — 17 lotion & cream lines and 3 mask lines — within a Class 100K cleanroom environment. Supported by a 400+ specialist team across R&D, QC and logistics, we deliver up to 500,000 units daily, built to scale with your brand.','fac-s1':'Employees','fac-s2':'Equipment Units','fac-s3':'Cleanroom','cap-s1':'Production Lines','cap-s5':'Daily Output*','fac3f1':'17 lotion & cream lines · 3 mask lines','fac3f2':'150,000 bottles/day · 500,000 mask sheets/day','equip-eye':'Precision Technology & Standards','equip-h':'Our Equipment & Quality','equip-sub':'Industry-leading machinery within a GMPC-standard environment — precision and consistency at every production stage.','eq1t':'Vacuum Emulsifying System','eq2t':'Automated Water Treatment','eq3t':'RO Pure Water System','eq4t':'High-Speed Filling Line','eq5t':'GMPC Production Workshop','eq6t':'Emulsifying Workshop','eq7t':'Filling Line','eq8t':'Packaging Workshop','equip-gmpc-desc':'All equipment operates within a GMPC-standard environment with in-process quality checks at every stage.','nl-fac':'Manufacturing Capabilities','nl-cert':'Certifications','nl-prod':'Products','nl-svc':'Services','nl-proc':'Process','nl-con':'Contact','nl-cta':'Get a Quote','h-eye':'GMPC · ISO 22716 · FDA-aligned Manufacturing','h-sub':'From first launch to full-scale production, we support personal care brands at every stage of growth.','h-btn1':'WhatsApp Us','h-btn2':'Our Services','hb1':'✓ GMPC Certified','hb2':'✓ ISO 22716:2007','hb3':'✓ FDA-aligned','hb4':'✓ 16 Product Categories','ts1':'Employees','ts2':'Production Lines','ts3':'Daily Output','ts4':'Guangzhou · Chengdu','ts4b':'China Offices','ts5':'24h','ts5b':'Response Guarantee','nl-why':'Why Us','why-eye':'Our Departments','why-h':'A Full-Capability<br>Manufacturing Team','why-sub':'Six dedicated departments work together to take your product from concept to global delivery — under one roof.','d1t':'Business Dept','d1d':'Your dedicated overseas point of contact — managing communication, orders and the entire project timeline.','d2t':'R&D Dept','d2d':'Formula development, reverse engineering and sample iteration — backed by a stability-tested formula library.','d3t':'Production Dept','d3d':'GMPC-standard workshops with automated lines — capacity for mask, cream, emulsion, gel and liquid products.','d4t':'Regulatory Dept','d4d':'Ensuring ingredient, formula and label compliance — handling product filing so you clear every market\'s border.','d5t':'Marketing Dept','d5d':'Creative planning with an international perspective — concept, positioning, packaging design and product strategy.','d6t':'Quality Control Dept','d6d':'Inspection at every stage — raw materials, in-process and finished goods — so every batch meets specification.','svc-eye':'How We Work With You','svc-h':'Flexible Manufacturing Solutions','svc-sub':'OEM, ODM or semi-finished supply — we adapt to how you want to work, from your formula to a market-ready product.','svc1t':'OEM — Contract Manufacturing','svc1d':'You provide the formula or a reference sample; we manufacture to your specification with full packaging service.','svc1l':'View process →','svc2t':'ODM — Design & Development','svc2d':'Choose from our formula library or co-develop a new product, then launch it under your own brand.','svc2l':'View process →','svc3t':'Semi-Finished Supply','svc3d':'We supply proven bulk formulations for you to fill or further process at your own facility.','svc3l':'View process →','prod-eye':'Product Range','prod-h':'Personal Care OEM/ODM Manufacturing Across 16 Product Lines','prod-sub':'BONIX focuses on facial and body care OEM/ODM manufacturing and also supports projects in hair care, colour cosmetics and other product categories.','prod-gallery-btn':'Browse Product Catalog →','pvcap':'Neutral samples shown — fully customisable to your brand','st2t':'Production','st2d':'Advanced emulsifying and automated production lines manufacture bulk product in a controlled, GMPC-standard environment with in-process quality checks.','cert-eye':'Quality Assurance','cdoc1':'GMPC — Good Manufacturing Practice of Cosmetics','cdoc2':'ISO 22716:2007 — Cosmetics GMP','cert-h':'Internationally Certified.<br>Independently Verified.','cert-sub':'Our manufacturing operates under internationally recognised quality and safety certifications — independently audited and renewed to support brands entering regulated markets worldwide.','cert-btn':'Explore Our Certifications →','c1body':'Good Manufacturing Practice of Cosmetics — aligned with U.S. FDA guidelines. Covers skincare, hair care, gel, cream and emulsion including eye care and baby products.','c1iss':'Issuer: ','c1val':'Valid until 16 December 2026','c2body':'International standard for cosmetics Good Manufacturing Practices — the global industry benchmark. Audited annually by DEKRA.','c2iss':'Issuer: ','c2val':'Valid until 16 December 2026','proc-eye':'Our Model','proc-h':'Comprehensive Manufacturing Solutions','pr1':'Discuss Intent','pr2':'Sign Contract','pr3':'Confirm Product','pr4':'Confirm Packaging','pr5':'Apply for Filing','pr6':'Purchase Materials','pr7':'Begin Production','pr8':'Complete Delivery','proc-desc':'From contract manufacturing to full product development — a structured path to production, built to support brands at scale.','proc-btn':'Start Your Project ↗','pr1s':'Share your needs & goals','pr2s':'Terms & agreement confirmed','pr3s':'Formula & sample approval — ideal for brands managing multi-SKU production pipelines','pr4s':'Design & materials selected','pr5s':'Regulatory registration','pr6s':'Sourcing & procurement','pr7s':'GMPC-standard manufacturing','pr8s':'Export & door delivery','off-label':'Our Offices','off-hq':'R&D Factory','nl-cl':'Clients','cl-eye':'Trusted Worldwide','cl-h':"Brands We've Helped Build",'cl-sub':'We work under strict confidentiality — client identities are protected. Below are representative partners by region and category.','ts1q':'"BONIX managed everything from formula to delivery. Communication was fast and clear — we launched our serum line three months ahead of schedule."','ts1n':'Skincare Brand Founder','ts1r':'United States','ts2q':'"I needed guidance on EU compliance. Their team handled CPNP registration and made the whole process painless."','ts2n':"Men's Grooming Brand",'ts2r':'Germany','ts3q':'"The quality matched premium Japanese standards at a fraction of our previous cost. On-site QC gave us total peace of mind."','ts3n':'Haircare Brand','ts3r':'Japan','ct-eye':'Get In Touch','ct-h':'Start Your Project Today','ct-h2':"We're here to help",'ct-p':'Whether you have a full brief or just an idea — reach out. We respond within 24 hours.','cm1l':'WhatsApp','cm2l':'WeChat','cm3l':'Email','cm4l':'Phone','ft':'Send an Inquiry','fs':"We'll reply within 24 hours.",'fl1':'Name<span class="req">*</span>','fl2':'Company','fl3':'Email<span class="req">*</span>','fl-phone':'Phone','fl4':'Service Model','fl5':'Your Brief<span class="req">*</span>','fo1':'OEM — Contract Manufacturing','fo2':'ODM — Design & Development','fo3':'Semi-Finished Supply','fo4':'Not sure yet','fsb':'Send Inquiry →','fc1h':'Services','fc1a':'OEM Manufacturing','fc1b':'ODM Development','fc1c':'Semi-Finished Supply','fc1d':'Just Getting Started?','fc2h':'Company','fc2e':'Our Facility','fc2a':'Manufacturing Standards','fc2b':'Certifications','fc2d':'Product Range','fc2c':'Our Process','fc3h':'Contact','fc3l':'Guangzhou · Chengdu','fp':'Professional personal care ODM & OEM manufacturing in China. GMPC & ISO 22716 certified.','fcopy':'© 2026 BONIX. All rights reserved.','mc1':'WhatsApp Us','mc2':'Send Inquiry'},
-zh:{'fac-eye':'规模与实力','fac-h':'制造能力','fac-btn':'探索我们的制造能力 →','fac-sub':'我们的广州工厂拥有20条自动化产线——17条水乳膏霜线及3条面膜线——配备Class 100K净化车间。400+专业团队驻场，日产能高达50万件，与品牌同步成长。','fac-s1':'在职员工','fac-s2':'一流设备','fac-s3':'净化车间','cap-s1':'智能化产线','cap-s5':'日产能*','fac3f1':'17条水乳膏霜线 · 3条面膜线','fac3f2':'日产15万瓶 · 日产50万片面膜','equip-eye':'精密技术与标准','equip-h':'顶尖设备与生产标准','equip-sub':'行业领先的设备运行在GMPC标准环境中——每个生产环节都保持精度与一致性。','eq1t':'真空乳化制造系统','eq2t':'全自动智能型水处理','eq3t':'RO反渗透纯水系统','eq4t':'全自动高速灌包生产线','eq5t':'GMPC标准生产车间','eq6t':'乳化车间','eq7t':'灌装线','eq8t':'包装车间','equip-gmpc-desc':'所有设备均在GMPC标准环境中运行，每个环节均进行过程质量检测。','nl-fac':'制造能力','nl-cert':'资质认证','nl-prod':'产品品类','nl-svc':'服务模式','nl-proc':'合作流程','nl-con':'联系我们','nl-cta':'立即询价','h-eye':'GMPC · ISO 22716 · 符合FDA标准的制造','h-sub':'从首次创业到规模化生产，我们在品牌成长的每个阶段提供支持。','h-btn1':'WhatsApp联系','h-btn2':'我们的服务','hb1':'✓ GMPC认证','hb2':'✓ ISO 22716:2007','hb3':'✓ 符合FDA标准','hb4':'✓ 16大产品品类','ts1':'在职员工','ts2':'智能化产线','ts3':'日产能','ts4':'广州 · 成都','ts4b':'国内办公室','ts5':'24小时','ts5b':'回复保证','nl-why':'选择我们','why-eye':'我们的部门','why-h':'全能力的<br>制造团队','why-sub':'六大专职部门协同合作,在同一屋檐下,将您的产品从概念带到全球交付。','d1t':'业务部','d1d':'您专属的海外对接窗口——管理沟通、订单和整个项目进度。','d2t':'研发部','d2d':'配方开发、来样仿制和样品迭代——背靠经稳定性测试的配方库。','d3t':'生产部','d3d':'GMPC标准车间配备自动化产线——可生产面膜、膏霜、乳液、啫喱及水剂产品。','d4t':'产品法规部','d4d':'确保原料、配方和标签合规——处理产品备案,助您通关每个市场。','d5t':'市场策划部','d5d':'国际化视野的创意策划——概念、定位、包装设计与产品策略。','d6t':'品质控制部','d6d':'每个环节都检验——原料、过程和成品——确保每一批都符合规格。','svc-eye':'我们如何与您合作','svc-h':'灵活的制造合作方式','svc-sub':'OEM代工、ODM研发、半成品供应——按您期望的合作方式,从配方到可上市的成品。','svc1t':'OEM — 来样加工','svc1d':'您提供配方或参考样品,我们按您的规格生产,提供全套包装服务。','svc1l':'查看流程 →','svc2t':'ODM — 研发设计制造','svc2d':'从我们的配方库选择,或共同开发新产品,贴您自己的品牌上市。','svc2l':'查看流程 →','svc3t':'半成品加工 — 料体供应','svc3d':'我们供应成熟的大货料体,供您在自己的工厂灌装或后续加工。','svc3l':'查看流程 →','prod-eye':'产品范围','prod-h':'个护 OEM/ODM 制造 · 16 大系列','prod-sub':'BONIX 重点提供面部护理与身体护理 OEM/ODM 服务，同时承接护发、彩妆等品类的项目。','prod-gallery-btn':'浏览产品目录 →','pvcap':'图为中性样品 — 可完全按您的品牌定制','st2t':'生产','st2d':'先进的乳化和自动化生产线在受控的GMPC标准环境中生产大货，并进行过程质量检测。','cert-eye':'质量保证','cdoc1':'GMPC — 化妆品良好生产规范','cdoc2':'ISO 22716:2007 — 化妆品GMP标准','cert-h':'国际认证。<br>权威机构认可。','cert-sub':'我们的制造业务通过国际认可的质量与安全认证——经独立审计与更新，支持品牌进入全球受监管市场。','cert-btn':'探索我们的资质认证 →','c1body':'化妆品良好生产规范（GMPC），完全符合美国FDA指南。认证范围涵盖护肤、护发、啫喱、膏霜乳液，含眼部护肤及婴幼儿护肤品生产条件。','c1iss':'认证机构：','c1val':'有效期至 2026年12月16日','c2body':'化妆品良好生产规范国际标准——全球行业品质基准，由DEKRA每年独立审核。','c2iss':'认证机构：','c2val':'有效期至 2026年12月16日','proc-eye':'我们的模式','proc-h':'全面制造解决方案','pr1':'沟通意向','pr2':'签订合同','pr3':'确定产品','pr4':'确定包装','pr5':'申请备案','pr6':'购买材料','pr7':'开始加工','pr8':'完成交付','proc-desc':'从合同加工到全产品开发——一条结构化的生产路径，专为规模化品牌量身打造。','proc-btn':'发起您的项目 ↗','pr1s':'沟通您的需求与目标','pr2s':'确认条款与协议','pr3s':'配方与样品确认——尤其适合管理多SKU产品线的品牌','pr4s':'设计与包材选定','pr5s':'法规备案注册','pr6s':'原料采购','pr7s':'GMPC标准生产','pr8s':'出口与送货上门','off-label':'我们的办事处','off-hq':'研发工厂','nl-cl':'客户','cl-eye':'全球信赖','cl-h':'我们助力打造的品牌','cl-sub':'我们严格保密——客户身份受到保护。以下是按地区和品类划分的代表性合作伙伴。','ts1q':'"BONIX 从配方到交付全程把控。沟通快速清晰——我们的精华系列比计划提前三个月上市。"','ts1n':'护肤品牌创始人','ts1r':'美国','ts2q':'"我需要欧盟合规方面的指导。他们的团队处理了CPNP注册，让整个流程毫无压力。"','ts2n':'男士护理品牌','ts2r':'德国','ts3q':'"品质达到日本高端标准，成本却远低于以往。现场质检让我们完全放心。"','ts3n':'护发品牌','ts3r':'日本','ct-eye':'联系我们','ct-h':'立即发起您的项目','ct-h2':'我们随时为您服务','ct-p':'无论有完整方案还是初步想法——联系我们，24小时内回复。','cm1l':'WhatsApp','cm2l':'微信','cm3l':'邮箱','cm4l':'电话','ft':'发送询盘','fs':'我们将在24小时内回复。','fl1':'姓名<span class="req">*</span>','fl2':'公司名称','fl3':'邮箱<span class="req">*</span>','fl-phone':'电话','fl4':'服务模式','fl5':'需求描述<span class="req">*</span>','fo1':'OEM — 来样加工','fo2':'ODM — 研发设计','fo3':'半成品加工','fo4':'尚未确定','fsb':'发送询盘 →','fc1h':'服务','fc1a':'OEM代工','fc1b':'ODM研发','fc1c':'半成品供应','fc1d':'刚起步？','fc2h':'公司','fc2e':'工厂实力','fc2a':'生产标准','fc2b':'资质认证','fc2d':'产品范围','fc2c':'合作流程','fc3h':'联系方式','fc3l':'广州 · 成都','fp':'专业个护ODM & OEM代加工制造,GMPC及ISO 22716认证。','fcopy':'© 2026 BONIX. 保留所有权利.','mc1':'WhatsApp联系','mc2':'发送询盘'}
+en:{'fac-eye':'Scale & Capability','fac-h':'Manufacturing Capabilities','fac-btn':'Explore Our Manufacturing Capabilities →','fac-sub':'Our Guangzhou facility operates 20 automated production lines — 17 lotion & cream lines and 3 mask lines — within a Class 100K cleanroom environment. A team of 400+ specialists supports R&D, quality control and logistics as your brand scales.','fac-s1':'Employees','fac-s2':'Equipment Units','fac-s3':'Cleanroom','cap-s1':'Production Lines','cap-s5':'Daily Output*','fac3f1':'17 lotion & cream lines · 3 mask lines','fac3f2':'150,000 bottles/day · 500,000 mask sheets/day','equip-eye':'Precision Technology & Standards','equip-h':'Our Equipment & Quality','equip-sub':'Industry-leading machinery within a GMPC-standard environment — precision and consistency at every production stage.','eq1t':'Vacuum Emulsifying System','eq2t':'Automated Water Treatment','eq3t':'RO Pure Water System','eq4t':'High-Speed Filling Line','eq5t':'GMPC Production Workshop','eq6t':'Emulsifying Workshop','eq7t':'Filling Line','eq8t':'Packaging Workshop','equip-gmpc-desc':'All equipment operates within a GMPC-standard environment with in-process quality checks at every stage.','nl-fac':'Manufacturing Capabilities','nl-cert':'Certifications','nl-prod':'Products','nl-svc':'Services','nl-proc':'Process','nl-con':'Contact','nl-cta':'Get a Quote','h-eye':'GMPC · ISO 22716 · FDA-aligned Manufacturing','h-sub':'From first launch to full-scale production, we support personal care brands at every stage of growth.','h-btn1':'WhatsApp Us','h-btn2':'Our Services','hb1':'✓ GMPC Certified','hb2':'✓ ISO 22716:2007','hb3':'✓ FDA-aligned','hb4':'✓ 16 Product Categories','ts4':'Guangzhou · Chengdu','ts4b':'China Offices','ts5':'24h','ts5b':'Response Guarantee','nl-why':'Why Us','why-eye':'Our Departments','why-h':'A Full-Capability<br>Manufacturing Team','why-sub':'Six dedicated departments work together to take your product from concept to global delivery — under one roof.','d1t':'Business Dept','d1d':'Your dedicated overseas point of contact — managing communication, orders and the entire project timeline.','d2t':'R&D Dept','d2d':'Formula development, reverse engineering and sample iteration — backed by a stability-tested formula library.','d3t':'Production Dept','d3d':'GMPC-standard workshops with automated lines — capacity for mask, cream, emulsion, gel and liquid products.','d4t':'Regulatory Dept','d4d':'Ensuring ingredient, formula and label compliance — handling product filing so you clear every market\'s border.','d5t':'Marketing Dept','d5d':'Creative planning with an international perspective — concept, positioning, packaging design and product strategy.','d6t':'Quality Control Dept','d6d':'Inspection at every stage — raw materials, in-process and finished goods — so every batch meets specification.','svc-eye':'How We Work With You','svc-h':'Flexible Manufacturing Solutions','svc-sub':'OEM, ODM or semi-finished supply — we adapt to how you want to work, from your formula to a market-ready product.','svc1t':'OEM — Contract Manufacturing','svc1d':'You provide the formula or a reference sample; we manufacture to your specification with full packaging service.','svc1l':'Learn more','svc2t':'ODM — Design & Development','svc2d':'Choose from our formula library or co-develop a new product, then launch it under your own brand.','svc2l':'Learn more','svc3t':'Semi-Finished Supply','svc3d':'We supply proven bulk formulations for you to fill or further process at your own facility.','svc3l':'Learn more','prod-eye':'Product Range','prod-h':'Personal Care OEM/ODM Manufacturing Across 16 Product Lines','prod-sub':'BONIX focuses on facial and body care OEM/ODM manufacturing and also supports projects in hair care, colour cosmetics and other product categories.','prod-gallery-btn':'Browse Product Catalog →','pvcap':'Neutral samples shown — fully customisable to your brand','st2t':'Production','st2d':'Advanced emulsifying and automated production lines manufacture bulk product in a controlled, GMPC-standard environment with in-process quality checks.','cert-eye':'Quality Assurance','cdoc1':'GMPC — Good Manufacturing Practice of Cosmetics','cdoc2':'ISO 22716:2007 — Cosmetics GMP','cert-h':'Internationally Certified.<br>Independently Verified.','cert-sub':'Our manufacturing operates under internationally recognised quality and safety certifications — independently audited and renewed to support brands entering regulated markets worldwide.','cert-btn':'Explore Our Certifications →','c1body':'Good Manufacturing Practice of Cosmetics — aligned with U.S. FDA guidelines. Covers skincare, hair care, gel, cream and emulsion including eye care and baby products.','c1iss':'Issuer: ','c1val':'Valid until 16 December 2026','c2body':'International standard for cosmetics Good Manufacturing Practices — the global industry benchmark. Audited annually by DEKRA.','c2iss':'Issuer: ','c2val':'Valid until 16 December 2026','proc-eye':'Our Model','proc-h':'Comprehensive Manufacturing Solutions','pr1':'Discuss Intent','pr2':'Sign Contract','pr3':'Confirm Product','pr4':'Confirm Packaging','pr5':'Apply for Filing','pr6':'Purchase Materials','pr7':'Begin Production','pr8':'Complete Delivery','proc-desc':'From contract manufacturing to full product development — a structured path to production, built to support brands at scale.','proc-btn':'Start Your Project ↗','pr1s':'Share your needs & goals','pr2s':'Terms & agreement confirmed','pr3s':'Formula & sample approval — ideal for brands managing multi-SKU production pipelines','pr4s':'Design & materials selected','pr5s':'Regulatory registration','pr6s':'Sourcing & procurement','pr7s':'GMPC-standard manufacturing','pr8s':'Export & door delivery','off-label':'Our Offices','off-hq':'R&D Factory','nl-cl':'Clients','cl-eye':'Trusted Worldwide','cl-h':"Brands We've Helped Build",'cl-sub':'We work under strict confidentiality — client identities are protected. Below are representative partners by region and category.','ts1q':'"BONIX managed everything from formula to delivery. Communication was fast and clear — we launched our serum line three months ahead of schedule."','ts1n':'Skincare Brand Founder','ts1r':'United States','ts2q':'"I needed guidance on EU compliance. Their team handled CPNP registration and made the whole process painless."','ts2n':"Men's Grooming Brand",'ts2r':'Germany','ts3q':'"The quality matched premium Japanese standards at a fraction of our previous cost. On-site QC gave us total peace of mind."','ts3n':'Haircare Brand','ts3r':'Japan','ct-eye':'Get In Touch','ct-h':'Start Your Project Today','ct-h2':"We're here to help",'ct-p':'Whether you have a full brief or just an idea — reach out. We respond within 24 hours.','cm1l':'WhatsApp','cm2l':'WeChat','cm3l':'Email','cm4l':'Phone','ft':'Send an Inquiry','fs':"We'll reply within 24 hours.",'fl1':'Name<span class="req">*</span>','fl2':'Company','fl3':'Email<span class="req">*</span>','fl-phone':'Phone','fl4':'Service Model','fl5':'Your Brief<span class="req">*</span>','fo1':'OEM — Contract Manufacturing','fo2':'ODM — Design & Development','fo3':'Semi-Finished Supply','fo4':'Not sure yet','fsb':'Send Inquiry →','fc1h':'Services','fc1a':'OEM Manufacturing','fc1b':'ODM Development','fc1c':'Semi-Finished Supply','fc1d':'Just Getting Started?','fc2h':'Company','fc2e':'Our Facility','fc2a':'Manufacturing Standards','fc2b':'Certifications','fc2d':'Product Range','fc2c':'Our Process','fc3h':'Contact','fc3l':'Guangzhou · Chengdu','fp':'Professional personal care ODM & OEM manufacturing in China. GMPC & ISO 22716 certified.','fcopy':'© 2026 BONIX. All rights reserved.','mc1':'WhatsApp Us','mc2':'Send Inquiry'},
+zh:{'fac-eye':'规模与实力','fac-h':'制造能力','fac-btn':'探索我们的制造能力 →','fac-sub':'我们的广州工厂拥有20条自动化产线——17条水乳膏霜线及3条面膜线——配备Class 100K净化车间。400+专业团队驻场，与品牌同步成长。','fac-s1':'在职员工','fac-s2':'一流设备','fac-s3':'净化车间','cap-s1':'智能化产线','cap-s5':'日产能*','fac3f1':'17条水乳膏霜线 · 3条面膜线','fac3f2':'日产15万瓶 · 日产50万片面膜','equip-eye':'精密技术与标准','equip-h':'顶尖设备与生产标准','equip-sub':'行业领先的设备运行在GMPC标准环境中——每个生产环节都保持精度与一致性。','eq1t':'真空乳化制造系统','eq2t':'全自动智能型水处理','eq3t':'RO反渗透纯水系统','eq4t':'全自动高速灌包生产线','eq5t':'GMPC标准生产车间','eq6t':'乳化车间','eq7t':'灌装线','eq8t':'包装车间','equip-gmpc-desc':'所有设备均在GMPC标准环境中运行，每个环节均进行过程质量检测。','nl-fac':'制造能力','nl-cert':'资质认证','nl-prod':'产品品类','nl-svc':'服务模式','nl-proc':'合作流程','nl-con':'联系我们','nl-cta':'立即询价','h-eye':'GMPC · ISO 22716 · 符合FDA标准的制造','h-sub':'从首次创业到规模化生产，我们在品牌成长的每个阶段提供支持。','h-btn1':'WhatsApp联系','h-btn2':'我们的服务','hb1':'✓ GMPC认证','hb2':'✓ ISO 22716:2007','hb3':'✓ 符合FDA标准','hb4':'✓ 16大产品品类','ts4':'广州 · 成都','ts4b':'国内办公室','ts5':'24小时','ts5b':'回复保证','nl-why':'选择我们','why-eye':'我们的部门','why-h':'全能力的<br>制造团队','why-sub':'六大专职部门协同合作,在同一屋檐下,将您的产品从概念带到全球交付。','d1t':'业务部','d1d':'您专属的海外对接窗口——管理沟通、订单和整个项目进度。','d2t':'研发部','d2d':'配方开发、来样仿制和样品迭代——背靠经稳定性测试的配方库。','d3t':'生产部','d3d':'GMPC标准车间配备自动化产线——可生产面膜、膏霜、乳液、啫喱及水剂产品。','d4t':'产品法规部','d4d':'确保原料、配方和标签合规——处理产品备案,助您通关每个市场。','d5t':'市场策划部','d5d':'国际化视野的创意策划——概念、定位、包装设计与产品策略。','d6t':'品质控制部','d6d':'每个环节都检验——原料、过程和成品——确保每一批都符合规格。','svc-eye':'我们如何与您合作','svc-h':'灵活的制造合作方式','svc-sub':'OEM代工、ODM研发、半成品供应——按您期望的合作方式,从配方到可上市的成品。','svc1t':'OEM — 来样加工','svc1d':'您提供配方或参考样品,我们按您的规格生产,提供全套包装服务。','svc1l':'了解更多','svc2t':'ODM — 研发设计制造','svc2d':'从我们的配方库选择,或共同开发新产品,贴您自己的品牌上市。','svc2l':'了解更多','svc3t':'半成品加工 — 料体供应','svc3d':'我们供应成熟的大货料体,供您在自己的工厂灌装或后续加工。','svc3l':'了解更多','prod-eye':'产品范围','prod-h':'个护 OEM/ODM 制造 · 16 大系列','prod-sub':'BONIX 重点提供面部护理与身体护理 OEM/ODM 服务，同时承接护发、彩妆等品类的项目。','prod-gallery-btn':'浏览产品目录 →','pvcap':'图为中性样品 — 可完全按您的品牌定制','st2t':'生产','st2d':'先进的乳化和自动化生产线在受控的GMPC标准环境中生产大货，并进行过程质量检测。','cert-eye':'质量保证','cdoc1':'GMPC — 化妆品良好生产规范','cdoc2':'ISO 22716:2007 — 化妆品GMP标准','cert-h':'国际认证。<br>权威机构认可。','cert-sub':'我们的制造业务通过国际认可的质量与安全认证——经独立审计与更新，支持品牌进入全球受监管市场。','cert-btn':'探索我们的资质认证 →','c1body':'化妆品良好生产规范（GMPC），完全符合美国FDA指南。认证范围涵盖护肤、护发、啫喱、膏霜乳液，含眼部护肤及婴幼儿护肤品生产条件。','c1iss':'认证机构：','c1val':'有效期至 2026年12月16日','c2body':'化妆品良好生产规范国际标准——全球行业品质基准，由DEKRA每年独立审核。','c2iss':'认证机构：','c2val':'有效期至 2026年12月16日','proc-eye':'我们的模式','proc-h':'全面制造解决方案','pr1':'沟通意向','pr2':'签订合同','pr3':'确定产品','pr4':'确定包装','pr5':'申请备案','pr6':'购买材料','pr7':'开始加工','pr8':'完成交付','proc-desc':'从合同加工到全产品开发——一条结构化的生产路径，专为规模化品牌量身打造。','proc-btn':'发起您的项目 ↗','pr1s':'沟通您的需求与目标','pr2s':'确认条款与协议','pr3s':'配方与样品确认——尤其适合管理多SKU产品线的品牌','pr4s':'设计与包材选定','pr5s':'法规备案注册','pr6s':'原料采购','pr7s':'GMPC标准生产','pr8s':'出口与送货上门','off-label':'我们的办事处','off-hq':'研发工厂','nl-cl':'客户','cl-eye':'全球信赖','cl-h':'我们助力打造的品牌','cl-sub':'我们严格保密——客户身份受到保护。以下是按地区和品类划分的代表性合作伙伴。','ts1q':'"BONIX 从配方到交付全程把控。沟通快速清晰——我们的精华系列比计划提前三个月上市。"','ts1n':'护肤品牌创始人','ts1r':'美国','ts2q':'"我需要欧盟合规方面的指导。他们的团队处理了CPNP注册，让整个流程毫无压力。"','ts2n':'男士护理品牌','ts2r':'德国','ts3q':'"品质达到日本高端标准，成本却远低于以往。现场质检让我们完全放心。"','ts3n':'护发品牌','ts3r':'日本','ct-eye':'联系我们','ct-h':'立即发起您的项目','ct-h2':'我们随时为您服务','ct-p':'无论有完整方案还是初步想法——联系我们，24小时内回复。','cm1l':'WhatsApp','cm2l':'微信','cm3l':'邮箱','cm4l':'电话','ft':'发送询盘','fs':'我们将在24小时内回复。','fl1':'姓名<span class="req">*</span>','fl2':'公司名称','fl3':'邮箱<span class="req">*</span>','fl-phone':'电话','fl4':'服务模式','fl5':'需求描述<span class="req">*</span>','fo1':'OEM — 来样加工','fo2':'ODM — 研发设计','fo3':'半成品加工','fo4':'尚未确定','fsb':'发送询盘 →','fc1h':'服务','fc1a':'OEM代工','fc1b':'ODM研发','fc1c':'半成品供应','fc1d':'刚起步？','fc2h':'公司','fc2e':'工厂实力','fc2a':'生产标准','fc2b':'资质认证','fc2d':'产品范围','fc2c':'合作流程','fc3h':'联系方式','fc3l':'广州 · 成都','fp':'专业个护ODM & OEM代加工制造,GMPC及ISO 22716认证。','fcopy':'© 2026 BONIX. 保留所有权利.','mc1':'WhatsApp联系','mc2':'发送询盘'}
 };
 let cl='en';
 let prodTipEl=null;
