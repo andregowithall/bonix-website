@@ -43,10 +43,6 @@
   .page-title { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--brand-green); margin-bottom: 14px; }
   .page-desc { font-size: 15.5px; line-height: 1.7; color: #4a5550; }
 
-  /* Section header shared style */
-  .sec-header { max-width: 720px; margin: 0 auto 36px; padding: 60px 5% 0; text-align: center; }
-  .sec-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: var(--brand-green); margin-top: 10px; }
-
   /* Capacity stats */
   .capacity-text-section { max-width: 1000px; margin: 0 auto 70px; padding: 0 5%; }
   .capacity-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1px solid #eee2c8; border-bottom: 1px solid #eee2c8; }
@@ -149,20 +145,101 @@
   .cookie-btns{display:flex;gap:.65rem;flex-shrink:0;}
   #cookie-accept{padding:9px 24px;background:#2f5d4f;color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
   #cookie-decline{padding:9px 20px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;}
-  .proc-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2.2rem auto 1.5rem;max-width:900px;}
-  .proc-tab{border:1px solid #eee2c8;background:#fff;color:#4a5550;font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;font-weight:500;padding:9px 20px;border-radius:999px;cursor:pointer;transition:all .2s;}
-  .proc-tab:hover{border-color:var(--brand-green);}
-  .proc-tab.active{background:var(--brand-green);border-color:var(--brand-green);color:#fff;}
-  .proc-flow-intro{text-align:center;font-size:14px;color:#4a5550;max-width:640px;margin:0 auto 1.6rem;line-height:1.7;}
-  .proc-flow-list{list-style:none;}
-  .proc-flow-item{display:flex;align-items:center;gap:8px;}
-  .proc-flow-item:not(:last-child)::after{content:"→";color:#c9c2a8;font-size:15px;}
-  .proc-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:1100px;margin:0 auto;padding:0 5%;}
-  @keyframes procChipIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
-  .proc-chip{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #eee2c8;border-radius:999px;padding:8px 16px;font-size:13px;color:var(--brand-green);white-space:nowrap;opacity:0;animation:procChipIn .35s ease forwards;}
-  .proc-chip-idx{font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--gold);font-size:12px;}
-  .proc-arrow{color:#c9c2a8;font-size:15px;opacity:0;animation:procChipIn .35s ease forwards;}
-  @media(max-width:700px){.proc-flow{gap:6px;}.proc-chip{padding:6px 12px;font-size:12px;}}
+  /* Manufacturing workflows */
+  .proc-section {
+    --proc-border: #dcded2;
+    --proc-panel: #fffdf8;
+    --proc-highlight: #edf2e9;
+    width: min(90%, 780px);
+    margin: clamp(28px, 6vw, 60px) auto 0;
+    padding: clamp(16px, 4vw, 36px);
+    border: 1px solid var(--proc-border);
+    border-radius: 10px;
+    background: #f7f5ef;
+  }
+  .proc-header h2 {
+    margin-bottom: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--brand-green);
+  }
+  .proc-header-intro, .proc-note, .proc-flow-intro {
+    max-width: 640px;
+    color: #4a5550;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .proc-note { margin: 14px auto 0; }
+  .proc-header .proc-note {
+    margin-inline: 0;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--proc-border);
+  }
+  .proc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(12px, 3vw, 24px);
+    margin: 20px 0 12px;
+    border-bottom: 1px solid var(--proc-border);
+  }
+  .proc-tab {
+    min-height: 44px;
+    padding: 8px 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #4a5550;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+  .proc-tab:hover, .proc-tab[aria-pressed="true"] { color: var(--brand-green); }
+  .proc-tab[aria-pressed="true"] { border-bottom-color: var(--brand-green); font-weight: 600; }
+  .proc-flow-intro { margin-bottom: 16px; }
+  .proc-phases { display: grid; gap: 12px; }
+  .proc-phase {
+    min-width: 0;
+    border: 1px solid var(--proc-border);
+    border-radius: 7px;
+    background: var(--proc-panel);
+  }
+  .proc-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px clamp(12px, 2.5vw, 16px);
+    border-radius: inherit;
+    list-style: none;
+    color: var(--brand-green);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .proc-summary::-webkit-details-marker { display: none; }
+  .proc-summary:focus-visible { outline: 2px solid var(--brand-green); outline-offset: -3px; }
+  .proc-phase[open] .proc-summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: var(--proc-highlight);
+  }
+  .proc-toggle-icon { flex: 0 0 16px; color: #856430; font-size: 18px; text-align: center; }
+  .proc-toggle-icon::after { content: "+"; }
+  .proc-phase[open] .proc-toggle-icon::after { content: "−"; }
+  .proc-steps {
+    padding: 8px 12px 12px clamp(36px, 6vw, 44px);
+    list-style: decimal-leading-zero;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .proc-steps li { padding: 4px 0 4px 4px; overflow-wrap: anywhere; }
+  .proc-steps li::marker { color: #856430; font-size: 12px; font-weight: 600; }
 </style>
 <link rel="stylesheet" href="mobile-menu.css">
 </head>
@@ -192,66 +269,159 @@
   </div>
 </nav>
 
-<div class="sec-header">
-  <div class="eyebrow" data-en="Our Model" data-zh="我们的模式">Our Model</div>
-  <h2 data-en="From First Conversation to Delivery" data-zh="从首次沟通到最终交付">From First Conversation to Delivery</h2>
-  <p style="max-width:640px;margin:0 auto;text-align:center;font-size:15px;color:#4a5550;line-height:1.7;" data-en="Each production model follows its own path. Select one below to see the full workflow, step by step." data-zh="每种生产模式都有各自的流程路径，点击下方选择查看完整分步说明。">Each production model follows its own path. Select one below to see the full workflow, step by step.</p>
-</div>
+<section class="proc-section" aria-labelledby="process-title">
+  <header class="proc-header">
+    <div class="eyebrow" data-en="Our Model" data-zh="我们的模式">Our Model</div>
+    <h2 id="process-title" data-en="From First Conversation to Delivery" data-zh="从首次沟通到最终交付">From First Conversation to Delivery</h2>
+    <p class="proc-header-intro" data-en="Each production model follows its own path. Select one below to see the full workflow, step by step." data-zh="每种生产模式都有各自的流程路径，点击下方选择查看完整分步说明。">Each production model follows its own path. Select one below to see the full workflow, step by step.</p>
+    <p class="proc-note" data-en="If you need a non-disclosure agreement (NDA), please let us know during our first discussion. We can sign the NDA before agreeing on the formal quote and production contract, then exchange confidential information after signing." data-zh="如需签署保密协议，请在首次沟通时告知。双方可在确认正式报价与大货合同前签署协议，并在签署后交换保密资料。">If you need a non-disclosure agreement (NDA), please let us know during our first discussion. We can sign the NDA before agreeing on the formal quote and production contract, then exchange confidential information after signing.</p>
+  </header>
 
-<div class="proc-tabs">
-  <button class="proc-tab active" data-key="oem">OEM</button>
-  <button class="proc-tab" data-key="odm">ODM</button>
-  <button class="proc-tab" data-key="semi" data-en="Semi-Finished Supply" data-zh="半成品加工">Semi-Finished Supply</button>
-</div>
-<section class="proc-flow-panel" id="proc-flow-oem" data-proc-panel="oem">
-  <p class="proc-flow-intro" data-en="You bring the formula or a reference sample; we handle production end-to-end." data-zh="您提供配方或参考样品,我们全程负责生产。">You bring the formula or a reference sample; we handle production end-to-end.</p>
-  <ol class="proc-flow proc-flow-list">
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">01</span><span data-en="Client requests product" data-zh="客户申请开发产品">Client requests product</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">02</span><span data-en="Consultation" data-zh="面谈">Consultation</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">03</span><span data-en="Design &amp; sample confirmation" data-zh="设计开发及样品确定">Design &amp; sample confirmation</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">04</span><span data-en="Product concept &amp; market strategy" data-zh="产品概念及销售战略确定">Product concept &amp; market strategy</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">05</span><span data-en="Sign contract" data-zh="签合同">Sign contract</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">06</span><span data-en="Production" data-zh="生产">Production</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">07</span><span data-en="Delivery" data-zh="交货">Delivery</span></span></li>
-  </ol>
-</section>
-<section class="proc-flow-panel" id="proc-flow-odm" data-proc-panel="odm" hidden>
-  <p class="proc-flow-intro" data-en="Full-service development from concept to finished branded product." data-zh="从概念到成品的全流程开发服务。">Full-service development from concept to finished branded product.</p>
-  <ol class="proc-flow proc-flow-list">
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">01</span><span data-en="Client brief / sample" data-zh="客户来样要求">Client brief / sample</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">02</span><span data-en="Preliminary talk (PT)" data-zh="开发前洽谈(PT)">Preliminary talk (PT)</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">03</span><span data-en="Development discussion" data-zh="开发项目协商">Development discussion</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">04</span><span data-en="Product development &amp; design" data-zh="产品开发设计">Product development &amp; design</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">05</span><span data-en="Confidentiality agreement" data-zh="保密协议">Confidentiality agreement</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">06</span><span data-en="Sample testing" data-zh="样品测试">Sample testing</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">07</span><span data-en="Confirmation" data-zh="确定">Confirmation</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">08</span><span data-en="Quotation" data-zh="报价">Quotation</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">09</span><span data-en="Sign contract" data-zh="签合同">Sign contract</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">10</span><span data-en="Accept order (material &amp; packaging QC)" data-zh="接受订单(原料/包材QC入库)">Accept order (material &amp; packaging QC)</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">11</span><span data-en="Production" data-zh="生产">Production</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">12</span><span data-en="QC pass" data-zh="QC合格">QC pass</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">13</span><span data-en="Packaging" data-zh="包装">Packaging</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">14</span><span data-en="Final QC" data-zh="最终QC">Final QC</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">15</span><span data-en="Delivery" data-zh="交货">Delivery</span></span></li>
-  </ol>
-</section>
-<section class="proc-flow-panel" id="proc-flow-semi" data-proc-panel="semi" hidden>
-  <p class="proc-flow-intro" data-en="We supply proven bulk formulations for you to fill or further process." data-zh="我们提供成熟料体,供您灌装或后续加工。">We supply proven bulk formulations for you to fill or further process.</p>
-  <ol class="proc-flow proc-flow-list">
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">01</span><span data-en="Consultation" data-zh="面谈">Consultation</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">02</span><span data-en="Sampling" data-zh="打样">Sampling</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">03</span><span data-en="Confirmation" data-zh="确定">Confirmation</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">04</span><span data-en="Sign contract" data-zh="签合同">Sign contract</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">05</span><span data-en="Production" data-zh="生产">Production</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">06</span><span data-en="QC pass" data-zh="QC合格">QC pass</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">07</span><span data-en="Packaging" data-zh="包装">Packaging</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">08</span><span data-en="Final QC" data-zh="最终QC">Final QC</span></span></li>
-    <li class="proc-flow-item"><span class="proc-chip"><span class="proc-chip-idx">09</span><span data-en="Delivery" data-zh="交货">Delivery</span></span></li>
-  </ol>
+  <div class="proc-tabs" role="group" aria-labelledby="process-title">
+    <button type="button" class="proc-tab" data-key="oem" aria-controls="proc-flow-oem" aria-pressed="true" data-en="OEM" data-zh="OEM 代工">OEM</button>
+    <button type="button" class="proc-tab" data-key="odm" aria-controls="proc-flow-odm" aria-pressed="false" data-en="ODM" data-zh="ODM 研发">ODM</button>
+    <button type="button" class="proc-tab" data-key="semi" aria-controls="proc-flow-semi" aria-pressed="false" data-en="Semi-Finished Supply" data-zh="半成品料体供应">Semi-Finished Supply</button>
+  </div>
+  <section class="proc-flow-panel" id="proc-flow-oem" data-proc-panel="oem">
+    <p class="proc-flow-intro" data-en="For customers who have a formula or clear product specifications and need a manufacturing partner." data-zh="适合已有配方或明确产品规格，需要 BONIX 按要求生产的客户。">For customers who have a formula or clear product specifications and need a manufacturing partner.</p>
+    <div class="proc-phases">
+      <details class="proc-phase" name="proc-stages-oem" open>
+        <summary class="proc-summary">
+          <span data-en="Brief &amp; production contract" data-zh="需求与大货合同">Brief &amp; production contract</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="1">
+          <li data-en="Discuss your product requirements and any existing formula or specifications" data-zh="沟通产品需求、现有配方情况或产品规格">Discuss your product requirements and any existing formula or specifications</li>
+          <li data-en="Assess manufacturing feasibility" data-zh="评估生产可行性">Assess manufacturing feasibility</li>
+          <li data-en="Agree on the formal quote and production contract" data-zh="确认正式报价与大货合同">Agree on the formal quote and production contract</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-oem">
+        <summary class="proc-summary">
+          <span data-en="Sampling &amp; approval" data-zh="打样与样品确认">Sampling &amp; approval</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="4">
+          <li data-en="Prepare samples based on the agreed requirements" data-zh="按确认的要求打样">Prepare samples based on the agreed requirements</li>
+          <li data-en="Customer approves the samples and packaging" data-zh="客户确认样品与包装">Customer approves the samples and packaging</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-oem">
+        <summary class="proc-summary">
+          <span data-en="Deposit &amp; production" data-zh="预付款与生产">Deposit &amp; production</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="6">
+          <li data-en="Customer pays the deposit as agreed in the contract" data-zh="客户按合同支付预付款">Customer pays the deposit as agreed in the contract</li>
+          <li data-en="BONIX schedules production once the deposit is received" data-zh="BONIX 收到预付款后安排量产">BONIX schedules production once the deposit is received</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-oem">
+        <summary class="proc-summary">
+          <span data-en="Quality checks &amp; delivery" data-zh="质检与交付">Quality checks &amp; delivery</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="8">
+          <li data-en="Complete quality checks and deliver the finished products" data-zh="完成质检并交付">Complete quality checks and deliver the finished products</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+  <section class="proc-flow-panel" id="proc-flow-odm" data-proc-panel="odm" hidden>
+    <p class="proc-flow-intro" data-en="For customers who have a product idea or reference product and need BONIX to develop and manufacture it." data-zh="适合有产品想法或参考产品，需要 BONIX 研发配方并生产的客户。">For customers who have a product idea or reference product and need BONIX to develop and manufacture it.</p>
+    <div class="proc-phases">
+      <details class="proc-phase" name="proc-stages-odm" open>
+        <summary class="proc-summary">
+          <span data-en="Brief &amp; production contract" data-zh="需求与大货合同">Brief &amp; production contract</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="1">
+          <li data-en="Share a product brief or reference product" data-zh="提交产品需求或提供参考产品">Share a product brief or reference product</li>
+          <li data-en="Agree on product requirements and formulation goals" data-zh="确认产品开发方向与配方目标">Agree on product requirements and formulation goals</li>
+          <li data-en="Agree on the formal quote and production contract" data-zh="确认正式报价与大货合同">Agree on the formal quote and production contract</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-odm">
+        <summary class="proc-summary">
+          <span data-en="Sampling &amp; approval" data-zh="打样与样品确认">Sampling &amp; approval</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="4">
+          <li data-en="Develop the formula and prepare samples" data-zh="研发配方并打样">Develop the formula and prepare samples</li>
+          <li data-en="Customer approves the samples and packaging" data-zh="客户确认样品与包装">Customer approves the samples and packaging</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-odm">
+        <summary class="proc-summary">
+          <span data-en="Deposit &amp; production" data-zh="预付款与生产">Deposit &amp; production</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="6">
+          <li data-en="Customer pays the deposit as agreed in the contract" data-zh="客户按合同支付预付款">Customer pays the deposit as agreed in the contract</li>
+          <li data-en="BONIX schedules production once the deposit is received" data-zh="BONIX 收到预付款后安排量产">BONIX schedules production once the deposit is received</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-odm">
+        <summary class="proc-summary">
+          <span data-en="Quality checks &amp; delivery" data-zh="质检与交付">Quality checks &amp; delivery</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="8">
+          <li data-en="Complete quality checks and deliver the finished products" data-zh="完成质检并交付">Complete quality checks and deliver the finished products</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+  <section class="proc-flow-panel" id="proc-flow-semi" data-proc-panel="semi" hidden>
+    <p class="proc-flow-intro" data-en="For customers who need bulk formulations for their own filling or further processing." data-zh="适合采购料体后自行灌装或进一步加工的客户。">For customers who need bulk formulations for their own filling or further processing.</p>
+    <div class="proc-phases">
+      <details class="proc-phase" name="proc-stages-semi" open>
+        <summary class="proc-summary">
+          <span data-en="Brief &amp; production contract" data-zh="需求与大货合同">Brief &amp; production contract</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="1">
+          <li data-en="Discuss your bulk formulation requirements and estimated order quantity" data-zh="沟通料体需求与预计采购量">Discuss your bulk formulation requirements and estimated order quantity</li>
+          <li data-en="Identify a suitable formulation and agree on supply specifications and delivery arrangements" data-zh="匹配合适的料体，确认供货规格与交付方式">Identify a suitable formulation and agree on supply specifications and delivery arrangements</li>
+          <li data-en="Agree on the formal quote and production contract" data-zh="确认正式报价与大货合同">Agree on the formal quote and production contract</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-semi">
+        <summary class="proc-summary">
+          <span data-en="Sampling &amp; approval" data-zh="打样与样品确认">Sampling &amp; approval</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="4">
+          <li data-en="Prepare a sample of the bulk formulation" data-zh="准备料体样品">Prepare a sample of the bulk formulation</li>
+          <li data-en="Customer approves the bulk formulation sample" data-zh="客户确认料体样品">Customer approves the bulk formulation sample</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-semi">
+        <summary class="proc-summary">
+          <span data-en="Deposit &amp; production" data-zh="预付款与生产">Deposit &amp; production</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="6">
+          <li data-en="Customer pays the deposit as agreed in the contract" data-zh="客户按合同支付预付款">Customer pays the deposit as agreed in the contract</li>
+          <li data-en="BONIX schedules bulk production once the deposit is received" data-zh="BONIX 收到预付款后安排料体生产">BONIX schedules bulk production once the deposit is received</li>
+        </ol>
+      </details>
+      <details class="proc-phase" name="proc-stages-semi">
+        <summary class="proc-summary">
+          <span data-en="Quality checks &amp; delivery" data-zh="质检与交付">Quality checks &amp; delivery</span>
+          <span class="proc-toggle-icon" aria-hidden="true"></span>
+        </summary>
+        <ol class="proc-steps" start="8">
+          <li data-en="Complete quality checks and deliver the bulk formulation" data-zh="完成质检并交付料体">Complete quality checks and deliver the bulk formulation</li>
+        </ol>
+      </details>
+    </div>
+  </section>
 </section>
 
 <section class="cta-section">
   <h3 data-en="Ready to Discuss Your Production Needs?" data-zh="准备好讨论您的生产需求了吗？">Ready to Discuss Your Production Needs?</h3>
+  <p class="proc-note" data-en="Tell us what product or bulk formulation you need, your target market, estimated order quantity, and preferred delivery date. If you already have a formula, product specifications, or a reference product, let us know. You can still get in touch if you’re unsure which service fits your project." data-zh="请告诉我们您想做的产品或所需料体、目标市场、预计采购量和希望的交付时间。如果已有配方、产品规格或参考产品，可以先简单说明。还没确定合作方式，也可以先联系我们。">Tell us what product or bulk formulation you need, your target market, estimated order quantity, and preferred delivery date. If you already have a formula, product specifications, or a reference product, let us know. You can still get in touch if you’re unsure which service fits your project.</p>
   <a class="cta-btn" href="/#contact" data-en="Start a Conversation →" data-zh="开始对话 →">Start a Conversation →</a>
 </section>
 
@@ -304,7 +474,7 @@ function renderActiveFlow(){
   });
   document.querySelectorAll('.proc-tab').forEach(function(btn){
     const active = btn.getAttribute('data-key') === procActiveKey;
-    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
 document.querySelectorAll('.proc-tab').forEach(function(btn){
