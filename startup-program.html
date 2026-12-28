@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BONIX — For Growing Brands</title>
+<title>Personal Care OEM &amp; ODM for Growing Brands | BONIX</title>
+<meta name="description" content="Personal care OEM and ODM support for growing brands. Discuss your product idea, formula, packaging and production plans with BONIX.">
+<link rel="canonical" href="https://bonixmfg.com/startup-program.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -56,8 +58,6 @@
   .closing-card { border: 1px solid #d8d3c8; border-top: 3px solid #c8a96a; border-radius: 6px; padding: 48px 56px; text-align: center; background: #fefcf8; }
   .closing-main { font-size: 18px; line-height: 1.75; color: #3a4a45; margin-bottom: 16px; }
   .closing-sub { font-size: 14px; line-height: 1.65; color: #6b7570; margin-bottom: 28px; }
-  .btn-start { display: inline-block; background: #16201b; color: #fff; padding: 11px 26px; border-radius: 4px; font-size: 13px; font-weight: 500; text-decoration: none; letter-spacing: .02em; transition: background .2s; }
-  .btn-start:hover { background: var(--brand-green); }
 
   /* Footer */
   .site-footer { background: #12211c; color: rgba(255,255,255,0.85); padding: 60px 5% 30px; }
@@ -90,6 +90,7 @@
   #cookie-decline{padding:9px 20px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;}
 </style>
 <link rel="stylesheet" href="mobile-menu.css">
+<link rel="stylesheet" href="inquiry-actions.css">
 </head>
 <body>
 
@@ -101,15 +102,16 @@
     <a href="products.html" data-en="Products" data-zh="产品品类">Products</a>
     <a href="process.html" data-en="Process" data-zh="合作流程">Process</a>
     <a href="/#contact" data-en="Contact" data-zh="联系我们">Contact</a>
-    <a href="/#inquiry-form" class="mobile-menu-action mobile-menu-form" data-en="Request a Quote" data-zh="填写询价表单">Request a Quote</a>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn mobile-menu-action" data-en="WhatsApp Us" data-zh="WhatsApp 联系">WhatsApp Us</a>
+    <a class="mobile-menu-action mobile-menu-email" href="mailto:info@bonixmfg.com" data-bonix-email-entry="mobile_menu" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="mobile-menu-action" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="mobile_menu" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="mobile-menu-action" href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
   </div>
   <div class="nav-right">
     <div class="lang-toggle">
       <button onclick="setLang('en')">EN</button>
       <button onclick="setLang('zh')">中文</button>
     </div>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn" data-en="Get a Quote" data-zh="立即询价">Get a Quote</a>
+    <a class="quote-btn" href="mailto:info@bonixmfg.com" data-bonix-email-entry="header" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
     <button type="button" class="mobile-menu-toggle" aria-controls="site-nav-links" aria-expanded="false" aria-label="Open menu">
       <span class="menu-open-icon" aria-hidden="true">☰</span>
       <span class="menu-close-icon" aria-hidden="true">×</span>
@@ -120,7 +122,7 @@
 <div class="page-header">
   <div class="eyebrow" data-en="FOR GROWING BRANDS" data-zh="致成长中的品牌">FOR GROWING BRANDS</div>
   <h1 class="page-title" data-en="Every Brand Starts Somewhere" data-zh="每个品牌都有起点">Every Brand Starts Somewhere</h1>
-  <p class="page-desc" data-en="Not every partnership starts with a large order — and that's fine. We work with brands at every stage, and we're happy to talk through what makes sense for where you are right now." data-zh="并非每一次合作都始于大额订单——这完全没问题。我们支持处于不同发展阶段的品牌，也很乐意聊聊什么方式最适合你现在所处的阶段。">Not every partnership starts with a large order — and that's fine. We work with brands at every stage, and we're happy to talk through what makes sense for where you are right now.</p>
+  <p class="page-desc" data-en="Whether you’re planning your first personal care product or expanding an existing range, we’d be happy to discuss your project. We can talk through your formulation, packaging and production needs." data-zh="无论您在筹备第一款个护产品，还是计划拓展现有产品线，欢迎和我们聊聊您的项目。我们可以一起讨论配方、包装和生产需求。">Whether you’re planning your first personal care product or expanding an existing range, we’d be happy to discuss your project. We can talk through your formulation, packaging and production needs.</p>
 </div>
 
 <div class="program-list">
@@ -148,10 +150,14 @@
 </div>
 
 <div class="closing-wrap">
-  <div class="closing-card">
+  <div class="closing-card" id="quote">
     <p class="closing-main" data-en="Many of the brands we work with today started small. If BONIX's full-scale capabilities down the line feel like where you're headed, we'd love to be part of that journey from here." data-zh="我们现在合作的许多品牌，最初也是从小规模起步的。如果 BONIX 的全面产能未来正是你想要抵达的地方，我们很愿意从现在开始陪你一起走这段路。">Many of the brands we work with today started small. If BONIX's full-scale capabilities down the line feel like where you're headed, we'd love to be part of that journey from here.</p>
     <p class="closing-sub" data-en="Tell us where you're at — we'll figure out the rest together." data-zh="告诉我们你现在的情况，剩下的我们一起想办法。">Tell us where you're at — we'll figure out the rest together.</p>
-    <a href="/#contact" class="btn-start" data-en="Start a Conversation" data-zh="开始对话">Start a Conversation</a>
+    <div class="inquiry-actions">
+      <a class="inquiry-action inquiry-action--primary" href="mailto:info@bonixmfg.com" data-bonix-email-entry="page_bottom" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+      <a class="inquiry-action inquiry-action--secondary" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="page_bottom" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="inquiry-action inquiry-action--form" href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
+    </div>
   </div>
 </div>
 
@@ -159,13 +165,13 @@
   <div class="footer-grid">
     <div>
       <div class="footer-logo">BO<b>NIX</b></div>
-      <p class="footer-desc" data-en="Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified." data-zh="专业个护 ODM &amp; OEM 代加工制造，GMPC 及 ISO 22716 认证。">Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified.</p>
+      <p class="footer-desc" data-en="Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products." data-zh="中国个护 OEM 与 ODM 制造，从原料验收到成品出货设有质量检查环节。">Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products.</p>
     </div>
     <div class="footer-col">
       <h5 data-en="Services" data-zh="服务">Services</h5>
       <a href="/#services" data-en="OEM Manufacturing" data-zh="OEM 代工">OEM Manufacturing</a>
       <a href="/#services" data-en="ODM Development" data-zh="ODM 研发">ODM Development</a>
-      <a href="/#services" data-en="Semi-Finished Supply" data-zh="半成品供应">Semi-Finished Supply</a>
+      <a href="/process.html#semi" data-en="Bulk Formulation Supply" data-zh="半成品料体供应">Bulk Formulation Supply</a>
     </div>
     <div class="footer-col">
       <h5 data-en="Company" data-zh="公司">Company</h5>
@@ -177,16 +183,22 @@
     </div>
     <div class="footer-col">
       <h5 data-en="Contact" data-zh="联系方式">Contact</h5>
-      <a href="/#contact">WhatsApp</a>
-      <a href="/#contact" data-en="Email Us" data-zh="邮箱联系">Email Us</a>
-      <a href="/#contact">+86 139 2035 1502</a>
+      <a href="mailto:info@bonixmfg.com" data-bonix-email-entry="footer">info@bonixmfg.com</a>
+      <a href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="footer" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
       <a href="/#contact" data-en="Guangzhou · Chengdu" data-zh="广州 · 成都">Guangzhou · Chengdu</a>
     </div>
   </div>
-  <div class="footer-bottom" data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</div>
+  <div class="footer-bottom footer-meta">
+    <span data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</span>
+    <div class="footer-settings">
+      <a href="privacy-policy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+      <button type="button" data-bonix-cookie-settings aria-controls="cookie-banner" aria-expanded="false" data-en="Cookie Settings" data-zh="Cookie 设置">Cookie Settings</button>
+    </div>
+  </div>
 </footer>
 
-<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+<div id="cookie-banner" role="dialog" aria-label="Cookie settings" hidden>
   <p data-en='We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a>' data-zh='我们使用 Cookie 提升浏览体验并分析网站流量。点击"接受"即表示您同意我们使用 Cookie。<a href="privacy-policy.html">隐私政策</a>'>We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a></p>
   <div class="cookie-btns">
     <button id="cookie-decline" data-en="Decline" data-zh="拒绝">Decline</button>

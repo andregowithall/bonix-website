@@ -3,7 +3,10 @@
 
   var CONSENT_KEY = 'bonix-cookie-consent';
   var GOOGLE_ANALYTICS_ID = 'G-XERNC4ZQ1J';
+  var ANALYTICS_DISABLED = 'ga-disable-' + GOOGLE_ANALYTICS_ID;
+  var isProductionSite = /^(www\.)?bonixmfg\.com$/i.test(window.location.hostname);
   var consent = null;
+  var analyticsScript = null;
 
   try {
     consent = window.localStorage.getItem(CONSENT_KEY);
@@ -35,27 +38,38 @@
   }
 
   function requestAnalyticsScript(canRetry) {
-    if (consent !== 'accepted') return;
+    if (consent !== 'accepted' || analyticsScript) return;
     var script = document.createElement('script');
     script.async = true;
     script.onerror = function () {
       script.remove();
+      analyticsScript = null;
       if (canRetry) {
         window.setTimeout(function () { requestAnalyticsScript(false); }, 1000);
       }
     };
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ANALYTICS_ID;
+    analyticsScript = script;
     document.head.appendChild(script);
   }
 
   function loadAnalytics() {
-    if (window.__bonixAnalyticsStarted) return;
-    window.__bonixAnalyticsStarted = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', GOOGLE_ANALYTICS_ID);
+    if (!isProductionSite) return;
+    if (!window.__bonixAnalyticsStarted) {
+      window.__bonixAnalyticsStarted = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GOOGLE_ANALYTICS_ID);
+    }
     requestAnalyticsScript(true);
+  }
+
+  function applyConsent(value) {
+    consent = value;
+    window[ANALYTICS_DISABLED] = !isProductionSite || consent !== 'accepted';
+    if (consent === 'accepted') loadAnalytics();
+    if (consent === 'declined') clearAnalyticsCookies();
   }
 
   function getLanguage() {
@@ -63,20 +77,10 @@
   }
 
   window.bonixTrackEvent = function (eventName, parameters) {
-    if (consent !== 'accepted' || typeof window.gtag !== 'function') return false;
+    if (!isProductionSite || consent !== 'accepted' || typeof window.gtag !== 'function') return false;
     window.gtag('event', eventName, parameters || {});
     return true;
   };
-
-  function getWhatsAppCtaLocation(link) {
-    if (link.closest('.products-mobile-actions')) return 'products_mobile_actions';
-    if (link.classList.contains('quote-btn') || link.classList.contains('nav-cta')) return 'header_quote';
-    if (link.classList.contains('btn-wa')) return 'hero_whatsapp';
-    if (link.classList.contains('cmethod')) return 'contact_method';
-    if (link.id === 'mc1') return 'mobile_cta';
-    if (link.closest('footer')) return 'footer';
-    return 'other';
-  }
 
   document.addEventListener('click', function (event) {
     var target = event.target;
@@ -91,43 +95,86 @@
       });
     }
 
+    var destination;
     try {
-      if (new URL(link.href, window.location.href).hostname !== 'wa.me') return;
+      destination = new URL(link.href, window.location.href);
     } catch (error) {
       return;
     }
 
+    var emailEntry = link.getAttribute('data-bonix-email-entry');
+    if (destination.protocol === 'mailto:' && emailEntry) {
+      window.bonixTrackEvent('email_inquiry_click', {
+        entry_point: emailEntry,
+        language: getLanguage()
+      });
+      return;
+    }
+
+    if (destination.hostname !== 'wa.me') return;
+
     window.bonixTrackEvent('whatsapp_click', {
-      cta_location: getWhatsAppCtaLocation(link),
+      cta_location: link.getAttribute('data-bonix-whatsapp-entry') || 'other',
       language: getLanguage()
     });
   });
 
-  if (consent === 'accepted') loadAnalytics();
-  if (consent === 'declined') clearAnalyticsCookies();
+  applyConsent(consent);
+
+  window.addEventListener('storage', function (event) {
+    if (event.key === CONSENT_KEY || event.key === null) applyConsent(event.newValue);
+  });
 
   var banner = document.getElementById('cookie-banner');
   if (!banner) return;
 
+  var acceptButton = document.getElementById('cookie-accept');
+  var declineButton = document.getElementById('cookie-decline');
+  var settingsButton = document.querySelector('[data-bonix-cookie-settings]');
+  var openedFromSettings = false;
+
+  function showBanner(fromSettings) {
+    openedFromSettings = fromSettings;
+    banner.hidden = false;
+    banner.classList.add('show');
+    banner.setAttribute('aria-label', getLanguage() === 'zh' ? 'Cookie 设置' : 'Cookie settings');
+    if (settingsButton) settingsButton.setAttribute('aria-expanded', 'true');
+    if (fromSettings && declineButton) declineButton.focus();
+  }
+
+  function hideBanner() {
+    banner.classList.remove('show');
+    banner.hidden = true;
+    if (settingsButton) {
+      settingsButton.setAttribute('aria-expanded', 'false');
+      if (openedFromSettings) settingsButton.focus();
+    }
+    openedFromSettings = false;
+  }
+
   if (consent !== 'accepted' && consent !== 'declined') {
-    window.setTimeout(function () { banner.classList.add('show'); }, 900);
+    window.setTimeout(function () {
+      if (banner.hidden && consent !== 'accepted' && consent !== 'declined') showBanner(false);
+    }, 900);
   }
 
   function dismiss(value) {
-    consent = value;
+    applyConsent(value);
     try {
       window.localStorage.setItem(CONSENT_KEY, value);
     } catch (error) {
       // The current choice still applies to this page if storage is unavailable.
     }
-    if (value === 'accepted') loadAnalytics();
-    if (value === 'declined') clearAnalyticsCookies();
-    banner.classList.remove('show');
-    window.setTimeout(function () { banner.remove(); }, 420);
+    hideBanner();
   }
 
-  var acceptButton = document.getElementById('cookie-accept');
-  var declineButton = document.getElementById('cookie-decline');
   if (acceptButton) acceptButton.addEventListener('click', function () { dismiss('accepted'); });
   if (declineButton) declineButton.addEventListener('click', function () { dismiss('declined'); });
+  if (settingsButton) settingsButton.addEventListener('click', function () { showBanner(true); });
+  banner.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && openedFromSettings) hideBanner();
+  });
+  new MutationObserver(function () {
+    banner.setAttribute('aria-label', getLanguage() === 'zh' ? 'Cookie 设置' : 'Cookie settings');
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

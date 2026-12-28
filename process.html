@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Personal Care OEM &amp; ODM Manufacturing Process | BONIX</title>
-<meta name="description" content="See BONIX's personal care OEM, ODM and semi-finished supply process, from project consultation and sample confirmation to production, quality checks, packaging and delivery.">
+<meta name="description" content="See how BONIX handles OEM contract manufacturing, custom formulation and bulk formulation supply, from project brief and sampling to quality checks and delivery.">
+<link rel="canonical" href="https://bonixmfg.com/process.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,7 +158,7 @@
     border-radius: 10px;
     background: #f7f5ef;
   }
-  .proc-header h2 {
+  .proc-header h1 {
     margin-bottom: 12px;
     font-family: 'Cormorant Garamond', serif;
     font-size: clamp(28px, 5vw, 40px);
@@ -242,6 +243,7 @@
   .proc-steps li::marker { color: #856430; font-size: 12px; font-weight: 600; }
 </style>
 <link rel="stylesheet" href="mobile-menu.css">
+<link rel="stylesheet" href="inquiry-actions.css">
 </head>
 <body>
 
@@ -253,15 +255,16 @@
     <a href="products.html" data-en="Products" data-zh="产品品类">Products</a>
     <a href="process.html" class="active" aria-current="page" data-en="Process" data-zh="合作流程">Process</a>
     <a href="/#contact" data-en="Contact" data-zh="联系我们">Contact</a>
-    <a href="/#inquiry-form" class="mobile-menu-action mobile-menu-form" data-en="Request a Quote" data-zh="填写询价表单">Request a Quote</a>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn mobile-menu-action" data-en="WhatsApp Us" data-zh="WhatsApp 联系">WhatsApp Us</a>
+    <a class="mobile-menu-action mobile-menu-email" href="mailto:info@bonixmfg.com" data-bonix-email-entry="mobile_menu" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="mobile-menu-action" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="mobile_menu" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="mobile-menu-action" href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
   </div>
   <div class="nav-right">
     <div class="lang-toggle">
       <button onclick="setLang('en')">EN</button>
       <button onclick="setLang('zh')">中文</button>
     </div>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn" data-en="Get a Quote" data-zh="立即询价">Get a Quote</a>
+    <a class="quote-btn" href="mailto:info@bonixmfg.com" data-bonix-email-entry="header" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
     <button type="button" class="mobile-menu-toggle" aria-controls="site-nav-links" aria-expanded="false" aria-label="Open menu">
       <span class="menu-open-icon" aria-hidden="true">☰</span>
       <span class="menu-close-icon" aria-hidden="true">×</span>
@@ -272,15 +275,15 @@
 <section class="proc-section" aria-labelledby="process-title">
   <header class="proc-header">
     <div class="eyebrow" data-en="Our Model" data-zh="我们的模式">Our Model</div>
-    <h2 id="process-title" data-en="From First Conversation to Delivery" data-zh="从首次沟通到最终交付">From First Conversation to Delivery</h2>
-    <p class="proc-header-intro" data-en="Each production model follows its own path. Select one below to see the full workflow, step by step." data-zh="每种生产模式都有各自的流程路径，点击下方选择查看完整分步说明。">Each production model follows its own path. Select one below to see the full workflow, step by step.</p>
+    <h1 id="process-title" data-en="Personal Care Manufacturing from Brief to Delivery" data-zh="个护产品代工流程，从首次沟通到交付">Personal Care Manufacturing from Brief to Delivery</h1>
+    <p class="proc-header-intro" data-en="Choose OEM if you have a formula or clear production specifications, ODM if you need formulation support, or bulk formulation supply if you plan to fill or process the product yourself." data-zh="已有配方或明确生产规格，可选择 OEM；需要配方研发支持，可选择 ODM；计划自行灌装或进一步加工，可选择半成品料体供应。">Choose OEM if you have a formula or clear production specifications, ODM if you need formulation support, or bulk formulation supply if you plan to fill or process the product yourself.</p>
     <p class="proc-note" data-en="If you need a non-disclosure agreement (NDA), please let us know during our first discussion. We can sign the NDA before agreeing on the formal quote and production contract, then exchange confidential information after signing." data-zh="如需签署保密协议，请在首次沟通时告知。双方可在确认正式报价与大货合同前签署协议，并在签署后交换保密资料。">If you need a non-disclosure agreement (NDA), please let us know during our first discussion. We can sign the NDA before agreeing on the formal quote and production contract, then exchange confidential information after signing.</p>
   </header>
 
   <div class="proc-tabs" role="group" aria-labelledby="process-title">
     <button type="button" class="proc-tab" data-key="oem" aria-controls="proc-flow-oem" aria-pressed="true" data-en="OEM" data-zh="OEM 代工">OEM</button>
     <button type="button" class="proc-tab" data-key="odm" aria-controls="proc-flow-odm" aria-pressed="false" data-en="ODM" data-zh="ODM 研发">ODM</button>
-    <button type="button" class="proc-tab" data-key="semi" aria-controls="proc-flow-semi" aria-pressed="false" data-en="Semi-Finished Supply" data-zh="半成品料体供应">Semi-Finished Supply</button>
+    <button type="button" class="proc-tab" data-key="semi" aria-controls="proc-flow-semi" aria-pressed="false" data-en="Bulk Formulation Supply" data-zh="半成品料体供应">Bulk Formulation Supply</button>
   </div>
   <section class="proc-flow-panel" id="proc-flow-oem" data-proc-panel="oem">
     <p class="proc-flow-intro" data-en="For customers who have a formula or clear product specifications and need a manufacturing partner." data-zh="适合已有配方或明确产品规格，需要 BONIX 按要求生产的客户。">For customers who have a formula or clear product specifications and need a manufacturing partner.</p>
@@ -419,23 +422,27 @@
   </section>
 </section>
 
-<section class="cta-section">
+<section class="cta-section" id="quote">
   <h3 data-en="Ready to Discuss Your Production Needs?" data-zh="准备好讨论您的生产需求了吗？">Ready to Discuss Your Production Needs?</h3>
-  <p class="proc-note" data-en="Tell us what product or bulk formulation you need, your target market, estimated order quantity, and preferred delivery date. If you already have a formula, product specifications, or a reference product, let us know. You can still get in touch if you’re unsure which service fits your project." data-zh="请告诉我们您想做的产品或所需料体、目标市场、预计采购量和希望的交付时间。如果已有配方、产品规格或参考产品，可以先简单说明。还没确定合作方式，也可以先联系我们。">Tell us what product or bulk formulation you need, your target market, estimated order quantity, and preferred delivery date. If you already have a formula, product specifications, or a reference product, let us know. You can still get in touch if you’re unsure which service fits your project.</p>
-  <a class="cta-btn" href="/#contact" data-en="Start a Conversation →" data-zh="开始对话 →">Start a Conversation →</a>
+  <p class="proc-note" data-en="We’d be happy to hear about the product or bulk formulation you have in mind. If you already have a formula, specifications or a reference product, feel free to share them. If you’re still deciding which service fits, we can start with your product idea." data-zh="欢迎和我们聊聊您想做的产品或料体。已有配方、规格或参考产品的话，可以一并分享。还没确定合作方式，也可以先从产品想法聊起。">We’d be happy to hear about the product or bulk formulation you have in mind. If you already have a formula, specifications or a reference product, feel free to share them. If you’re still deciding which service fits, we can start with your product idea.</p>
+  <div class="inquiry-actions">
+    <a class="inquiry-action inquiry-action--primary" href="mailto:info@bonixmfg.com" data-bonix-email-entry="page_bottom" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="inquiry-action inquiry-action--secondary" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="page_bottom" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="inquiry-action inquiry-action--form" href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
+  </div>
 </section>
 
 <footer class="site-footer">
   <div class="footer-grid">
     <div>
       <div class="footer-logo">BO<b>NIX</b></div>
-      <p class="footer-desc" data-en="Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified." data-zh="专业个护 ODM &amp; OEM 代加工制造，GMPC 及 ISO 22716 认证。">Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified.</p>
+      <p class="footer-desc" data-en="Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products." data-zh="中国个护 OEM 与 ODM 制造，从原料验收到成品出货设有质量检查环节。">Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products.</p>
     </div>
     <div class="footer-col">
       <h5 data-en="Services" data-zh="服务">Services</h5>
       <a href="/#services" data-en="OEM Manufacturing" data-zh="OEM 代工">OEM Manufacturing</a>
       <a href="/#services" data-en="ODM Development" data-zh="ODM 研发">ODM Development</a>
-      <a href="/#services" data-en="Semi-Finished Supply" data-zh="半成品供应">Semi-Finished Supply</a>
+      <a href="/process.html#semi" data-en="Bulk Formulation Supply" data-zh="半成品料体供应">Bulk Formulation Supply</a>
       <a href="startup-program.html" data-en="Just Getting Started?" data-zh="刚起步？">Just Getting Started?</a>
     </div>
     <div class="footer-col">
@@ -448,16 +455,22 @@
     </div>
     <div class="footer-col">
       <h5 data-en="Contact" data-zh="联系方式">Contact</h5>
-      <a href="/#contact">WhatsApp</a>
-      <a href="/#contact" data-en="Email Us" data-zh="邮箱联系">Email Us</a>
-      <a href="/#contact">+86 139 2035 1502</a>
+      <a href="mailto:info@bonixmfg.com" data-bonix-email-entry="footer">info@bonixmfg.com</a>
+      <a href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="footer" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
       <a href="/#contact" data-en="Guangzhou · Chengdu" data-zh="广州 · 成都">Guangzhou · Chengdu</a>
     </div>
   </div>
-  <div class="footer-bottom" data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</div>
+  <div class="footer-bottom footer-meta">
+    <span data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</span>
+    <div class="footer-settings">
+      <a href="privacy-policy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+      <button type="button" data-bonix-cookie-settings aria-controls="cookie-banner" aria-expanded="false" data-en="Cookie Settings" data-zh="Cookie 设置">Cookie Settings</button>
+    </div>
+  </div>
 </footer>
 
-<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+<div id="cookie-banner" role="dialog" aria-label="Cookie settings" hidden>
   <p data-en='We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a>' data-zh='我们使用 Cookie 提升浏览体验并分析网站流量。点击"接受"即表示您同意我们使用 Cookie。<a href="privacy-policy.html">隐私政策</a>'>We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a></p>
   <div class="cookie-btns">
     <button id="cookie-decline" data-en="Decline" data-zh="拒绝">Decline</button>

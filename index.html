@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BONIX — China-based OEM/ODM personal care manufacturer. From formula to finished product, GMPC and ISO 22716 certified.">
+<meta name="description" content="BONIX offers face and body care OEM and ODM services for brands, importers and distributors, from custom formulation to finished products.">
 <title>China Personal Care OEM &amp; ODM Manufacturer | BONIX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,10 +60,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;background:rgba(
 .hero-content h1{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,68px);font-weight:700;color:var(--navy);line-height:1.06;letter-spacing:-1.5px;max-width:680px;margin-bottom:1.5rem;}
 .hero-content h1 em{font-style:normal;color:var(--accent);}
 .hero-sub{color:var(--muted);font-size:18px;line-height:1.8;max-width:480px;margin-bottom:2.8rem;}
-.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;}
+.hero-actions{display:flex;gap:.65rem 1rem;flex-wrap:wrap;align-items:center;}
+.form-brief-help{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 .55rem;}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:4px;font-size:14px;font-weight:500;font-family:'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer;border:none;transition:all .2s;white-space:nowrap;letter-spacing:.02em;}
-.btn-wa{background:#25D366;color:#fff;}
-.btn-wa:hover{opacity:.9;}
 .btn-accent{background:var(--charcoal);color:#fff;}
 .btn-accent:hover{background:var(--accent);}
 .btn-navy{background:var(--navy);color:#fff;}
@@ -116,20 +115,25 @@ h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.6vw,46px);font-
 .sec-dark .qual-feat{border-top-color:rgba(255,255,255,.15);}
 .sec-dark .qual-feat-num{color:var(--gold);}
 .sec-dark .qual-feat-lbl{color:rgba(255,255,255,.6);}
-.contact-layout{display:grid;grid-template-columns:5fr 7fr;gap:3.5rem;align-items:stretch;}
+.contact-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:stretch;}
 .cinfo{background:#fff;border:1px solid var(--border);border-radius:16px;padding:2.2rem;display:flex;flex-direction:column;}
 .cinfo h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:.5rem;}
 .cinfo p{color:var(--muted);font-size:15px;line-height:1.8;margin-bottom:1.8rem;}
 .cmethods{display:flex;flex-direction:column;gap:.9rem;}
-.cmethod{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);transition:all .2s;background:#fff;}
-.cmethod:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(13,110,110,.1);}
-.cmicon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-.icwa{background:#e8f8ef;}.icwc{background:#e8f8ef;}.icem{background:var(--accent-light);}.icph{background:var(--gold-light);}
+.cmethod{display:grid;grid-template-columns:40px minmax(0,1fr) 1em;align-items:center;gap:.85rem;padding:.85rem 1rem;border:1px solid var(--border2);border-radius:8px;text-decoration:none;color:var(--text);transition:border-color .2s,box-shadow .2s;background:#fff;}
+.cmethod:first-child{border-color:var(--accent);background:var(--accent-light);}
+.cmethod:hover,.cmethod:focus-visible{border-color:var(--accent);box-shadow:0 2px 12px rgba(13,110,110,.1);}
+.cmicon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.icwa{background:#e8f8ef;}.icem{background:var(--accent-light);}
 .cmlabel{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);}
-.cmval{font-size:14px;font-weight:500;color:var(--navy);margin-top:1px;}
-.cmarrow{margin-left:auto;color:var(--accent);font-size:16px;opacity:0;transition:opacity .2s;}
-.cmethod:hover .cmarrow{opacity:1;}
+.cmval{font-size:14px;font-weight:500;color:var(--navy);margin-top:1px;overflow-wrap:anywhere;}
+.cmarrow{justify-self:end;color:var(--accent);font-size:16px;}
 .cform{background:#fff;border:1px solid var(--border);border-radius:16px;padding:2.2rem;}
+@media(max-width:540px){
+  .cinfo,.cform{padding:1.25rem;}
+  .cmethods{gap:.65rem;}
+  .cmethod{gap:.65rem;padding:.7rem .75rem;}
+}
 #inquiry-form{scroll-margin-top:80px;}
 .form-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
 .form-sub{font-size:13px;color:var(--muted);margin-bottom:1.8rem;}
@@ -250,14 +254,6 @@ footer{background:var(--navy);color:rgba(255,255,255,.6);}
 .hw-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--navy);margin-bottom:.3rem;}
 .hw-sub{font-size:13px;color:var(--muted);}
 
-/* Contact methods sequential pulse */
-@keyframes cmpulse{0%,100%{box-shadow:0 0 0 0 rgba(184,146,79,0);}50%{box-shadow:0 0 0 4px rgba(184,146,79,.12),0 6px 20px rgba(184,146,79,.15);border-color:var(--accent);}}
-.cmethod{animation:cmpulse 3s ease-in-out infinite;}
-.cmethod:nth-child(1){animation-delay:0s;}
-.cmethod:nth-child(2){animation-delay:.6s;}
-.cmethod:nth-child(3){animation-delay:1.2s;}
-.cmethod:nth-child(4){animation-delay:1.8s;}
-.cmethod:hover{animation-play-state:paused;border-color:var(--accent);box-shadow:0 8px 28px rgba(184,146,79,.22);transform:translateX(4px);}
 /* Cinematic form bg */
 .cform{position:relative;overflow:hidden;}
 .cform::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(184,146,79,.08),transparent,rgba(90,115,85,.06),transparent);animation:cineRotate 14s linear infinite;z-index:0;}
@@ -384,7 +380,9 @@ body{overflow-x:hidden;}
   .nav-links a{height:auto;width:100%;padding:.95rem 1.2rem;border-bottom:1px solid var(--border);font-size:14px;}
   .nav-links li:last-child a{border-bottom:none;}
   .nav-cta-mobile{display:block;padding:.9rem 1.2rem;}
-  .nav-cta-mobile .nav-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:12px 20px;font-size:14px;}
+  .nav-cta-mobile .nav-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:12px 20px;font-size:14px;color:#fff;}
+  .nav-cta-mobile .nav-inquiry-alt{padding:.75rem 0;min-height:44px;color:var(--accent);}
+  .hero-actions{gap:.45rem .75rem;}
   /* Larger tap targets & readable text on mobile */
   .lang-btn{padding:14px;}
   .fg input,.fg select,.fg textarea{padding:13px 14px;}
@@ -408,7 +406,6 @@ body{overflow-x:hidden;}
   .cinfo,.cform{padding:1.2rem;}
   .modal{padding:1.5rem 1.2rem;}
   .macts{flex-direction:column;}
-  .macts .btn{width:100%;justify-content:center;}
   .flow-step{max-width:100%;}
   .why-dept-card{padding:1.4rem;}
   .svc-body{padding:1.2rem 1.4rem;}
@@ -428,7 +425,6 @@ body{overflow-x:hidden;}
 #cookie-decline{padding:9px 20px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;font-family:'IBM Plex Sans',sans-serif;transition:all .2s;}
 #cookie-decline:hover{border-color:rgba(255,255,255,.5);color:#fff;}
 @media(max-width:600px){#cookie-banner{padding:1rem 1.2rem;}.cookie-btns{width:100%;justify-content:flex-end;}#cookie-accept,#cookie-decline{padding:12px 22px;font-size:14px;}}
-.fpp{color:rgba(255,255,255,.45);font-size:12px;text-decoration:none;transition:color .2s;white-space:nowrap;}.fpp:hover{color:#fff;}
 
 /* === Mobile layout fixes: later same-specificity base rules (.logo-wall, .testi-grid, .hw-layout, .hw-left, .hw-grid, .cert-docs) were overriding the earlier @media(max-width:1024px)/@media(max-width:768px) responsive overrides above. Re-assert the intended responsive column layouts here so they win the cascade. === */
 @media(max-width:1024px){
@@ -443,6 +439,10 @@ body{overflow-x:hidden;}
   .cert-docs{grid-template-columns:1fr;}
 }
 .fac-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center;}
+.quality-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;}
+.quality-layout .sh{margin-bottom:1.5rem;}
+.quality-photo{display:block;width:100%;height:auto;border-radius:16px;}
+@media(max-width:768px){.quality-layout{grid-template-columns:minmax(0,1fr);}}
 .fac-img{border-radius:16px;overflow:hidden;}
 .fac-img img{width:100%;height:100%;object-fit:cover;display:block;}
 .fac-stats{display:flex;flex-direction:column;gap:1.8rem;}
@@ -532,6 +532,7 @@ body{overflow-x:hidden;}
 @media(max-width:768px){.fac3-stats-row{grid-template-columns:1fr 1fr;}.eq3-grid{grid-template-columns:1fr 1fr;}.eq3-feat{flex-direction:column;align-items:flex-start;}}
 </style>
   <link rel="canonical" href="https://bonixmfg.com/">
+<link rel="stylesheet" href="inquiry-actions.css">
 </head>
 <body>
 <nav>
@@ -543,15 +544,19 @@ body{overflow-x:hidden;}
       <li><a href="products.html" id="nl-prod">Products</a></li>
       <li><a href="process.html" id="nl-proc">Process</a></li>
       <li><a href="#contact" id="nl-con">Contact</a></li>
-      <li class="nav-cta-mobile"><a class="nav-cta" href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" data-en="Get a Quote" data-zh="立即询价">Get a Quote</a></li>
+      <li class="nav-cta-mobile">
+        <a class="nav-cta" href="mailto:info@bonixmfg.com" data-bonix-email-entry="mobile_menu" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+        <a class="nav-inquiry-alt" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="mobile_menu" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="nav-inquiry-alt" href="#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
+      </li>
     </ul>
     <div class="nav-right">
       <div class="lang-toggle">
         <button class="lang-btn active" onclick="setLang('en')">EN</button>
         <button class="lang-btn" onclick="setLang('zh')">中文</button>
       </div>
-      <a class="nav-cta" href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" id="nl-cta">Get a Quote</a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <a class="nav-cta" href="mailto:info@bonixmfg.com" data-bonix-email-entry="header" id="nl-cta">Email for a Quote</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -564,21 +569,18 @@ body{overflow-x:hidden;}
   <video class="hero-video" autoplay muted loop playsinline poster="hero-fallback.jpeg" data-video-src="hero.mp4"></video>
   <div class="hero-mask"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow reveal" id="h-eye">GMPC · ISO 22716 · FDA-aligned Manufacturing</div>
+    <div class="hero-eyebrow reveal" id="h-eye">From Formulation to Finished Products</div>
     <h1 class="reveal reveal-d1" id="h-title">Professional Personal Care<br><span class="hero-hl">ODM &amp; OEM</span> Manufacturing</h1>
-    <p class="hero-sub reveal reveal-d2" id="h-sub">From first launch to full-scale production, we support personal care brands at every stage of growth.</p>
+    <p class="hero-sub reveal reveal-d2" id="h-sub">BONIX develops and manufactures skincare and personal care products for brands, importers and distributors, with a focus on face and body care.</p>
     <div class="hero-actions reveal reveal-d3">
-      <a class="btn btn-accent" href="#services" id="h-btn2">Our Services</a>
-      <a class="btn btn-wa" href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        <span id="h-btn1">WhatsApp Us</span>
-      </a>
-        <a class="btn btn-accent" href="#inquiry-form" data-en="Start a Conversation" data-zh="发起对话">Start a Conversation</a>
+      <a class="inquiry-action inquiry-action--primary" href="mailto:info@bonixmfg.com" data-bonix-email-entry="home_hero" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+      <a class="inquiry-action inquiry-action--secondary" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="hero_whatsapp" target="_blank" rel="noopener noreferrer" id="h-btn1">WhatsApp</a>
+      <a class="inquiry-action inquiry-action--form" href="#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
     </div>
     <div class="hero-badges reveal reveal-d3">
-      <span class="hbadge" id="hb1">✓ GMPC Certified</span>
-      <span class="hbadge" id="hb2">✓ ISO 22716:2007</span>
-      <span class="hbadge" id="hb3">✓ FDA-aligned</span>
+      <span class="hbadge" id="hb1">✓ Raw Material Checks</span>
+      <span class="hbadge" id="hb2">✓ In-Process Quality Control</span>
+      <span class="hbadge" id="hb3">✓ Finished Product Inspection</span>
       <span class="hbadge" id="hb4">✓ 16 Product Categories</span>
     </div>
   </div>
@@ -647,18 +649,16 @@ body{overflow-x:hidden;}
 
 <section class="sec sec-alt" id="certifications">
   <div class="sec-inner">
-    <div class="fac-layout fade-in" style="margin-bottom:2rem;grid-template-columns:1fr 1.4fr;gap:3.5rem;">
+    <div class="quality-layout fade-in">
       <div>
         <div class="sh">
           <div class="eyebrow reveal" id="cert-eye">Quality Assurance</div>
-          <h2 class="reveal reveal-d1" id="cert-h">Internationally Certified.<br>Independently Verified.</h2>
-          <p class="sec-sub reveal reveal-d2" id="cert-sub">Our manufacturing operates under internationally recognised quality and safety certifications — independently audited and renewed to support brands entering regulated markets worldwide.</p>
+          <h2 class="reveal reveal-d1" id="cert-h">Quality Checks at Every Stage of Production</h2>
+          <p class="sec-sub reveal reveal-d2" id="cert-sub">We check incoming raw materials, monitor quality during production and inspect finished products before shipment.</p>
         </div>
-        <a class="btn btn-accent reveal reveal-d3" href="certifications.html" id="cert-btn" style="margin-top:1.8rem;display:inline-flex;">Explore Our Certifications →</a>
+        <a class="btn btn-accent reveal reveal-d3" href="certifications.html" id="cert-btn">View Manufacturing Documents →</a>
       </div>
-      <div>
-        <img src="cert-badges.jpeg" alt="certifications" width="1200" height="372" loading="lazy" style="width:100%;height:auto;border-radius:16px;display:block;">
-      </div>
+      <img class="quality-photo" src="images/facility/production-line-overview.webp" alt="Quality control laboratory" width="1340" height="896" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -668,7 +668,7 @@ body{overflow-x:hidden;}
     <div class="sh fade-in">
       <div class="eyebrow reveal" id="prod-eye">Product Range</div>
       <h2 class="reveal reveal-d1" id="prod-h">Personal Care OEM/ODM Manufacturing Across 16 Product Lines</h2>
-      <p class="sec-sub reveal reveal-d2" id="prod-sub">BONIX focuses on facial and body care OEM/ODM manufacturing and also supports projects in hair care, colour cosmetics and other product categories.</p>
+      <p class="sec-sub reveal reveal-d2" id="prod-sub">Explore the personal care products we manufacture, including facial cleansers, serums, body lotions and shower gels. We also support projects in hair care, colour cosmetics and other product categories.</p>
     </div>
     <div class="prod-layout fade-in">
       <div class="prod-visual">
@@ -701,22 +701,22 @@ body{overflow-x:hidden;}
         <div class="svc-body">
           <div class="svc-num" aria-hidden="true">01</div>
           <div class="svc-title" id="svc1t">OEM — Contract Manufacturing</div>
-          <div class="svc-desc" id="svc1d">You provide the formula or a reference sample; we manufacture to your specification with full packaging service.</div>
+          <div class="svc-desc" id="svc1d">For skincare contract manufacturing, share your existing formula or clear product specifications. We manufacture to your requirements.</div>
           <span class="svc-link"><span id="svc1l">Learn more</span> <span aria-hidden="true">→</span></span>
         </div>
       </a>
       <a class="svc-card reveal" href="process.html#odm" aria-labelledby="svc2t svc2l">
         <div class="svc-body">
           <div class="svc-num" aria-hidden="true">02</div>
-          <div class="svc-title" id="svc2t">ODM — Design &amp; Development</div>
-          <div class="svc-desc" id="svc2d">Choose from our formula library or co-develop a new product, then launch it under your own brand.</div>
+          <div class="svc-title" id="svc2t">ODM — Custom Formulation &amp; Manufacturing</div>
+          <div class="svc-desc" id="svc2d">We can recommend a formula from our library or develop one from your brief or a reference product.</div>
           <span class="svc-link"><span id="svc2l">Learn more</span> <span aria-hidden="true">→</span></span>
         </div>
       </a>
       <a class="svc-card reveal" href="process.html#semi" aria-labelledby="svc3t svc3l">
         <div class="svc-body">
           <div class="svc-num" aria-hidden="true">03</div>
-          <div class="svc-title" id="svc3t">Semi-Finished Supply</div>
+          <div class="svc-title" id="svc3t">Bulk Formulation Supply</div>
           <div class="svc-desc" id="svc3d">We supply proven bulk formulations for you to fill or further process at your own facility.</div>
           <span class="svc-link"><span id="svc3l">Learn more</span> <span aria-hidden="true">→</span></span>
         </div>
@@ -753,10 +753,17 @@ body{overflow-x:hidden;}
         <h3 id="ct-h2">We're here to help</h3>
         <p id="ct-p">Whether you have a full brief or just an idea — reach out. We respond within 24 hours.</p>
         <div class="cmethods">
-          <a class="cmethod" href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer"><div class="cmicon icwa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div><div class="cmlabel" id="cm1l">WhatsApp</div><div class="cmval">+86 139 2035 1502</div></div><div class="cmarrow">&rarr;</div></a>
-          <div class="cmethod" style="cursor:default;animation:none;"><div class="cmicon icwc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h11a4 4 0 0 1 0 8H3l-2 3V8z"/></svg></div><div><div class="cmlabel" id="cm2l">WeChat</div><div class="cmval">+86 139 2035 1502</div></div></div>
-          <a class="cmethod" href="mailto:info@bonixmfg.com"><div class="cmicon icem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cmlabel" id="cm3l">Email</div><div class="cmval">info@bonixmfg.com</div></div><div class="cmarrow">&rarr;</div></a>
-          <a class="cmethod" href="tel:+8613920351502"><div class="cmicon icph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.42 2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="cmlabel" id="cm4l">Phone</div><div class="cmval">+86 139 2035 1502</div></div><div class="cmarrow">&rarr;</div></a>
+          <a class="cmethod" href="mailto:info@bonixmfg.com" data-bonix-email-entry="contact_info"><div class="cmicon icem" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cmlabel" id="cm3l">Email for a Quote</div><div class="cmval">info@bonixmfg.com</div></div><div class="cmarrow" aria-hidden="true">&rarr;</div></a>
+          <a class="cmethod" href="mailto:andre@bonixmfg.com" data-bonix-email-entry="andre_project_contact">
+            <span class="cmicon icem" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <div>
+              <div class="cmlabel" data-en="Andre · Project Contact" data-zh="Andre · 项目联系人">Andre · Project Contact</div>
+              <div class="cmval">andre@bonixmfg.com</div>
+            </div>
+            <span class="cmarrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="cmethod" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="contact_method" target="_blank" rel="noopener noreferrer"><div class="cmicon icwa" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><div><div class="cmlabel" id="cm1l">WhatsApp</div><div class="cmval">+86 139 2035 1502</div></div><div class="cmarrow" aria-hidden="true">&rarr;</div></a>
+          <a class="cmethod" href="#inquiry-form"><span class="cmicon icem" aria-hidden="true">↗</span><div><div class="cmlabel" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</div><div class="cmval" data-en="Submit your project brief" data-zh="在线提交项目需求">Submit your project brief</div></div><span class="cmarrow" aria-hidden="true">→</span></a>
         </div>
         <div class="offices reveal reveal-d2">
           <div class="offices-label" id="off-label">Our Offices</div>
@@ -778,13 +785,15 @@ body{overflow-x:hidden;}
         <div class="fg"><label id="fl-phone" for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" placeholder="+86 / International"><div class="ferr"></div></div>
         <div class="fg"><label id="fl4" for="f-service">Service Model</label>
           <select id="f-service" name="service">
-            <option id="fo1">OEM — Contract Manufacturing</option>
-            <option id="fo2">ODM — Design & Development</option>
-            <option id="fo3">Semi-Finished Supply</option>
+            <option id="fo1" value="OEM — Contract Manufacturing" data-zh-value="OEM — 来样加工">OEM — Contract Manufacturing</option>
+            <option id="fo2" value="ODM — Design &amp; Development" data-zh-value="ODM — 研发设计">ODM — Custom Formulation &amp; Manufacturing</option>
+            <option id="fo3" value="Semi-Finished Supply" data-zh-value="半成品加工">Bulk Formulation Supply</option>
             <option id="fo4">Not sure yet</option>
           </select>
         </div>
-        <div class="fg"><label id="fl5" for="f-brief">Your Brief<span class="req">*</span></label><textarea id="f-brief" name="brief" rows="4" placeholder="Product type, target market, quantity, timeline..." required></textarea><div class="ferr"></div></div>
+        <div class="fg"><label id="fl5" for="f-brief">Your Brief<span class="req">*</span></label>
+          <p class="form-brief-help" id="f-brief-help" data-en="Please include your product type, target market, estimated order quantity and preferred delivery date, if known." data-zh="请简单说明产品类型、目标市场、预计采购量及希望的交付时间，已确定的信息即可。">Please include your product type, target market, estimated order quantity and preferred delivery date, if known.</p>
+          <textarea id="f-brief" name="brief" rows="4" aria-describedby="f-brief-help" required></textarea><div class="ferr"></div></div>
         <div id="form-msg" role="status"></div>
         <button type="submit" class="fsub fsub-pulse" id="fsb">Send Inquiry &rarr;</button>
         </form>
@@ -797,12 +806,18 @@ body{overflow-x:hidden;}
 
 <footer>
   <div class="ftop">
-    <div class="fbrand"><a class="logo" href="#"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C16 3 6 11.5 6 19.5C6 25 10.5 29 16 29C21.5 29 26 25 26 19.5C26 11.5 16 3 16 3Z" fill="var(--accent)"/><path d="M16 9.5C16 9.5 11.5 14 11.5 18.8C11.5 22 13.5 24.2 16 24.2" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/></svg><span class="logo-txt">BO<b>NIX</b></span></a><p id="fp">Professional personal care ODM & OEM manufacturing in China. GMPC & ISO 22716 certified.</p></div>
-    <div class="fcol"><h4 id="fc1h">Services</h4><ul><li><a href="#services" id="fc1a">OEM Manufacturing</a></li><li><a href="#services" id="fc1b">ODM Development</a></li><li><a href="#services" id="fc1c">Semi-Finished Supply</a></li><li><a href="startup-program.html" id="fc1d">Just Getting Started?</a></li></ul></div>
+    <div class="fbrand"><a class="logo" href="#"><svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C16 3 6 11.5 6 19.5C6 25 10.5 29 16 29C21.5 29 26 25 26 19.5C26 11.5 16 3 16 3Z" fill="var(--accent)"/><path d="M16 9.5C16 9.5 11.5 14 11.5 18.8C11.5 22 13.5 24.2 16 24.2" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/></svg><span class="logo-txt">BO<b>NIX</b></span></a><p id="fp">Personal care OEM and ODM manufacturing in China, with quality checks from incoming materials to finished products.</p></div>
+    <div class="fcol"><h4 id="fc1h">Services</h4><ul><li><a href="#services" id="fc1a">OEM Manufacturing</a></li><li><a href="#services" id="fc1b">ODM Development</a></li><li><a href="process.html#semi" id="fc1c">Bulk Formulation Supply</a></li><li><a href="startup-program.html" id="fc1d">Just Getting Started?</a></li></ul></div>
     <div class="fcol"><h4 id="fc2h">Company</h4><ul><li><a href="facility.html" id="fc2e">Our Facility</a></li><li><a href="facility.html" id="fc2a">Manufacturing Standards</a></li><li><a href="certifications.html" id="fc2b">Certifications</a></li><li><a href="products.html" id="fc2d">Product Range</a></li><li><a href="process.html" id="fc2c">Our Process</a></li></ul></div>
-    <div class="fcol"><h4 id="fc3h">Contact</h4><ul><li><a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:info@bonixmfg.com">Email Us</a></li><li><a href="tel:+8613920351502">+86 139 2035 1502</a></li><li><span id="fc3l">Guangzhou &middot; Chengdu</span></li></ul></div>
+    <div class="fcol"><h4 id="fc3h">Contact</h4><ul><li><a href="mailto:info@bonixmfg.com" data-bonix-email-entry="footer">info@bonixmfg.com</a></li><li><a href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="footer" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a></li><li><span id="fc3l">Guangzhou &middot; Chengdu</span></li></ul></div>
   </div>
-  <div class="fbot"><p id="fcopy">&copy; 2026 BONIX. All rights reserved.</p><div style="display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;"><a href="privacy-policy.html" class="fpp">Privacy Policy</a><div class="fcs"><span class="fc">GMPC</span><span class="fc">ISO 22716</span><span class="fc">DEKRA</span></div></div></div>
+  <div class="fbot">
+    <p id="fcopy">&copy; 2026 BONIX. All rights reserved.</p>
+    <div class="footer-settings">
+      <a href="privacy-policy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+      <button type="button" data-bonix-cookie-settings aria-controls="cookie-banner" aria-expanded="false" data-en="Cookie Settings" data-zh="Cookie 设置">Cookie Settings</button>
+    </div>
+  </div>
 </footer>
 
 <div class="modal-overlay" id="mo" onclick="cmo(event)">
@@ -813,8 +828,9 @@ body{overflow-x:hidden;}
     <p class="mbody" id="mb"></p>
     <ul class="mpts" id="mp"></ul>
     <div class="macts">
-      <a class="btn btn-accent" href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" id="mc1">WhatsApp Us</a>
-      <button class="btn btn-navy" onclick="cm();document.getElementById('contact').scrollIntoView({behavior:'smooth'});" id="mc2">Send Inquiry</button>
+      <a class="inquiry-action inquiry-action--primary" href="mailto:info@bonixmfg.com" data-bonix-email-entry="service_dialog" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+      <a class="inquiry-action inquiry-action--secondary" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="mobile_cta" target="_blank" rel="noopener noreferrer" id="mc1">WhatsApp</a>
+      <a class="inquiry-action inquiry-action--form" href="#inquiry-form" onclick="cm()" id="mc2">Inquiry Form</a>
     </div>
   </div>
 </div>
@@ -891,8 +907,8 @@ private:{i:'💎',t:'私人定制',b:'满足个人或品牌的特殊要求——
 sample:{i:'🔬',t:'来样定制',b:'已有心仪的产品？只需提供样版给我们。我们的研发团队逆向研究产品和配方，交付您想要的品牌产品。',p:['提供目标产品的实物样版','实验室分析并开发匹配配方','根据需求调整质地、气味和效果','以低成本推出成熟概念产品','全套生产和包装服务','适合复刻或改良现有产品']}
 }};
 const TXT={
-en:{'fac-eye':'Scale & Capability','fac-h':'Manufacturing Capabilities','fac-btn':'Explore Our Manufacturing Capabilities →','fac-sub':'Our Guangzhou facility operates 20 automated production lines — 17 lotion & cream lines and 3 mask lines — within a Class 100K cleanroom environment. A team of 400+ specialists supports R&D, quality control and logistics as your brand scales.','fac-s1':'Employees','fac-s2':'Equipment Units','fac-s3':'Cleanroom','cap-s1':'Production Lines','cap-s5':'Daily Output*','fac3f1':'17 lotion & cream lines · 3 mask lines','fac3f2':'150,000 bottles/day · 500,000 mask sheets/day','equip-eye':'Precision Technology & Standards','equip-h':'Our Equipment & Quality','equip-sub':'Industry-leading machinery within a GMPC-standard environment — precision and consistency at every production stage.','eq1t':'Vacuum Emulsifying System','eq2t':'Automated Water Treatment','eq3t':'RO Pure Water System','eq4t':'High-Speed Filling Line','eq5t':'GMPC Production Workshop','eq6t':'Emulsifying Workshop','eq7t':'Filling Line','eq8t':'Packaging Workshop','equip-gmpc-desc':'All equipment operates within a GMPC-standard environment with in-process quality checks at every stage.','nl-fac':'Manufacturing Capabilities','nl-cert':'Certifications','nl-prod':'Products','nl-svc':'Services','nl-proc':'Process','nl-con':'Contact','nl-cta':'Get a Quote','h-eye':'GMPC · ISO 22716 · FDA-aligned Manufacturing','h-sub':'From first launch to full-scale production, we support personal care brands at every stage of growth.','h-btn1':'WhatsApp Us','h-btn2':'Our Services','hb1':'✓ GMPC Certified','hb2':'✓ ISO 22716:2007','hb3':'✓ FDA-aligned','hb4':'✓ 16 Product Categories','ts4':'Guangzhou · Chengdu','ts4b':'China Offices','ts5':'24h','ts5b':'Response Guarantee','nl-why':'Why Us','why-eye':'Our Departments','why-h':'A Full-Capability<br>Manufacturing Team','why-sub':'Six dedicated departments work together to take your product from concept to global delivery — under one roof.','d1t':'Business Dept','d1d':'Your dedicated overseas point of contact — managing communication, orders and the entire project timeline.','d2t':'R&D Dept','d2d':'Formula development, reverse engineering and sample iteration — backed by a stability-tested formula library.','d3t':'Production Dept','d3d':'GMPC-standard workshops with automated lines — capacity for mask, cream, emulsion, gel and liquid products.','d4t':'Regulatory Dept','d4d':'Ensuring ingredient, formula and label compliance — handling product filing so you clear every market\'s border.','d5t':'Marketing Dept','d5d':'Creative planning with an international perspective — concept, positioning, packaging design and product strategy.','d6t':'Quality Control Dept','d6d':'Inspection at every stage — raw materials, in-process and finished goods — so every batch meets specification.','svc-eye':'How We Work With You','svc-h':'Flexible Manufacturing Solutions','svc-sub':'OEM, ODM or semi-finished supply — we adapt to how you want to work, from your formula to a market-ready product.','svc1t':'OEM — Contract Manufacturing','svc1d':'You provide the formula or a reference sample; we manufacture to your specification with full packaging service.','svc1l':'Learn more','svc2t':'ODM — Design & Development','svc2d':'Choose from our formula library or co-develop a new product, then launch it under your own brand.','svc2l':'Learn more','svc3t':'Semi-Finished Supply','svc3d':'We supply proven bulk formulations for you to fill or further process at your own facility.','svc3l':'Learn more','prod-eye':'Product Range','prod-h':'Personal Care OEM/ODM Manufacturing Across 16 Product Lines','prod-sub':'BONIX focuses on facial and body care OEM/ODM manufacturing and also supports projects in hair care, colour cosmetics and other product categories.','prod-gallery-btn':'Browse Product Catalog →','pvcap':'Neutral samples shown — fully customisable to your brand','st2t':'Production','st2d':'Advanced emulsifying and automated production lines manufacture bulk product in a controlled, GMPC-standard environment with in-process quality checks.','cert-eye':'Quality Assurance','cdoc1':'GMPC — Good Manufacturing Practice of Cosmetics','cdoc2':'ISO 22716:2007 — Cosmetics GMP','cert-h':'Internationally Certified.<br>Independently Verified.','cert-sub':'Our manufacturing operates under internationally recognised quality and safety certifications — independently audited and renewed to support brands entering regulated markets worldwide.','cert-btn':'Explore Our Certifications →','c1body':'Good Manufacturing Practice of Cosmetics — aligned with U.S. FDA guidelines. Covers skincare, hair care, gel, cream and emulsion including eye care and baby products.','c1iss':'Issuer: ','c1val':'Valid until 16 December 2026','c2body':'International standard for cosmetics Good Manufacturing Practices — the global industry benchmark. Audited annually by DEKRA.','c2iss':'Issuer: ','c2val':'Valid until 16 December 2026','proc-eye':'Our Model','proc-h':'Comprehensive Manufacturing Solutions','pr1':'Discuss Intent','pr2':'Sign Contract','pr3':'Confirm Product','pr4':'Confirm Packaging','pr5':'Apply for Filing','pr6':'Purchase Materials','pr7':'Begin Production','pr8':'Complete Delivery','proc-desc':'From contract manufacturing to full product development — a structured path to production, built to support brands at scale.','proc-btn':'Start Your Project ↗','pr1s':'Share your needs & goals','pr2s':'Terms & agreement confirmed','pr3s':'Formula & sample approval — ideal for brands managing multi-SKU production pipelines','pr4s':'Design & materials selected','pr5s':'Regulatory registration','pr6s':'Sourcing & procurement','pr7s':'GMPC-standard manufacturing','pr8s':'Export & door delivery','off-label':'Our Offices','off-hq':'R&D Factory','nl-cl':'Clients','cl-eye':'Trusted Worldwide','cl-h':"Brands We've Helped Build",'cl-sub':'We work under strict confidentiality — client identities are protected. Below are representative partners by region and category.','ts1q':'"BONIX managed everything from formula to delivery. Communication was fast and clear — we launched our serum line three months ahead of schedule."','ts1n':'Skincare Brand Founder','ts1r':'United States','ts2q':'"I needed guidance on EU compliance. Their team handled CPNP registration and made the whole process painless."','ts2n':"Men's Grooming Brand",'ts2r':'Germany','ts3q':'"The quality matched premium Japanese standards at a fraction of our previous cost. On-site QC gave us total peace of mind."','ts3n':'Haircare Brand','ts3r':'Japan','ct-eye':'Get In Touch','ct-h':'Start Your Project Today','ct-h2':"We're here to help",'ct-p':'Whether you have a full brief or just an idea — reach out. We respond within 24 hours.','cm1l':'WhatsApp','cm2l':'WeChat','cm3l':'Email','cm4l':'Phone','ft':'Send an Inquiry','fs':"We'll reply within 24 hours.",'fl1':'Name<span class="req">*</span>','fl2':'Company','fl3':'Email<span class="req">*</span>','fl-phone':'Phone','fl4':'Service Model','fl5':'Your Brief<span class="req">*</span>','fo1':'OEM — Contract Manufacturing','fo2':'ODM — Design & Development','fo3':'Semi-Finished Supply','fo4':'Not sure yet','fsb':'Send Inquiry →','fc1h':'Services','fc1a':'OEM Manufacturing','fc1b':'ODM Development','fc1c':'Semi-Finished Supply','fc1d':'Just Getting Started?','fc2h':'Company','fc2e':'Our Facility','fc2a':'Manufacturing Standards','fc2b':'Certifications','fc2d':'Product Range','fc2c':'Our Process','fc3h':'Contact','fc3l':'Guangzhou · Chengdu','fp':'Professional personal care ODM & OEM manufacturing in China. GMPC & ISO 22716 certified.','fcopy':'© 2026 BONIX. All rights reserved.','mc1':'WhatsApp Us','mc2':'Send Inquiry'},
-zh:{'fac-eye':'规模与实力','fac-h':'制造能力','fac-btn':'探索我们的制造能力 →','fac-sub':'我们的广州工厂拥有20条自动化产线——17条水乳膏霜线及3条面膜线——配备Class 100K净化车间。400+专业团队驻场，与品牌同步成长。','fac-s1':'在职员工','fac-s2':'一流设备','fac-s3':'净化车间','cap-s1':'智能化产线','cap-s5':'日产能*','fac3f1':'17条水乳膏霜线 · 3条面膜线','fac3f2':'日产15万瓶 · 日产50万片面膜','equip-eye':'精密技术与标准','equip-h':'顶尖设备与生产标准','equip-sub':'行业领先的设备运行在GMPC标准环境中——每个生产环节都保持精度与一致性。','eq1t':'真空乳化制造系统','eq2t':'全自动智能型水处理','eq3t':'RO反渗透纯水系统','eq4t':'全自动高速灌包生产线','eq5t':'GMPC标准生产车间','eq6t':'乳化车间','eq7t':'灌装线','eq8t':'包装车间','equip-gmpc-desc':'所有设备均在GMPC标准环境中运行，每个环节均进行过程质量检测。','nl-fac':'制造能力','nl-cert':'资质认证','nl-prod':'产品品类','nl-svc':'服务模式','nl-proc':'合作流程','nl-con':'联系我们','nl-cta':'立即询价','h-eye':'GMPC · ISO 22716 · 符合FDA标准的制造','h-sub':'从首次创业到规模化生产，我们在品牌成长的每个阶段提供支持。','h-btn1':'WhatsApp联系','h-btn2':'我们的服务','hb1':'✓ GMPC认证','hb2':'✓ ISO 22716:2007','hb3':'✓ 符合FDA标准','hb4':'✓ 16大产品品类','ts4':'广州 · 成都','ts4b':'国内办公室','ts5':'24小时','ts5b':'回复保证','nl-why':'选择我们','why-eye':'我们的部门','why-h':'全能力的<br>制造团队','why-sub':'六大专职部门协同合作,在同一屋檐下,将您的产品从概念带到全球交付。','d1t':'业务部','d1d':'您专属的海外对接窗口——管理沟通、订单和整个项目进度。','d2t':'研发部','d2d':'配方开发、来样仿制和样品迭代——背靠经稳定性测试的配方库。','d3t':'生产部','d3d':'GMPC标准车间配备自动化产线——可生产面膜、膏霜、乳液、啫喱及水剂产品。','d4t':'产品法规部','d4d':'确保原料、配方和标签合规——处理产品备案,助您通关每个市场。','d5t':'市场策划部','d5d':'国际化视野的创意策划——概念、定位、包装设计与产品策略。','d6t':'品质控制部','d6d':'每个环节都检验——原料、过程和成品——确保每一批都符合规格。','svc-eye':'我们如何与您合作','svc-h':'灵活的制造合作方式','svc-sub':'OEM代工、ODM研发、半成品供应——按您期望的合作方式,从配方到可上市的成品。','svc1t':'OEM — 来样加工','svc1d':'您提供配方或参考样品,我们按您的规格生产,提供全套包装服务。','svc1l':'了解更多','svc2t':'ODM — 研发设计制造','svc2d':'从我们的配方库选择,或共同开发新产品,贴您自己的品牌上市。','svc2l':'了解更多','svc3t':'半成品加工 — 料体供应','svc3d':'我们供应成熟的大货料体,供您在自己的工厂灌装或后续加工。','svc3l':'了解更多','prod-eye':'产品范围','prod-h':'个护 OEM/ODM 制造 · 16 大系列','prod-sub':'BONIX 重点提供面部护理与身体护理 OEM/ODM 服务，同时承接护发、彩妆等品类的项目。','prod-gallery-btn':'浏览产品目录 →','pvcap':'图为中性样品 — 可完全按您的品牌定制','st2t':'生产','st2d':'先进的乳化和自动化生产线在受控的GMPC标准环境中生产大货，并进行过程质量检测。','cert-eye':'质量保证','cdoc1':'GMPC — 化妆品良好生产规范','cdoc2':'ISO 22716:2007 — 化妆品GMP标准','cert-h':'国际认证。<br>权威机构认可。','cert-sub':'我们的制造业务通过国际认可的质量与安全认证——经独立审计与更新，支持品牌进入全球受监管市场。','cert-btn':'探索我们的资质认证 →','c1body':'化妆品良好生产规范（GMPC），完全符合美国FDA指南。认证范围涵盖护肤、护发、啫喱、膏霜乳液，含眼部护肤及婴幼儿护肤品生产条件。','c1iss':'认证机构：','c1val':'有效期至 2026年12月16日','c2body':'化妆品良好生产规范国际标准——全球行业品质基准，由DEKRA每年独立审核。','c2iss':'认证机构：','c2val':'有效期至 2026年12月16日','proc-eye':'我们的模式','proc-h':'全面制造解决方案','pr1':'沟通意向','pr2':'签订合同','pr3':'确定产品','pr4':'确定包装','pr5':'申请备案','pr6':'购买材料','pr7':'开始加工','pr8':'完成交付','proc-desc':'从合同加工到全产品开发——一条结构化的生产路径，专为规模化品牌量身打造。','proc-btn':'发起您的项目 ↗','pr1s':'沟通您的需求与目标','pr2s':'确认条款与协议','pr3s':'配方与样品确认——尤其适合管理多SKU产品线的品牌','pr4s':'设计与包材选定','pr5s':'法规备案注册','pr6s':'原料采购','pr7s':'GMPC标准生产','pr8s':'出口与送货上门','off-label':'我们的办事处','off-hq':'研发工厂','nl-cl':'客户','cl-eye':'全球信赖','cl-h':'我们助力打造的品牌','cl-sub':'我们严格保密——客户身份受到保护。以下是按地区和品类划分的代表性合作伙伴。','ts1q':'"BONIX 从配方到交付全程把控。沟通快速清晰——我们的精华系列比计划提前三个月上市。"','ts1n':'护肤品牌创始人','ts1r':'美国','ts2q':'"我需要欧盟合规方面的指导。他们的团队处理了CPNP注册，让整个流程毫无压力。"','ts2n':'男士护理品牌','ts2r':'德国','ts3q':'"品质达到日本高端标准，成本却远低于以往。现场质检让我们完全放心。"','ts3n':'护发品牌','ts3r':'日本','ct-eye':'联系我们','ct-h':'立即发起您的项目','ct-h2':'我们随时为您服务','ct-p':'无论有完整方案还是初步想法——联系我们，24小时内回复。','cm1l':'WhatsApp','cm2l':'微信','cm3l':'邮箱','cm4l':'电话','ft':'发送询盘','fs':'我们将在24小时内回复。','fl1':'姓名<span class="req">*</span>','fl2':'公司名称','fl3':'邮箱<span class="req">*</span>','fl-phone':'电话','fl4':'服务模式','fl5':'需求描述<span class="req">*</span>','fo1':'OEM — 来样加工','fo2':'ODM — 研发设计','fo3':'半成品加工','fo4':'尚未确定','fsb':'发送询盘 →','fc1h':'服务','fc1a':'OEM代工','fc1b':'ODM研发','fc1c':'半成品供应','fc1d':'刚起步？','fc2h':'公司','fc2e':'工厂实力','fc2a':'生产标准','fc2b':'资质认证','fc2d':'产品范围','fc2c':'合作流程','fc3h':'联系方式','fc3l':'广州 · 成都','fp':'专业个护ODM & OEM代加工制造,GMPC及ISO 22716认证。','fcopy':'© 2026 BONIX. 保留所有权利.','mc1':'WhatsApp联系','mc2':'发送询盘'}
+en:{'fac-eye':'Scale & Capability','fac-h':'Manufacturing Capabilities','fac-btn':'Explore Our Manufacturing Capabilities →','fac-sub':'Our Guangzhou facility operates 20 automated production lines — 17 lotion & cream lines and 3 mask lines — within a Class 100K cleanroom environment. A team of 400+ specialists supports R&D, quality control and logistics as your brand scales.','fac-s1':'Employees','fac-s2':'Equipment Units','fac-s3':'Cleanroom','cap-s1':'Production Lines','cap-s5':'Daily Output*','fac3f1':'17 lotion & cream lines · 3 mask lines','fac3f2':'150,000 bottles/day · 500,000 mask sheets/day','equip-eye':'Precision Technology & Standards','equip-h':'Our Equipment & Quality','equip-sub':'Industry-leading machinery within a GMPC-standard environment — precision and consistency at every production stage.','eq1t':'Vacuum Emulsifying System','eq2t':'Automated Water Treatment','eq3t':'RO Pure Water System','eq4t':'High-Speed Filling Line','eq5t':'GMPC Production Workshop','eq6t':'Emulsifying Workshop','eq7t':'Filling Line','eq8t':'Packaging Workshop','equip-gmpc-desc':'All equipment operates within a GMPC-standard environment with in-process quality checks at every stage.','nl-fac':'Manufacturing Capabilities','nl-cert':'Certifications','nl-prod':'Products','nl-svc':'Services','nl-proc':'Process','nl-con':'Contact','nl-cta':'Email for a Quote','h-eye':'From Formulation to Finished Products','h-sub':'BONIX develops and manufactures skincare and personal care products for brands, importers and distributors, with a focus on face and body care.','h-btn1':'WhatsApp','hb1':'✓ Raw Material Checks','hb2':'✓ In-Process Quality Control','hb3':'✓ Finished Product Inspection','hb4':'✓ 16 Product Categories','ts4':'Guangzhou · Chengdu','ts4b':'China Offices','ts5':'24h','ts5b':'Response Guarantee','nl-why':'Why Us','why-eye':'Our Departments','why-h':'A Full-Capability<br>Manufacturing Team','why-sub':'Six dedicated departments work together to take your product from concept to global delivery — under one roof.','d1t':'Business Dept','d1d':'Your dedicated overseas point of contact — managing communication, orders and the entire project timeline.','d2t':'R&D Dept','d2d':'Formula development, reverse engineering and sample iteration — backed by a stability-tested formula library.','d3t':'Production Dept','d3d':'Automated production lines support sheet masks, creams, emulsions, gels and liquid products.','d4t':'Regulatory Dept','d4d':'Ensuring ingredient, formula and label compliance — handling product filing so you clear every market\'s border.','d5t':'Marketing Dept','d5d':'Creative planning with an international perspective — concept, positioning, packaging design and product strategy.','d6t':'Quality Control Dept','d6d':'Inspection at every stage — raw materials, in-process and finished goods — so every batch meets specification.','svc-eye':'How We Work With You','svc-h':'Flexible Manufacturing Solutions','svc-sub':'OEM, ODM or semi-finished supply — we adapt to how you want to work, from your formula to a market-ready product.','svc1t':'OEM — Contract Manufacturing','svc1d':'For skincare contract manufacturing, share your existing formula or clear product specifications. We manufacture to your requirements.','svc1l':'Learn more','svc2t':'ODM — Custom Formulation & Manufacturing','svc2d':'We can recommend a formula from our library or develop one from your brief or a reference product.','svc2l':'Learn more','svc3t':'Bulk Formulation Supply','svc3d':'We supply proven bulk formulations for you to fill or further process at your own facility.','svc3l':'Learn more','prod-eye':'Product Range','prod-h':'Personal Care OEM/ODM Manufacturing Across 16 Product Lines','prod-sub':'Explore the personal care products we manufacture, including facial cleansers, serums, body lotions and shower gels. We also support projects in hair care, colour cosmetics and other product categories.','prod-gallery-btn':'Browse Product Catalog →','pvcap':'Neutral samples shown — fully customisable to your brand','st2t':'Production','st2d':'Emulsifying and automated production lines manufacture bulk product with in-process quality checks.','cert-eye':'Quality Assurance','cert-h':'Quality Checks at Every Stage of Production','cert-sub':'We check incoming raw materials, monitor quality during production and inspect finished products before shipment.','cert-btn':'View Manufacturing Documents →','proc-eye':'Our Model','proc-h':'Comprehensive Manufacturing Solutions','pr1':'Discuss Intent','pr2':'Sign Contract','pr3':'Confirm Product','pr4':'Confirm Packaging','pr5':'Apply for Filing','pr6':'Purchase Materials','pr7':'Begin Production','pr8':'Complete Delivery','proc-desc':'From contract manufacturing to full product development — a structured path to production, built to support brands at scale.','proc-btn':'Start Your Project ↗','pr1s':'Share your needs & goals','pr2s':'Terms & agreement confirmed','pr3s':'Formula & sample approval — ideal for brands managing multi-SKU production pipelines','pr4s':'Design & materials selected','pr5s':'Regulatory registration','pr6s':'Sourcing & procurement','pr7s':'Production with in-process quality checks','pr8s':'Export & door delivery','off-label':'Our Offices','off-hq':'R&D Factory','nl-cl':'Clients','cl-eye':'Trusted Worldwide','cl-h':"Brands We've Helped Build",'cl-sub':'We work under strict confidentiality — client identities are protected. Below are representative partners by region and category.','ts1q':'"BONIX managed everything from formula to delivery. Communication was fast and clear — we launched our serum line three months ahead of schedule."','ts1n':'Skincare Brand Founder','ts1r':'United States','ts2q':'"I needed guidance on EU compliance. Their team handled CPNP registration and made the whole process painless."','ts2n':"Men's Grooming Brand",'ts2r':'Germany','ts3q':'"The quality matched premium Japanese standards at a fraction of our previous cost. On-site QC gave us total peace of mind."','ts3n':'Haircare Brand','ts3r':'Japan','ct-eye':'Get In Touch','ct-h':'Start Your Project Today','ct-h2':"We're here to help",'ct-p':'Whether you have a full brief or just an idea — reach out. We respond within 24 hours.','cm1l':'WhatsApp','cm3l':'Email for a Quote','ft':'Send an Inquiry','fs':"We'll reply within 24 hours.",'fl1':'Name<span class="req">*</span>','fl2':'Company','fl3':'Email<span class="req">*</span>','fl-phone':'Phone','fl4':'Service Model','fl5':'Your Brief<span class="req">*</span>','fo1':'OEM — Contract Manufacturing','fo2':'ODM — Custom Formulation & Manufacturing','fo3':'Bulk Formulation Supply','fo4':'Not sure yet','fsb':'Send Inquiry →','fc1h':'Services','fc1a':'OEM Manufacturing','fc1b':'ODM Development','fc1c':'Bulk Formulation Supply','fc1d':'Just Getting Started?','fc2h':'Company','fc2e':'Our Facility','fc2a':'Manufacturing Standards','fc2b':'Certifications','fc2d':'Product Range','fc2c':'Our Process','fc3h':'Contact','fc3l':'Guangzhou · Chengdu','fp':'Personal care OEM and ODM manufacturing in China, with quality checks from incoming materials to finished products.','fcopy':'© 2026 BONIX. All rights reserved.','mc1':'WhatsApp','mc2':'Inquiry Form'},
+zh:{'fac-eye':'规模与实力','fac-h':'制造能力','fac-btn':'探索我们的制造能力 →','fac-sub':'我们的广州工厂拥有20条自动化产线——17条水乳膏霜线及3条面膜线——配备Class 100K净化车间。400+专业团队驻场，与品牌同步成长。','fac-s1':'在职员工','fac-s2':'一流设备','fac-s3':'净化车间','cap-s1':'智能化产线','cap-s5':'日产能*','fac3f1':'17条水乳膏霜线 · 3条面膜线','fac3f2':'日产15万瓶 · 日产50万片面膜','equip-eye':'精密技术与标准','equip-h':'顶尖设备与生产标准','equip-sub':'行业领先的设备运行在GMPC标准环境中——每个生产环节都保持精度与一致性。','eq1t':'真空乳化制造系统','eq2t':'全自动智能型水处理','eq3t':'RO反渗透纯水系统','eq4t':'全自动高速灌包生产线','eq5t':'GMPC标准生产车间','eq6t':'乳化车间','eq7t':'灌装线','eq8t':'包装车间','equip-gmpc-desc':'所有设备均在GMPC标准环境中运行，每个环节均进行过程质量检测。','nl-fac':'制造能力','nl-cert':'资质认证','nl-prod':'产品品类','nl-svc':'服务模式','nl-proc':'合作流程','nl-con':'联系我们','nl-cta':'邮件询价','h-eye':'从配方到成品','h-sub':'BONIX 为品牌方、进口商和经销商研发并生产护肤及个人护理产品，重点覆盖面部护理与身体护理。','h-btn1':'WhatsApp','hb1':'✓ 原料验收','hb2':'✓ 过程质检','hb3':'✓ 成品检验','hb4':'✓ 16大产品品类','ts4':'广州 · 成都','ts4b':'国内办公室','ts5':'24小时','ts5b':'回复保证','nl-why':'选择我们','why-eye':'我们的部门','why-h':'全能力的<br>制造团队','why-sub':'六大专职部门协同合作,在同一屋檐下,将您的产品从概念带到全球交付。','d1t':'业务部','d1d':'您专属的海外对接窗口——管理沟通、订单和整个项目进度。','d2t':'研发部','d2d':'配方开发、来样仿制和样品迭代——背靠经稳定性测试的配方库。','d3t':'生产部','d3d':'自动化产线支持面膜、膏霜、乳液、啫喱及水剂产品。','d4t':'产品法规部','d4d':'确保原料、配方和标签合规——处理产品备案,助您通关每个市场。','d5t':'市场策划部','d5d':'国际化视野的创意策划——概念、定位、包装设计与产品策略。','d6t':'品质控制部','d6d':'每个环节都检验——原料、过程和成品——确保每一批都符合规格。','svc-eye':'我们如何与您合作','svc-h':'灵活的制造合作方式','svc-sub':'OEM代工、ODM研发、半成品供应——按您期望的合作方式,从配方到可上市的成品。','svc1t':'OEM — 来样加工','svc1d':'如需护肤品 OEM 代工，可提供现有配方或明确的产品规格，我们按您的要求生产。','svc1l':'了解更多','svc2t':'ODM — 配方研发与制造','svc2d':'我们可推荐现有配方，也可根据您的需求或参考产品开发配方。','svc2l':'了解更多','svc3t':'半成品料体供应','svc3d':'我们供应成熟的大货料体,供您在自己的工厂灌装或后续加工。','svc3l':'了解更多','prod-eye':'产品范围','prod-h':'个护 OEM/ODM 制造 · 16 大系列','prod-sub':'查看我们制造的个护产品，包括洁面、精华、身体乳和沐浴露。我们也承接护发、彩妆等其他品类项目。','prod-gallery-btn':'浏览产品目录 →','pvcap':'图为中性样品 — 可完全按您的品牌定制','st2t':'生产','st2d':'乳化设备和自动化生产线用于大货生产，并进行过程质检。','cert-eye':'质量保证','cert-h':'从原料到出货，每个生产环节都有质量检查','cert-sub':'原料进厂时验收，生产过程中检查，成品出货前检验。','cert-btn':'查看制造资质文件 →','proc-eye':'我们的模式','proc-h':'全面制造解决方案','pr1':'沟通意向','pr2':'签订合同','pr3':'确定产品','pr4':'确定包装','pr5':'申请备案','pr6':'购买材料','pr7':'开始加工','pr8':'完成交付','proc-desc':'从合同加工到全产品开发——一条结构化的生产路径，专为规模化品牌量身打造。','proc-btn':'发起您的项目 ↗','pr1s':'沟通您的需求与目标','pr2s':'确认条款与协议','pr3s':'配方与样品确认——尤其适合管理多SKU产品线的品牌','pr4s':'设计与包材选定','pr5s':'法规备案注册','pr6s':'原料采购','pr7s':'生产与过程质检','pr8s':'出口与送货上门','off-label':'我们的办事处','off-hq':'研发工厂','nl-cl':'客户','cl-eye':'全球信赖','cl-h':'我们助力打造的品牌','cl-sub':'我们严格保密——客户身份受到保护。以下是按地区和品类划分的代表性合作伙伴。','ts1q':'"BONIX 从配方到交付全程把控。沟通快速清晰——我们的精华系列比计划提前三个月上市。"','ts1n':'护肤品牌创始人','ts1r':'美国','ts2q':'"我需要欧盟合规方面的指导。他们的团队处理了CPNP注册，让整个流程毫无压力。"','ts2n':'男士护理品牌','ts2r':'德国','ts3q':'"品质达到日本高端标准，成本却远低于以往。现场质检让我们完全放心。"','ts3n':'护发品牌','ts3r':'日本','ct-eye':'联系我们','ct-h':'立即发起您的项目','ct-h2':'我们随时为您服务','ct-p':'无论有完整方案还是初步想法——联系我们，24小时内回复。','cm1l':'WhatsApp','cm3l':'邮件询价','ft':'发送询盘','fs':'我们将在24小时内回复。','fl1':'姓名<span class="req">*</span>','fl2':'公司名称','fl3':'邮箱<span class="req">*</span>','fl-phone':'电话','fl4':'服务模式','fl5':'需求描述<span class="req">*</span>','fo1':'OEM 代工','fo2':'ODM 配方研发与制造','fo3':'半成品料体供应','fo4':'尚未确定','fsb':'发送询盘 →','fc1h':'服务','fc1a':'OEM代工','fc1b':'ODM研发','fc1c':'半成品料体供应','fc1d':'刚起步？','fc2h':'公司','fc2e':'工厂实力','fc2a':'生产标准','fc2b':'资质认证','fc2d':'产品范围','fc2c':'合作流程','fc3h':'联系方式','fc3l':'广州 · 成都','fp':'中国个护 OEM 与 ODM 制造，从原料验收到成品出货设有质量检查环节。','fcopy':'© 2026 BONIX. 保留所有权利.','mc1':'WhatsApp','mc2':'在线表单'}
 };
 let cl='en';
 let prodTipEl=null;
@@ -945,7 +961,11 @@ function renderLanguage(l){
   document.querySelectorAll('[data-en]').forEach(el=>{
     el.innerHTML=l==='zh'?el.dataset.zh:el.dataset.en;
   });
-  const plh={'f-name':{en:'Your name',zh:'您的姓名'},'f-company':{en:'Brand / Company',zh:'品牌 / 公司名称'},'f-email':{en:'you@brand.com',zh:'you@brand.com'},'f-phone':{en:'+86 / International',zh:'+86 / 国际号码'},'f-brief':{en:'Product type, target market, quantity, timeline...',zh:'产品类型、目标市场、数量、时间线…'}};
+  document.querySelectorAll('#f-service option[data-zh-value]').forEach(option => {
+    if (!option.dataset.enValue) option.dataset.enValue = option.value;
+    option.value = l === 'zh' ? option.dataset.zhValue : option.dataset.enValue;
+  });
+  const plh={'f-name':{en:'Your name',zh:'您的姓名'},'f-company':{en:'Brand / Company',zh:'品牌 / 公司名称'},'f-email':{en:'you@brand.com',zh:'you@brand.com'},'f-phone':{en:'+86 / International',zh:'+86 / 国际号码'}};
   Object.entries(plh).forEach(([id,t])=>{const el=document.getElementById(id);if(el)el.placeholder=l==='zh'?t.zh:t.en;});
   renderProducts();
 }
@@ -971,8 +991,6 @@ function openModal(key){
   document.getElementById('mb').textContent=m.b;
   const ul=document.getElementById('mp');ul.innerHTML='';ul.className='mpts';
   m.p.forEach(p=>{const li=document.createElement('li');li.textContent=p;ul.appendChild(li);});
-  document.getElementById('mc1').textContent=cl==='zh'?'WhatsApp联系':'WhatsApp Us';
-  document.getElementById('mc2').textContent=cl==='zh'?'发送询盘':'Send Inquiry';
   document.getElementById('mo').classList.add('open');
   document.body.style.overflow='hidden';
 }
@@ -995,8 +1013,6 @@ function renderFlowModal(f){
       ul.appendChild(arr);
     }
   });
-  document.getElementById('mc1').textContent=cl==='zh'?'WhatsApp联系':'WhatsApp Us';
-  document.getElementById('mc2').textContent=cl==='zh'?'发送询盘':'Send Inquiry';
   document.getElementById('mo').classList.add('open');
   document.body.style.overflow='hidden';
 }
@@ -1149,30 +1165,59 @@ document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 
 // ── Mobile nav toggle ─────────────────────────────────
 (function(){
-  const toggle=document.getElementById('nav-toggle');
-  const links=document.getElementById('nav-links');
-  if(!toggle||!links)return;
-  function closeMenu(){
-    links.classList.remove('open');
-    toggle.classList.remove('open');
-    toggle.setAttribute('aria-expanded','false');
-    document.body.style.overflow='';
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  if (!toggle || !links) return;
+  const nav = toggle.closest('nav');
+  const viewport = window.matchMedia('(max-width: 900px)');
+
+  function isOpen() {
+    return toggle.getAttribute('aria-expanded') === 'true';
   }
-  toggle.addEventListener('click',()=>{
-    const open=!links.classList.contains('open');
-    links.classList.toggle('open',open);
-    toggle.classList.toggle('open',open);
-    toggle.setAttribute('aria-expanded',open?'true':'false');
-    document.body.style.overflow=open?'hidden':'';
+
+  function updateLabel() {
+    const labels = document.documentElement.lang === 'zh'
+      ? ['展开菜单', '收起菜单']
+      : ['Open menu', 'Close menu'];
+    toggle.setAttribute('aria-label', isOpen() ? labels[1] : labels[0]);
+  }
+
+  function setOpen(open) {
+    links.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    updateLabel();
+  }
+
+  toggle.addEventListener('click', () => {
+    const open = !isOpen();
+    setOpen(open);
+    if (open) links.querySelector('a').focus();
   });
-  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-  window.addEventListener('resize',()=>{ if(window.innerWidth>768)closeMenu(); });
+  document.addEventListener('click', event => {
+    if (isOpen() && (!nav.contains(event.target) || links.contains(event.target.closest('a')))) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  viewport.addEventListener('change', () => setOpen(false));
+  new MutationObserver(updateLabel).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
+  });
+  updateLabel();
 })();
 </script>
 <button id="back-top" aria-label="Back to top" title="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
-<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+<div id="cookie-banner" role="dialog" aria-label="Cookie settings" hidden>
   <p data-en='We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a>' data-zh='我们使用 Cookie 提升浏览体验并分析网站流量。点击"接受"即表示您同意我们使用 Cookie。<a href="privacy-policy.html">隐私政策</a>'>We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a></p>
   <div class="cookie-btns">
     <button id="cookie-decline" data-en="Decline" data-zh="拒绝">Decline</button>

@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Facial &amp; Body Care OEM/ODM Manufacturer | BONIX</title>
-<meta name="description" content="Explore BONIX facial and body care OEM/ODM, including serums, toners, moisturizing lotions and body lotions. Bring your formula, request custom development, or share a reference product.">
+<meta name="description" content="Explore facial cleansers, serums, body lotions and shower gels from BONIX. We offer OEM manufacturing and custom formulation for face and body care.">
+<link rel="canonical" href="https://bonixmfg.com/products.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
@@ -66,7 +67,7 @@
   .prod-img--extend-scene::after {
     content: '';
     position: absolute; inset: 0 0 auto; height: 20%;
-    background: url(images/hydrating.jpg) center top / var(--photo-width) 1600% no-repeat;
+    background: url(images/optimized/hydrating.webp) center top / var(--photo-width) 1600% no-repeat;
     transform: scaleY(-1);
   }
   .prod-img--extend-scene::after { inset: auto 0 0; background-position: center bottom; }
@@ -148,6 +149,7 @@
   .footer-bottom { max-width: 1360px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: rgba(255,255,255,0.4); }
   @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 </style>
+<link rel="stylesheet" href="inquiry-actions.css">
 </head>
 <body>
 
@@ -167,6 +169,7 @@
   .lang-toggle button.on { background: #1c2b25; color: #fff; }
   .products-menu-toggle,
   .products-mobile-actions { display: none; }
+  .catalog-section-intro { max-width: 72ch; margin: 0 0 18px; color: #4a5550; font-size: 15px; line-height: 1.7; }
 
   @media (max-width: 900px) {
     body { padding-top: 0; }
@@ -203,12 +206,6 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px; max-width: 390px; margin: 16px auto 0;
     }
-    .products-mobile-action {
-      display: flex; align-items: center; justify-content: center; min-height: 44px;
-      padding: 8px 6px; border: 1px solid var(--brand-green); border-radius: 4px;
-      color: var(--brand-green); font-size: 14px; font-weight: 600; text-decoration: none;
-    }
-    .products-mobile-action-primary { background: var(--brand-green); color: #fff; }
   }
 </style>
 <nav class="site-nav">
@@ -219,13 +216,16 @@
     <a href="products.html" class="active" aria-current="page" data-en="Products" data-zh="产品品类">Products</a>
     <a href="process.html" data-en="Process" data-zh="合作流程">Process</a>
     <a href="/#contact" data-en="Contact" data-zh="联系我们">Contact</a>
+    <a class="mobile-menu-action mobile-menu-email" href="mailto:info@bonixmfg.com" data-bonix-email-entry="mobile_menu" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="mobile-menu-action" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="mobile_menu" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="mobile-menu-action" href="/#inquiry-form" data-bonix-entry-point="products_mobile_menu_form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
   </div>
   <div class="nav-right">
     <div class="lang-toggle">
       <button onclick="setLang('en')">EN</button>
       <button onclick="setLang('zh')">中文</button>
     </div>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn" data-en="Get a Quote" data-zh="立即询价">Get a Quote</a>
+    <a class="quote-btn" href="mailto:info@bonixmfg.com" data-bonix-email-entry="header" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
     <button id="products-menu-toggle" class="products-menu-toggle" type="button" aria-controls="products-nav-links" aria-expanded="false" aria-label="Open menu">
       <span class="menu-open-icon" aria-hidden="true">☰</span>
       <span class="menu-close-icon" aria-hidden="true">×</span>
@@ -236,11 +236,12 @@
 <main>
 <div class="page-header">
   <div class="eyebrow" data-en="Product Range" data-zh="产品品类">Product Range</div>
-  <h1 class="page-title" data-en="Formulations We've Brought to Life" data-zh="我们已实现量产的配方品类">Formulations We've Brought to Life</h1>
-  <p class="page-desc" data-en="A selection of product lines developed and manufactured across our core categories — from concept formulation to finished packaging." data-zh="以下为我们在核心品类中研发并量产的部分产品线——从配方立项到成品出厂。">A selection of product lines developed and manufactured across our core categories — from concept formulation to finished packaging.</p>
-  <div class="products-mobile-actions">
-    <a href="/#inquiry-form" class="products-mobile-action products-mobile-action-primary" data-bonix-entry-point="products_mobile_quote" data-en="Request a Quote" data-zh="填写询价表单">Request a Quote</a>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="products-mobile-action" data-en="WhatsApp Us" data-zh="WhatsApp 联系">WhatsApp Us</a>
+  <h1 class="page-title" data-en="Face &amp; Body Care Manufacturing Examples" data-zh="面部与身体护理代工案例">Face &amp; Body Care Manufacturing Examples</h1>
+  <p class="page-desc" data-en="Explore examples from our face and body care projects and other product lines. We can manufacture using your existing formula or develop a custom formula from your brief or a reference product." data-zh="查看面部护理、身体护理及其他产品线的案例。我们可以按您的现有配方生产，也可以根据您的项目需求或参考产品开发配方。">Explore examples from our face and body care projects and other product lines. We can manufacture using your existing formula or develop a custom formula from your brief or a reference product.</p>
+  <div class="products-mobile-actions inquiry-actions">
+    <a class="inquiry-action inquiry-action--primary" href="mailto:info@bonixmfg.com" data-bonix-email-entry="products_mobile_actions" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="inquiry-action inquiry-action--secondary" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="products_mobile_actions" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="inquiry-action inquiry-action--form" href="/#inquiry-form" data-bonix-entry-point="products_mobile_quote" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
   </div>
 </div>
 
@@ -255,6 +256,8 @@
 
   <section class="catalog-section" id="face-care" aria-labelledby="face-care-title">
     <h2 id="face-care-title" data-en="Face Care" data-zh="面部护理">Face Care</h2>
+    <p class="catalog-section-intro" data-en="We develop and manufacture facial cleansers, toners, serums, face creams and clay masks. Browse examples of individual products and skincare sets." data-zh="我们研发和生产洁面产品、爽肤水、精华、面霜和清洁泥膜。下方展示单品及护肤套组案例。">We develop and manufacture facial cleansers, toners, serums, face creams and clay masks. Browse examples of individual products and skincare sets.</p>
+    <p class="catalog-section-intro" data-en="If you’re planning a facial cleanser, serum or cream, we’d be happy to hear what you have in mind. If you already have a formula or reference sample, feel free to share it." data-zh="如果您计划开发洁面、精华或面霜，欢迎和我们聊聊您的产品想法。已有配方或参考样品的话，也可以分享给我们。">If you’re planning a facial cleanser, serum or cream, we’d be happy to hear what you have in mind. If you already have a formula or reference sample, feel free to share it.</p>
     <div class="prod-grid">
       <article class="prod-card">
         <div class="prod-img">
@@ -316,56 +319,56 @@
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/soothing-repair-2.jpg" alt="Clarifying"></div>
+          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/optimized/soothing-repair-2.webp" width="1262" height="818" alt="Oil-Control Skincare Set" data-alt-en="Oil-Control Skincare Set" data-alt-zh="控油护肤套组"></div>
           <div class="prod-caption">
-            <h3 data-en="Clarifying" data-zh="控油清痘">Clarifying</h3>
-            <p data-en="Oil-control essence, toner &amp; cream for acne-prone skin" data-zh="控油精华、爽肤水与面霜，适合痘痘肌">Oil-control essence, toner &amp; cream for acne-prone skin</p>
+            <h3 data-en="Oil-Control Skincare Set" data-zh="控油护肤套组">Oil-Control Skincare Set</h3>
+            <p data-en="Essence, toner and cream." data-zh="精华、爽肤水及面霜。">Essence, toner and cream.</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/clarifying.jpg" alt="Vitamin C Whitening"></div>
+          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/optimized/clarifying.webp" width="1262" height="816" alt="Vitamin C Skincare Set" data-alt-en="Vitamin C Skincare Set" data-alt-zh="维 C 护肤套组"></div>
           <div class="prod-caption">
-            <h3 data-en="Vitamin C Whitening" data-zh="维C美白">Vitamin C Whitening</h3>
-            <p data-en="Essence, toner &amp; cream for brightening &amp; even tone" data-zh="精华、爽肤水与面霜，均匀肤色亮肤">Essence, toner &amp; cream for brightening &amp; even tone</p>
+            <h3 data-en="Vitamin C Skincare Set" data-zh="维 C 护肤套组">Vitamin C Skincare Set</h3>
+            <p data-en="Essence, toner and cream." data-zh="精华、爽肤水及面霜。">Essence, toner and cream.</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/vitamin-c-whitening.jpg" alt="Hydrating"></div>
+          <div class="prod-img prod-img--wide"><img loading="lazy" decoding="async" src="images/optimized/vitamin-c-whitening.webp" width="1274" height="820" alt="Hydrating"></div>
           <div class="prod-caption">
             <h3 data-en="Hydrating" data-zh="深层补水">Hydrating</h3>
             <p data-en="Essence, toner &amp; cream for deep moisture" data-zh="精华、爽肤水与面霜，深层保湿锁水">Essence, toner &amp; cream for deep moisture</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img"><img loading="lazy" decoding="async" src="images/colloidal-sulfur.jpg" alt="Colloidal Sulfur"></div>
+          <div class="prod-img"><img loading="lazy" decoding="async" src="images/optimized/colloidal-sulfur.webp" width="1336" height="1046" alt="Colloidal Sulfur"></div>
           <div class="prod-caption">
             <h3 data-en="Colloidal Sulfur" data-zh="胶体硫磺">Colloidal Sulfur</h3>
-            <p data-en="Anti-acne clay mask, cream &amp; spot powder" data-zh="去痘泥膜、面霜与点状祛痘粉">Anti-acne clay mask, cream &amp; spot powder</p>
+            <p data-en="Colloidal sulfur clay mask, cream and spot powder." data-zh="胶体硫磺泥膜、面霜及局部护理粉。">Colloidal sulfur clay mask, cream and spot powder.</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img" style="--photo-position: center 72%"><img loading="lazy" decoding="async" src="images/for-teenagers.jpg" alt="For Teenagers"></div>
+          <div class="prod-img" style="--photo-position: center 72%"><img loading="lazy" decoding="async" src="images/optimized/for-teenagers.webp" width="1012" height="1122" alt="For Teenagers"></div>
           <div class="prod-caption">
             <h3 data-en="For Teenagers" data-zh="青少年护肤">For Teenagers</h3>
             <p data-en="Toner, cleanser, gel &amp; lotion for young skin" data-zh="爽肤水、洁面、啫喱与乳液，专为年轻肌设计">Toner, cleanser, gel &amp; lotion for young skin</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img" style="--photo-position: center 65%"><img loading="lazy" decoding="async" src="images/revitalizing-firming.jpg" alt="Revitalizing Firming"></div>
+          <div class="prod-img" style="--photo-position: center 65%"><img loading="lazy" decoding="async" src="images/optimized/revitalizing-firming.webp" width="1022" height="1060" alt="Revitalizing Firming"></div>
           <div class="prod-caption">
             <h3 data-en="Revitalizing Firming" data-zh="紧致抗衰">Revitalizing Firming</h3>
             <p data-en="Cream, eye cream &amp; serum for anti-aging care" data-zh="面霜、眼霜与精华，抗衰紧致套组">Cream, eye cream &amp; serum for anti-aging care</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img"><img loading="lazy" decoding="async" src="images/caffeine-revitalizing.jpg" alt="Caffeine Revitalizing"></div>
+          <div class="prod-img"><img loading="lazy" decoding="async" src="images/optimized/caffeine-revitalizing.webp" width="1480" height="878" alt="Caffeine Revitalizing"></div>
           <div class="prod-caption">
             <h3 data-en="Caffeine Revitalizing" data-zh="咖啡因焕活">Caffeine Revitalizing</h3>
             <p data-en="Toner, essence &amp; cream for de-puffing &amp; radiance" data-zh="爽肤水、精华与面霜，消肿提亮">Toner, essence &amp; cream for de-puffing &amp; radiance</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img" style="--photo-position: center 65%"><img loading="lazy" decoding="async" src="images/sun-care.jpg" alt="Sun Care"></div>
+          <div class="prod-img" style="--photo-position: center 65%"><img loading="lazy" decoding="async" src="images/optimized/sun-care.webp" width="1008" height="1110" alt="Sun Care"></div>
           <div class="prod-caption">
             <h3 data-en="Sun Care" data-zh="防晒护理">Sun Care</h3>
             <p data-en="Sunscreen, stick, lip gloss &amp; tinted SPF formats" data-zh="防晒霜、防晒棒、护唇彩与有色SPF系列">Sunscreen, stick, lip gloss &amp; tinted SPF formats</p>
@@ -377,6 +380,8 @@
 
   <section class="catalog-section" id="body-care" aria-labelledby="body-care-title">
     <h2 id="body-care-title" data-en="Body Care" data-zh="身体护理">Body Care</h2>
+    <p class="catalog-section-intro" data-en="We develop and manufacture body lotions, body washes, bath oils and body scrubs. Browse examples of finished products and packaging." data-zh="我们研发和生产身体乳、沐浴露、沐浴油和身体磨砂膏。下方展示成品及包装案例。">We develop and manufacture body lotions, body washes, bath oils and body scrubs. Browse examples of finished products and packaging.</p>
+    <p class="catalog-section-intro" data-en="If you’re planning a body lotion, body wash or body scrub, we’d be happy to hear what you have in mind. If you already have ideas about pack size, packaging or your target market, or have a formula or reference sample, feel free to share them." data-zh="如果您计划开发身体乳、沐浴露或身体磨砂产品，欢迎告诉我们您的想法。对容量、包装或目标市场已有初步考虑的话，也可以一起聊。如有现成配方或参考样品，欢迎一并分享。">If you’re planning a body lotion, body wash or body scrub, we’d be happy to hear what you have in mind. If you already have ideas about pack size, packaging or your target market, or have a formula or reference sample, feel free to share them.</p>
     <div class="prod-grid">
       <article class="prod-card">
         <div class="prod-img prod-img--portrait" style="--photo-height: 90%; --photo-background: #e2e2e2">
@@ -388,10 +393,10 @@
       </article>
       <article class="prod-card">
         <div class="prod-img prod-img--portrait" style="--photo-height: 92%; --photo-background: #e2e2e2">
-          <img src="images/products/microbead-shower-gel.jpg" alt="Microbead Shower Gel" data-alt-en="Microbead Shower Gel" data-alt-zh="含微珠沐浴露" loading="lazy" decoding="async">
+          <img src="images/products/microbead-shower-gel.jpg" alt="Shower Gel" data-alt-en="Shower Gel" data-alt-zh="沐浴露" loading="lazy" decoding="async">
         </div>
         <div class="prod-caption">
-          <h3 data-en="Microbead Shower Gel" data-zh="含微珠沐浴露">Microbead Shower Gel</h3>
+          <h3 data-en="Shower Gel" data-zh="沐浴露">Shower Gel</h3>
         </div>
       </article>
       <article class="prod-card">
@@ -415,14 +420,14 @@
       <summary data-en="More body and intimate care examples" data-zh="更多身体护理与私密护理案例">More body and intimate care examples</summary>
       <div class="prod-grid">
         <article class="prod-card">
-          <div class="prod-img prod-img--wide prod-img--extend-scene" style="--photo-width: 114%"><img loading="lazy" decoding="async" src="images/hydrating.jpg" alt="Body Scrub"></div>
+          <div class="prod-img prod-img--wide prod-img--extend-scene" style="--photo-width: 114%"><img loading="lazy" decoding="async" src="images/optimized/hydrating.webp" width="1226" height="890" alt="Body Scrub"></div>
           <div class="prod-caption">
             <h3 data-en="Body Scrub" data-zh="身体磨砂">Body Scrub</h3>
             <p data-en="Multi-variant exfoliating body scrub packaging" data-zh="多款身体磨砂膏包装组合">Multi-variant exfoliating body scrub packaging</p>
           </div>
         </article>
         <article class="prod-card">
-          <div class="prod-img" style="--photo-position: center 82%"><img loading="lazy" decoding="async" src="images/body-scrub.jpg" alt="Balancing Intimate Care"></div>
+          <div class="prod-img" style="--photo-position: center 82%"><img loading="lazy" decoding="async" src="images/optimized/body-scrub.webp" width="1000" height="1242" alt="Balancing Intimate Care"></div>
           <div class="prod-caption">
             <h3 data-en="Balancing Intimate Care" data-zh="私密护理">Balancing Intimate Care</h3>
             <p data-en="Cleanser, body mist &amp; nourishing oil" data-zh="洁净液、身体喷雾与滋养油">Cleanser, body mist &amp; nourishing oil</p>
@@ -436,7 +441,7 @@
     <h2 id="mens-care-title" data-en="Men’s Care" data-zh="男士护理">Men’s Care</h2>
     <article>
       <div class="prod-card catalog-feature">
-        <div class="prod-img"><img loading="lazy" decoding="async" src="images/mens-care.jpg" alt="Men’s skincare set" data-alt-en="Men’s skincare set" data-alt-zh="男士护肤套组"></div>
+        <div class="prod-img"><img loading="lazy" decoding="async" src="images/optimized/mens-care.webp" width="1016" height="1078" alt="Men’s skincare set" data-alt-en="Men’s skincare set" data-alt-zh="男士护肤套组"></div>
         <div class="prod-caption">
           <h3 data-en="Men’s Skincare Set" data-zh="男士护肤套组">Men’s Skincare Set</h3>
           <p data-en="Oil-control cleanser, lotion &amp; cream" data-zh="控油洁面、乳液与面霜">Oil-control cleanser, lotion &amp; cream</p>
@@ -531,9 +536,13 @@
 
 <p class="pending-note" data-en="More product lines and packaging formats available on request." data-zh="更多产品线及包装规格，可按需提供。">More product lines and packaging formats available on request.</p>
 
-<section class="cta-section">
+<section class="cta-section" id="quote">
   <h3 data-en="Have a Product Idea in Mind?" data-zh="有了产品想法？">Have a Product Idea in Mind?</h3>
-  <a class="cta-btn" href="/#contact" data-bonix-entry-point="products_end_cta" data-en="Start a Conversation →" data-zh="立即开启对话 →">Start a Conversation →</a>
+  <div class="inquiry-actions">
+    <a class="inquiry-action inquiry-action--primary" href="mailto:info@bonixmfg.com" data-bonix-email-entry="page_bottom" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="inquiry-action inquiry-action--secondary" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="page_bottom" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="inquiry-action inquiry-action--form" href="/#inquiry-form" data-bonix-entry-point="products_end_cta" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
+  </div>
 </section>
 </main>
 
@@ -541,13 +550,13 @@
   <div class="footer-grid">
     <div>
       <div class="footer-logo">BO<b>NIX</b></div>
-      <p class="footer-desc" data-en="Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified." data-zh="专业个护 ODM &amp; OEM 代加工制造，GMPC 及 ISO 22716 认证。">Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified.</p>
+      <p class="footer-desc" data-en="Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products." data-zh="中国个护 OEM 与 ODM 制造，从原料验收到成品出货设有质量检查环节。">Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products.</p>
     </div>
     <div class="footer-col">
       <h5 data-en="Services" data-zh="服务">Services</h5>
       <a href="/#services" data-en="OEM Manufacturing" data-zh="OEM 代工">OEM Manufacturing</a>
       <a href="/#services" data-en="ODM Development" data-zh="ODM 研发">ODM Development</a>
-      <a href="/#services" data-en="Semi-Finished Supply" data-zh="半成品供应">Semi-Finished Supply</a>
+      <a href="/process.html#semi" data-en="Bulk Formulation Supply" data-zh="半成品料体供应">Bulk Formulation Supply</a>
       <a href="startup-program.html" data-en="Just Getting Started?" data-zh="刚起步？">Just Getting Started?</a>
     </div>
     <div class="footer-col">
@@ -560,16 +569,22 @@
     </div>
     <div class="footer-col">
       <h5 data-en="Contact" data-zh="联系方式">Contact</h5>
-      <a href="/#contact">WhatsApp</a>
-      <a href="/#contact" data-en="Email Us" data-zh="邮箱联系">Email Us</a>
-      <a href="/#contact">+86 139 2035 1502</a>
+      <a href="mailto:info@bonixmfg.com" data-bonix-email-entry="footer">info@bonixmfg.com</a>
+      <a href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="footer" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="/#inquiry-form" data-bonix-entry-point="products_footer" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
       <a href="/#contact" data-en="Guangzhou · Chengdu" data-zh="广州 · 成都">Guangzhou · Chengdu</a>
     </div>
   </div>
-  <div class="footer-bottom" data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</div>
+  <div class="footer-bottom footer-meta">
+    <span data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</span>
+    <div class="footer-settings">
+      <a href="privacy-policy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+      <button type="button" data-bonix-cookie-settings aria-controls="cookie-banner" aria-expanded="false" data-en="Cookie Settings" data-zh="Cookie 设置">Cookie Settings</button>
+    </div>
+  </div>
 </footer>
 
-<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+<div id="cookie-banner" role="dialog" aria-label="Cookie settings" hidden>
   <p data-en='We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a>' data-zh='我们使用 Cookie 提升浏览体验并分析网站流量。点击"接受"即表示您同意我们使用 Cookie。<a href="privacy-policy.html">隐私政策</a>'>We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a></p>
   <div class="cookie-btns">
     <button id="cookie-decline" data-en="Decline" data-zh="拒绝">Decline</button>

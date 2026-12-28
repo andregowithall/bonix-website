@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personal Care Manufacturing Certifications | BONIX</title>
-<meta name="description" content="Review BONIX's OEM/ODM personal care manufacturing credentials: ISO 22716, GMPC, U.S. FDA facility registration, Halal certification, a CPSR, and a SMETA/Sedex audit.">
+<title>Manufacturing Credentials &amp; Quality Documents | BONIX</title>
+<meta name="description" content="View BONIX’s ISO 22716 and GMPC documents, U.S. FDA facility registration, Halal documentation, product safety report and SMETA report.">
+<link rel="canonical" href="https://bonixmfg.com/certifications.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="shared.css">
@@ -37,6 +38,7 @@
   @media (max-width: 900px) { .nav-links { display: none; } }
   /* 6-card grid: 1 row on desktop; shared.css handles responsive (3-col ≤1000px, 2-col ≤560px) */
   .cert-grid { gap: 14px; }
+  .cert-caption .cert-type { font-size: 11px; font-weight: 600; color: #5a665f; margin-bottom: 5px; }
   .site-footer { background: #12211c; color: rgba(255,255,255,0.85); padding: 60px 5% 30px; margin-top: 40px; }
   .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; max-width: 1360px; margin: 0 auto; }
   .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #fff; margin-bottom: 14px; }
@@ -56,6 +58,7 @@
   #cookie-decline{padding:9px 20px;background:transparent;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.2);border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit;}
 </style>
 <link rel="stylesheet" href="mobile-menu.css">
+<link rel="stylesheet" href="inquiry-actions.css">
 </head>
 <body>
 
@@ -67,15 +70,16 @@
     <a href="products.html" data-en="Products" data-zh="产品品类">Products</a>
     <a href="process.html" data-en="Process" data-zh="合作流程">Process</a>
     <a href="/#contact" data-en="Contact" data-zh="联系我们">Contact</a>
-    <a href="/#inquiry-form" class="mobile-menu-action mobile-menu-form" data-en="Request a Quote" data-zh="填写询价表单">Request a Quote</a>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn mobile-menu-action" data-en="WhatsApp Us" data-zh="WhatsApp 联系">WhatsApp Us</a>
+    <a class="mobile-menu-action mobile-menu-email" href="mailto:info@bonixmfg.com" data-bonix-email-entry="mobile_menu" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
+    <a class="mobile-menu-action" href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="mobile_menu" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="mobile-menu-action" href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
   </div>
   <div class="nav-right">
     <div class="lang-toggle">
       <button onclick="setLang('en')">EN</button>
       <button onclick="setLang('zh')">中文</button>
     </div>
-    <a href="https://wa.me/8613920351502" target="_blank" rel="noopener noreferrer" class="quote-btn" data-en="Get a Quote" data-zh="立即询价">Get a Quote</a>
+    <a class="quote-btn" href="mailto:info@bonixmfg.com" data-bonix-email-entry="header" data-en="Email for a Quote" data-zh="邮件询价">Email for a Quote</a>
     <button type="button" class="mobile-menu-toggle" aria-controls="site-nav-links" aria-expanded="false" aria-label="Open menu">
       <span class="menu-open-icon" aria-hidden="true">☰</span>
       <span class="menu-close-icon" aria-hidden="true">×</span>
@@ -85,35 +89,53 @@
 
 <div class="page-header">
   <div class="eyebrow" data-en="Quality Assurance" data-zh="质量保证">Quality Assurance</div>
-  <h1 class="page-title" data-en="Internationally Certified. Independently Verified." data-zh="国际认证。权威机构认可。">Internationally Certified. Independently Verified.</h1>
-  <p class="page-desc" data-en="Our manufacturing operates under internationally recognised quality and safety certifications, independently audited and renewed to support brands entering regulated markets worldwide." data-zh="我们的制造业务通过国际认可的质量与安全认证——经独立审计与更新，支持品牌进入全球受监管市场。">Our manufacturing operates under internationally recognised quality and safety certifications, independently audited and renewed to support brands entering regulated markets worldwide.</p>
+  <h1 class="page-title" data-en="Manufacturing Credentials &amp; Quality Documents" data-zh="制造资质与质量文件">Manufacturing Credentials &amp; Quality Documents</h1>
+  <p class="page-desc" data-en="View the manufacturing credentials, registration documents and reports below. If you’re evaluating a project, contact us to confirm which documents apply." data-zh="查看下方的制造资质、注册文件及相关报告。如果您正在评估一个项目，欢迎联系我们确认适用的文件。">View the manufacturing credentials, registration documents and reports below. If you’re evaluating a project, contact us to confirm which documents apply.</p>
 </div>
 
 <div class="group">
   <div class="cert-grid">
     <div class="cert-card">
       <div class="cert-img"><img src="images/iso-22716-certificate.jpg" alt="ISO 22716 Certificate"></div>
-      <div class="cert-caption"><h4 data-en="ISO 22716:2007" data-zh="ISO 22716:2007">ISO 22716:2007</h4></div>
+      <div class="cert-caption">
+        <p class="cert-type" data-en="Manufacturing Quality" data-zh="生产质量管理">Manufacturing Quality</p>
+        <h4 data-en="ISO 22716:2007" data-zh="ISO 22716:2007">ISO 22716:2007</h4>
+      </div>
     </div>
     <div class="cert-card">
       <div class="cert-img"><img src="images/gmpc-certificate.jpg" alt="GMPC Certificate"></div>
-      <div class="cert-caption"><h4 data-en="GMPC" data-zh="GMPC">GMPC</h4></div>
+      <div class="cert-caption">
+        <p class="cert-type" data-en="Manufacturing Quality" data-zh="生产质量管理">Manufacturing Quality</p>
+        <h4 data-en="GMPC" data-zh="GMPC">GMPC</h4>
+      </div>
     </div>
     <div class="cert-card">
-      <div class="cert-img"><img src="images/fda-facility-registration.png" alt="FDA Registration"></div>
-      <div class="cert-caption"><h4 data-en="U.S. FDA Facility Registration" data-zh="美国 FDA 工厂注册">U.S. FDA Facility Registration</h4></div>
+      <div class="cert-img"><img src="images/optimized/fda-facility-registration.webp" loading="lazy" decoding="async" alt="FDA Registration"></div>
+      <div class="cert-caption">
+        <p class="cert-type" data-en="Facility Registration" data-zh="设施注册">Facility Registration</p>
+        <h4 data-en="U.S. FDA Facility Registration" data-zh="美国 FDA 工厂注册">U.S. FDA Facility Registration</h4>
+      </div>
     </div>
     <div class="cert-card">
-      <div class="cert-img"><img src="images/halal-certification.png" alt="Halal Certification"></div>
-      <div class="cert-caption"><h4 data-en="Halal Certification" data-zh="清真认证">Halal Certification</h4></div>
+      <div class="cert-img"><img src="images/optimized/halal-certification.webp" loading="lazy" decoding="async" alt="Halal Certification"></div>
+      <div class="cert-caption">
+        <p class="cert-type" data-en="Certification" data-zh="认证文件">Certification</p>
+        <h4 data-en="Halal Certification" data-zh="清真认证">Halal Certification</h4>
+      </div>
     </div>
     <div class="cert-card">
-      <div class="cert-img"><img src="images/cpsr-certificate.png" alt="CPSR Certificate"></div>
-      <div class="cert-caption"><h4 data-en="CPSR (Cosmetic Product Safety Report)" data-zh="化妆品安全评估报告">CPSR (Cosmetic Product Safety Report)</h4></div>
+      <div class="cert-img"><img src="images/cpsr-certificate.png" alt="Cosmetic Product Safety Report"></div>
+      <div class="cert-caption">
+        <p class="cert-type" data-en="Product Safety Report" data-zh="产品报告">Product Safety Report</p>
+        <h4 data-en="CPSR (Cosmetic Product Safety Report)" data-zh="化妆品安全评估报告">CPSR (Cosmetic Product Safety Report)</h4>
+      </div>
     </div>
     <div class="cert-card">
-      <div class="cert-img"><img src="images/smeta-sedex-audit.png" alt="SMETA Sedex Audit"></div>
-      <div class="cert-caption"><h4 data-en="SMETA (Sedex Audit)" data-zh="SMETA（Sedex 审核）">SMETA (Sedex Audit)</h4></div>
+      <div class="cert-img"><img src="images/smeta-sedex-audit.png" alt="SMETA report"></div>
+      <div class="cert-caption">
+        <p class="cert-type" data-en="Audit Record" data-zh="审核资料">Audit Record</p>
+        <h4>SMETA</h4>
+      </div>
     </div>
   </div>
 </div>
@@ -122,13 +144,13 @@
   <div class="footer-grid">
     <div>
       <div class="footer-logo">BO<b>NIX</b></div>
-      <p class="footer-desc" data-en="Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified." data-zh="专业个护 ODM &amp; OEM 代加工制造，GMPC 及 ISO 22716 认证。">Professional personal care ODM &amp; OEM manufacturing in China. GMPC &amp; ISO 22716 certified.</p>
+      <p class="footer-desc" data-en="Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products." data-zh="中国个护 OEM 与 ODM 制造，从原料验收到成品出货设有质量检查环节。">Personal care OEM &amp; ODM manufacturing in China, with quality checks from incoming materials to finished products.</p>
     </div>
     <div class="footer-col">
       <h5 data-en="Services" data-zh="服务">Services</h5>
       <a href="/#services" data-en="OEM Manufacturing" data-zh="OEM 代工">OEM Manufacturing</a>
       <a href="/#services" data-en="ODM Development" data-zh="ODM 研发">ODM Development</a>
-      <a href="/#services" data-en="Semi-Finished Supply" data-zh="半成品供应">Semi-Finished Supply</a>
+      <a href="/process.html#semi" data-en="Bulk Formulation Supply" data-zh="半成品料体供应">Bulk Formulation Supply</a>
       <a href="startup-program.html" data-en="Just Getting Started?" data-zh="刚起步？">Just Getting Started?</a>
     </div>
     <div class="footer-col">
@@ -141,16 +163,22 @@
     </div>
     <div class="footer-col">
       <h5 data-en="Contact" data-zh="联系方式">Contact</h5>
-      <a href="/#contact">WhatsApp</a>
-      <a href="/#contact" data-en="Email Us" data-zh="邮箱联系">Email Us</a>
-      <a href="/#contact">+86 139 2035 1502</a>
+      <a href="mailto:info@bonixmfg.com" data-bonix-email-entry="footer">info@bonixmfg.com</a>
+      <a href="https://wa.me/8613920351502" data-bonix-whatsapp-entry="footer" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="/#inquiry-form" data-en="Inquiry Form" data-zh="在线表单">Inquiry Form</a>
       <a href="/#contact" data-en="Guangzhou · Chengdu" data-zh="广州 · 成都">Guangzhou · Chengdu</a>
     </div>
   </div>
-  <div class="footer-bottom" data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</div>
+  <div class="footer-bottom footer-meta">
+    <span data-en="© 2026 BONIX. All rights reserved." data-zh="© 2026 BONIX. 保留所有权利.">© 2026 BONIX. All rights reserved.</span>
+    <div class="footer-settings">
+      <a href="privacy-policy.html" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+      <button type="button" data-bonix-cookie-settings aria-controls="cookie-banner" aria-expanded="false" data-en="Cookie Settings" data-zh="Cookie 设置">Cookie Settings</button>
+    </div>
+  </div>
 </footer>
 
-<div id="cookie-banner" role="dialog" aria-label="Cookie consent">
+<div id="cookie-banner" role="dialog" aria-label="Cookie settings" hidden>
   <p data-en='We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a>' data-zh='我们使用 Cookie 提升浏览体验并分析网站流量。点击"接受"即表示您同意我们使用 Cookie。<a href="privacy-policy.html">隐私政策</a>'>We use cookies to enhance your browsing experience and analyze site traffic. By clicking Accept, you consent to our use of cookies. <a href="privacy-policy.html">Privacy Policy</a></p>
   <div class="cookie-btns">
     <button id="cookie-decline" data-en="Decline" data-zh="拒绝">Decline</button>
